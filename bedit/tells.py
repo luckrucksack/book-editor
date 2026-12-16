@@ -125,6 +125,7 @@ class ProseReport:
     triads: list[tuple[int, str, str, str]]
     abstract_triads: list[tuple[int, str, str, str]]
     set_aside: list[tuple[int, str, str]]
+    sentence_pages: list[int] = field(default_factory=list)
 
     @property
     def mean_sentence(self) -> float:
@@ -143,6 +144,21 @@ class ProseReport:
 
     def lexical_total(self) -> int:
         return sum(f.count for f in self.lexical if "correct here" not in f.label)
+
+    def long_sentences(self, over: int) -> list[tuple[int, int, str]]:
+        """Sentences longer than `over` words, longest first, each with its page.
+
+        The book's rhythm problem is a long tail rather than an even beat, so the
+        useful half of the measurement is which sentences are carrying the tail.
+        """
+        out: list[tuple[int, int, str]] = []
+        for index, sentence in enumerate(self.sentences):
+            length = len(WORD.findall(sentence))
+            if length <= over:
+                continue
+            page = self.sentence_pages[index] if index < len(self.sentence_pages) else 0
+            out.append((page, length, sentence))
+        return sorted(out, key=lambda row: -row[1])
 
     def line(self) -> str:
         return (
@@ -226,7 +242,16 @@ def scan(path: Path) -> ProseReport:
     code_words = sum(len(WORD.findall(b)) for _, b in code_blocks)
     per_1000 = prose_words / 1000.0 or 1.0
 
-    sentences = [s.strip() for s in SENTENCE.split(text) if len(WORD.findall(s)) >= 3]
+    sentences: list[str] = []
+    sentence_pages: list[int] = []
+    cursor = 0
+    for chunk in SENTENCE.split(text):
+        start = text.find(chunk, cursor)
+        cursor = max(cursor, start + len(chunk))
+        chunk = chunk.strip()
+        if len(WORD.findall(chunk)) >= 3:
+            sentences.append(chunk)
+            sentence_pages.append(page_at(max(start, 0)))
 
     triads: list[tuple[int, str, str, str]] = []
     for match in TRIAD.finditer(text):
@@ -261,10 +286,11 @@ def scan(path: Path) -> ProseReport:
         triads=triads,
         abstract_triads=abstract,
         set_aside=set_aside,
+        sentence_pages=sentence_pages,
     )
 
 
-def render(report: ProseReport, verbose: bool = False) -> str:
+def render(report: ProseReport, verbose: bool = False, long_over: int | None = None) -> str:
     out: list[str] = []
     out.append(f"source              {report.source}")
     out.append(f"pages               {report.pages}")
@@ -307,6 +333,19 @@ def render(report: ProseReport, verbose: bool = False) -> str:
     out.append(f"  of those, all abstract    {len(report.abstract_triads)}   (the machine cadence)")
     for page, first, second, third in report.abstract_triads[:8]:
         out.append(f"    · p{page}  {first}, {second}, and {third}")
+
+    if long_over is not None:
+        long = report.long_sentences(long_over)
+        share = len(long) / len(report.sentences) if report.sentences else 0.0
+        mean = statistics.fmean([row[1] for row in long]) if long else 0.0
+        out.append("")
+        out.append(f"long sentences, over {long_over} words")
+        out.append(
+            f"  {len(long)} of {len(report.sentences)} sentences, {share:.1%}, "
+            f"mean {mean:.1f} words   (the rhythm problem is here)"
+        )
+        for page, length, sentence in long[:20]:
+            out.append(f"    · p{page:<3d} {length:3d}w  {' '.join(sentence.split())[:108]}")
 
     if verbose:
         out.append("")

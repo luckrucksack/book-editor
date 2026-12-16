@@ -253,7 +253,7 @@ def cmd_tells(args: argparse.Namespace) -> int:
             )
         )
         return 0
-    print(render_tells(report, verbose=args.verbose))
+    print(render_tells(report, verbose=args.verbose, long_over=args.long))
     return 0
 
 
@@ -301,6 +301,15 @@ def build_parser() -> argparse.ArgumentParser:
     tells = sub.add_parser("tells", help="measure the prose: tells, nominalisation, rhythm")
     tells.add_argument("--source", help="the PDF to read")
     tells.add_argument("--verbose", action="store_true", help="also print what was set aside, and why")
+    tells.add_argument(
+        "--long",
+        nargs="?",
+        const=30,
+        type=int,
+        default=None,
+        metavar="WORDS",
+        help="list the sentences longer than this, longest first (default 30)",
+    )
     tells.add_argument("--json", action="store_true")
     tells.set_defaults(func=cmd_tells)
 
