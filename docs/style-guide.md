@@ -31,9 +31,11 @@ and a lever:
   help, and it will not look like the rest of the book when it lands. §7 is what
   to check a new passage against, and the reason a rule is worth writing down is
   that the manuscript is currently clean and should stay that way.
-- **The lever.** The prose runs long. Mean sentence 24.6 words, 26.8% of sentences
-  over thirty words, 7.2% under eight. That is the thing that would raise the
-  quality several notches, and §6 is it, with the numbers attached.
+- **The lever.** The prose runs long. Mean sentence 24.6 words, 26.8% of the
+  sentences the scan assembles over thirty words, 7.2% under eight. §6 says how
+  much of that tail is real: 11 of the 26 spans are sentences, the rest are the
+  extractor joining across code and bullets. The lever is the mean and the short
+  end, and §6 is it, with the numbers attached.
 
 Two instruments, and it is worth keeping them apart. A **rate** measures a text: it
 says how often a habit occurs and lets the book be compared with a reference. A
@@ -197,6 +199,23 @@ centre. The book's sentences are two words longer on average than Puckette's and
 ten longer than Gene's, its long tail is heavier than either, and its short end is
 the thinnest of the three. One sentence in fourteen lands under eight words.
 
+What the 26.8% counts is not 26.8% of the book's sentences, and this matters
+before anyone quotes it. The scan assembles sentences from the prose text it
+extracts, and it joins across whatever it dropped. Of the 26 spans it reports over
+thirty words, 11 are single sentences on the page. The other 15 are artifacts of
+extraction: nine do not exist as a run of the page's own words at all, because a
+bullet lead-in ran into the bullet's own text or a code block ran into the next
+paragraph, and six contain code that was counted as prose. So the book has 11
+prose sentences over thirty words, not 26, and the rate against the scan's own
+sentence count is nearer 13% than 26.8%.
+
+The two reference columns carry the same risk and were not re-measured, so the
+table compares three numbers of uncertain comparability. What survives is the
+direction, and it is enough to work from: the mean is longer than Puckette's, the
+short end is thinner than either reference's, and the eleven real long sentences
+are few enough to take one at a time. Until the extractor stops joining across
+code and bullets, read the sentence list rather than the rate.
+
 A book with no short sentences does not breathe. Every sentence asks the reader to
 hold a subordinate clause while the next one starts, and after a page of that the
 prose reads as effortful even when every sentence is correct. The repair is not
@@ -209,7 +228,9 @@ reads. Concretely, as a target rather than a quota:
 
 - mean sentence in the low twenties, from 24.6
 - at least 10% of sentences under eight words, from 7.2%
-- no more than a quarter of sentences over thirty words, from 26.8%
+- no more than a quarter of sentences over thirty words: the scan reports 26.8%,
+  and 11 of those 26 spans are real sentences, so this target is close to met
+  already and the mean is where the work is
 
 Puckette's book sits inside those numbers and it is not a model of brevity. Gene's
 article is well outside them on the short side, and a book is denser than a blog
@@ -308,9 +329,23 @@ instance that is there for a good reason can stand.** The reason is the test, no
 the count. A proofreader working from memory has no instrument at all, which is
 what this list is for.
 
-The middle column says what the book already contains, measured by
-`./bin/bedit tells` on 2026-12-16, so a hit can be read against the baseline
-rather than against a feeling.
+The middle column says what the book already contains, so a hit can be read
+against the baseline rather than against a feeling. It is produced by one command:
+
+```
+./bin/bedit tells
+```
+
+That prints every tell the scan measures with the page it found it on, and the
+column above was read from its output on 2026-12-16. The column goes stale the
+first time a sentence changes, so refresh it by running the command again rather
+than by trusting the numbers here.
+
+What the scan reads is the prose body: text set in the book's body font. Front
+matter, the table of contents, tables and code are outside it, so a row that says
+zero means zero in the prose, and a leak can still be sitting in a part of the
+page the scan never looks at. One was: the table of contents on page 2 carries
+`(Advanced)**`, a pair of Markdown bold markers that survived into print.
 
 ### Leaked formatting and voice
 
@@ -319,7 +354,7 @@ research file Chris supplied:
 
 | tell | in this book | what to do |
 |---|---|---|
-| `**bold**`, `##`, bullet markers, backticks, `[link](url)`, pipe tables inside a sentence | 0 of each | Delete the markers and set the text as prose. |
+| `**bold**`, `##`, bullet markers, backticks, `[link](url)`, pipe tables inside a sentence | 0 in the prose body; one in the table of contents, p2 | Delete the markers and set the text as prose. |
 | "In this section we will explore…", "This chapter covers…" | not measured | Cut the frame and state the thing. |
 | "It's worth noting", "it should be noted", "arguably" | 0; one hedged predication on p4 | Delete the hedge, keep the fact, or drop the sentence if the fact is not needed. |
 | "studies show", "experts agree", with no name attached | not measured | Name the source, or cut the claim. |

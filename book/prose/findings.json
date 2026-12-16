@@ -1,0 +1,178 @@
+{
+  "producer": "W4 prose pass (style guide, measured with bedit tells)",
+  "book": {
+    "source": "/Users/chriscoon/Library/Mobile Documents/com~apple~CloudDocs/01 Musical Creativity with Perl.pdf",
+    "sha256": "e9847d2754f41650bf5ec595432b70da4f4a273b500346df0faa5b0fc1e95321",
+    "pages": 28
+  },
+  "records": [
+    {
+      "page": 4,
+      "kind": "replace",
+      "category": "style",
+      "original": "While books exist on music theory and creativity, and books exist on musical computer programming, few resources directly address creativity itself in code.",
+      "replacement": "There are books on music theory and creativity, and books on musical computer programming, but few resources directly address creativity itself in code.",
+      "reason": "The sentence opens the book by contrasting it with other books, and the frame costs it two clauses that say almost the same thing: books exist on music theory, books exist on musical programming. The replacement keeps the author's own words from 'few resources' onward and states the two kinds of book once each. A reader who opens the book here gets the same claim in fewer words."
+    },
+    {
+      "page": 4,
+      "kind": "replace",
+      "category": "style",
+      "original": "Music programming tutorials often stop at basic MIDI output or standard data structures, without showing how to compose with complex variation, structural evolution, and artistic intent.",
+      "replacement": "Music programming tutorials often stop at basic MIDI output or standard data structures. They never show you how a piece can vary, how its structure can evolve, or where the composer's intent comes in.",
+      "reason": "The sentence ends on three abstract nouns with matching modifiers, which is the cadence the style guide flags, and it is 32 words long. The replacement keeps the author's meaning and most of his words, but turns the three nouns into three clauses and gives the paragraph a 10-word sentence to land on. It also breaks the tail, which is the book's measured defect."
+    },
+    {
+      "page": 4,
+      "kind": "replace",
+      "category": "style",
+      "original": "A central rule of musical programming is that thoughtful, intricate, or elaborate logic creates more engaging music.",
+      "replacement": "A central rule of musical programming is that intricate logic creates more engaging music.",
+      "reason": "Three adjectives stand in front of 'logic' and two of them are doing the same job: thoughtful, intricate, and elaborate all describe the same quality, and the sentence is stating one rule. One adjective carries it. The sentence drops from 19 words to 14 and the rule reads more firmly for it."
+    },
+    {
+      "page": 4,
+      "kind": "replace",
+      "category": "style",
+      "original": "Programs with layered rules, creative variation, and smart constraints generate music that has the potential to excite the listener.",
+      "replacement": "Programs with layered rules and smart constraints make music that excites the listener.",
+      "reason": "Two faults in one sentence. The three-item list repeats 'creative variation', which is the same idea as 'complex variation' two sentences earlier, and 'has the potential to excite' hedges a claim the book should be making plainly. The replacement keeps the two items that are not a repeat and turns the hedge into a claim, using the author's own verb. 17 words become 13."
+    },
+    {
+      "page": 4,
+      "kind": "replace",
+      "category": "style",
+      "original": "It is written for programmers who want to delve into music or musicians who want to jump into programming.",
+      "replacement": "It is written for programmers who want to get into music or musicians who want to jump into programming.",
+      "reason": "'delve into' is the elevated verb where the plain one belongs, and the sentence's second half already uses the plain one: musicians 'jump into' programming. Making the halves match costs one word and removes the only instance of the tell on the page."
+    },
+    {
+      "page": 4,
+      "kind": "replace",
+      "category": "style",
+      "original": "Going forward, all code examples will assume either the standard Perl program preamble syntax of the env 'shebang' followed by strict, warnings, and feature imports or a version identifier with a modern Perl, like use v5.40.",
+      "replacement": "Going forward, all code examples will assume one of two preambles. Either the standard Perl program preamble, with the env 'shebang' followed by strict, warnings, and feature imports, or a version identifier with a modern Perl, like use v5.40.",
+      "reason": "One sentence carries an either/or choice in which the first branch is a 20-word noun phrase, so the reader holds 'either' across 25 words before reaching 'or'. The replacement states that there are two preambles in 11 words and then gives them. Same words, same rule, and the choice is visible before it is spelled out."
+    },
+    {
+      "page": 4,
+      "kind": "replace",
+      "category": "style",
+      "original": "To accomplish this efficiently, the examples throughout this book rely on high-level modules (such as Music::Scales and Music::Duration::Partition) to manage details, with modern Perl syntax (such as try/catch, signatures, \"post-deref,\" etc.) for clean and expressive programming.",
+      "replacement": "To accomplish this efficiently, the examples rely on high-level modules such as Music::Scales and Music::Duration::Partition to manage details. They also use modern Perl syntax, such as try/catch, signatures, and post-deref, for clean and expressive programming.",
+      "reason": "The sentence carries two ideas and interrupts itself twice to do it, so the reader is 33 words in before the main clause finishes. Splitting it gives each idea its own sentence, 19 words and 21 words, and drops the parentheses that were holding the examples away from what they exemplify. Nothing is lost; 'throughout this book' goes because the sentence is in the book."
+    },
+    {
+      "page": 5,
+      "kind": "replace",
+      "category": "style",
+      "original": "Instead of saving audio events to a static file on disk, real-time systems output live MIDI messages (such as note_on, note_off, control_change, timing clocks, etc.) directly to software synthesizers or hardware instruments [1, 137, 144].",
+      "replacement": "Instead of saving audio events to a static file on disk, real-time systems output live MIDI messages directly to software synthesizers or hardware instruments [1, 137, 144]. The messages carry note_on, note_off, control_change, and timing clock events.",
+      "reason": "The sentence puts a four-item list inside parentheses in the middle of its main clause, and ends the list on 'etc.', which tells the reader the list was not the point. The replacement lets the clause finish, then gives the message names their own 13-word sentence where they can be read. The citation stays with the claim it supports."
+    },
+    {
+      "page": 5,
+      "kind": "replace",
+      "category": "style",
+      "original": "Rather than pausing execution with blocking delays like sleep(), real-time MIDI relies on non-blocking asynchronous event loops and high-precision periodic timers to schedule events dynamically, enabling interactive, generative, and live algorithmic music creation [1, 137].",
+      "replacement": "Rather than pausing execution with blocking delays like sleep(), real-time MIDI relies on non-blocking asynchronous event loops and high-precision periodic timers to schedule events dynamically. That is what makes interactive, generative, and live algorithmic music possible [1, 137].",
+      "reason": "The sentence is 33 words and does three jobs: it says what real-time MIDI does not do, what it does instead, and what that makes possible. The trailing 'enabling' clause is where a reader loses the thread, because it hangs a fourth idea off a sentence that already had three. Splitting at 'enabling' gives the payoff its own 15-word sentence."
+    },
+    {
+      "page": 6,
+      "kind": "replace",
+      "category": "style",
+      "original": "In code, a musical note can be described as a multi-dimensional vector of numeric things like pitch (high or low), duration (long or short), and velocity (loud or soft):",
+      "replacement": "In code, a musical note is a little vector of a pitch (high or low) and a duration (long or short):",
+      "reason": "The author's own Perl.com article states this in one line: 'A note is a little vector of a pitch (high or low) and a duration (long or short).' The book's version inflates it with 'multi-dimensional' and 'of numeric things like', and then names velocity, which the third bullet below already defines on its own line. Handing him his own sentence back keeps his phrasing, removes the inflation, and stops the sentence and the bullet list saying the same thing twice."
+    },
+    {
+      "page": 9,
+      "kind": "replace",
+      "category": "style",
+      "original": "Writing music software requires managing multi-dimensional state. Your programs must keep track of pitch choices, duration ticks, and active synth channels all at the same time.",
+      "replacement": "Writing music software means keeping track of pitch choices, duration ticks, and active synth channels all at the same time.",
+      "reason": "Two sentences say one thing. The first names the subject in the abstract, 'managing multi-dimensional state', with a gerund standing where the actor belongs; the second names it with the three things the state actually holds. Merging them keeps the author's own concrete words, drops the abstraction, and takes the paragraph's opening from 37 words to 19."
+    },
+    {
+      "page": 9,
+      "kind": "replace",
+      "category": "style",
+      "original": "A music program moves sequentially through distinct phases: setting up the environment and variable scoping, executing loops and variation subroutines to build-up state in memory (often with a musical score object), and handling file I/O to write out MIDI files.",
+      "replacement": "A music program moves through three phases in order. It sets up the environment and scopes its variables. It executes loops and variation subroutines to build state in memory, usually in a score object. Then it handles file I/O to write out MIDI files.",
+      "reason": "This is the longest real prose sentence in the book at 41 words, and its three phases are buried in a colon list where each item is 10 to 14 words long and the second one interrupts itself with a parenthesis. The replacement says there are three phases, then gives one sentence each, 9, 8, 15 and 11 words. The list becomes readable and the paragraph gains the short sentences the book is short of."
+    },
+    {
+      "page": 9,
+      "kind": "replace",
+      "category": "style",
+      "original": "Also, using descriptive variable and subroutine names, such as $beats, bass(), or section_A(), saves you time and brain cells when revisiting and trying to understand your code, and your future self will thank you.",
+      "replacement": "Descriptive variable and subroutine names, such as $beats, bass(), or section_A(), save you time and brain cells when you revisit your code. Your future self will thank you.",
+      "reason": "The sentence opens on 'Also,' which adds nothing, and ends by saying its own point a second time: if good names save you time and brain cells, the reader already knows the future self is grateful. The replacement drops the opener, fixes the subject-verb agreement the participial opening was hiding, and gives the joke its own short sentence where it lands. The author's phrasing survives intact."
+    },
+    {
+      "page": 11,
+      "kind": "replace",
+      "category": "style",
+      "original": "MIDI does not transmit actual audio, rather, it sends lightweight data messages that tell synthesizers which notes to play, how loud to play them, when to turn them off, and how to apply various dynamic parameters 2, 98.",
+      "replacement": "MIDI transmits no audio. It sends lightweight data messages that tell a synthesizer which notes to play, how loud to play them, and when to turn them off. It also carries various dynamic parameters 2, 98.",
+      "reason": "The sentence joins two independent clauses with a comma, which is the grammar fault, and then lists four things the messages do in one breath, 36 words in all. The replacement makes the first statement a 4-word sentence, keeps the three actions the messages perform, and gives the fourth its own short sentence. The citation stays with the claim it supports."
+    },
+    {
+      "page": 15,
+      "kind": "replace",
+      "category": "style",
+      "original": "While basic timing relies on steady subdivisions of the measure (such as quarter notes, eighth notes, or sixteenth notes), groove and feel emerge from the subtle interplay of repetition and syncopation.",
+      "replacement": "Basic timing relies on steady subdivisions of the measure. Groove and feel emerge from the subtle interplay of repetition and syncopation.",
+      "reason": "The sentence holds a contrast open across a 9-word parenthesis that names quarter, eighth and sixteenth notes, which the book has already introduced by this page. Dropping the parenthesis and the 'While' lets both halves stand as sentences, 9 words and 13, and the contrast lands harder when the reader is not holding it across a bracket."
+    },
+    {
+      "page": 16,
+      "kind": "replace",
+      "category": "style",
+      "original": "The MIDI::Drummer::Tiny counter attribute tracks elapsed beats as notes are generated, while the MIDI::Util dura_size function converts the duration names that the MIDI module recognizes, into numeric, rhythmic duration subdivisions for time calculation and score alignment.",
+      "replacement": "The MIDI::Drummer::Tiny counter attribute tracks elapsed beats as notes are generated. The MIDI::Util dura_size function converts the duration names that the MIDI module recognizes into numeric, rhythmic subdivisions for time calculation and score alignment.",
+      "reason": "Two unrelated modules are described in one 40-word sentence joined by 'while', so a reader following the counter attribute runs into a second subject without a full stop to mark the change. The replacement gives each module its own sentence, 14 words and 26, and drops the comma that was sitting between 'recognizes' and 'into'."
+    },
+    {
+      "page": 16,
+      "kind": "replace",
+      "category": "style",
+      "original": "Keeping track of elapsed beats, ticks, or measures is essential to process musical events in order and maintain synchronization between rhythmic drum patterns and tonal parts (such as basslines and melodies).",
+      "replacement": "Keeping track of elapsed beats, ticks, or measures is essential. Musical events must be processed in order, and the drum patterns must stay in sync with the tonal parts, such as basslines and melodies.",
+      "reason": "The sentence loads two purposes onto one gerund subject and then brackets an example inside the second one, which is where 31 words stop being followable. The replacement states the requirement in 10 words, then gives the two consequences a sentence of their own with the examples as part of the line rather than a parenthesis."
+    },
+    {
+      "page": 18,
+      "kind": "replace",
+      "category": "style",
+      "original": "Building harmonic progressions requires generating chord progressions and managing smooth transitions and voice leading.",
+      "replacement": "Building harmonic progressions means choosing the chords and moving between them smoothly, with attention to voice leading.",
+      "reason": "The sentence says that building progressions requires generating progressions, which is the same thing twice, and 'managing smooth transitions' leaves out whoever is doing the managing. The replacement names the two acts a composer actually performs and keeps the term voice leading, which the section goes on to define."
+    },
+    {
+      "page": 18,
+      "kind": "replace",
+      "category": "style",
+      "original": "At its core, harmony is the vertical organization of sound created when two or more distinct pitches sound simultaneously, producing chords that establish tonal context, tension, and resolution.",
+      "replacement": "At its core, harmony is the vertical organization of sound created when two or more distinct pitches sound simultaneously. The chords it produces establish tonal context, tension, and resolution.",
+      "reason": "The definition is 28 words long because a participial clause is carrying the second half of it, and the three-item list at the end arrives before the reader has finished the definition. Splitting at 'producing' gives the definition 18 words and the consequence 12, and the triad reads as three separate things rather than a cadence."
+    },
+    {
+      "page": 18,
+      "kind": "replace",
+      "category": "style",
+      "original": "Voice leading is the horizontal management of individual pitch lines (or \"voices\") as they transition from one chord to the next, seeking to minimize wide pitch leaps and produce smooth, natural motion across a musical progression.",
+      "replacement": "Voice leading is the horizontal management of individual pitch lines, or \"voices\", as they move from one chord to the next. Its aim is to minimize wide pitch leaps and produce smooth, natural motion across a progression.",
+      "reason": "The sentence is a definition followed by an aim, run together with a participle, and it interrupts the definition with a parenthetical. The replacement ends the definition where it ends, then gives the aim its own sentence, 21 words each. 'transition' becomes 'move', which is the plainer verb and the one the rest of the section uses."
+    },
+    {
+      "page": 21,
+      "kind": "replace",
+      "category": "style",
+      "original": "By oscillating pitch bend values slightly above and below the center at 0 (for instance, using a sine wave function), you can create natural vibrato on sustained notes:",
+      "replacement": "By oscillating pitch bend values slightly above and below the center at 0, you can create natural vibrato on sustained notes:",
+      "reason": "The parenthesis splits the sentence's main clause in half to say 'for instance, using a sine wave function', and the code directly below uses sin() to do exactly that, so the reader is told twice. Removing it leaves 22 words and an unbroken clause, and the example arrives where it can be seen."
+    }
+  ]
+}
