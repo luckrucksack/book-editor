@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import emit, figures, inventory, perl, report, style
+from . import coverage, emit, figures, inventory, perl, report, style
 from .book import open_book
 from .model import ClaimError, VerifierError
 from .verify import run_all, tally
@@ -23,6 +23,7 @@ VERIFY_DIR = STORE / "verify"
 FINDINGS = VERIFY_DIR / "findings.json"
 REPORT = VERIFY_DIR / "REPORT.md"
 INVENTORY = VERIFY_DIR / "inventory.json"
+COVERAGE = VERIFY_DIR / "COVERAGE.md"
 
 
 def _pages_for(claims, book, source: Path):
@@ -113,6 +114,23 @@ def cmd_verify(args: argparse.Namespace) -> int:
         report.render(findings, refusals, figure_report, style_report, book, counts)
     )
     print(f"wrote {REPORT}")
+
+    rows = coverage.build(CLAIMS, len(book.pages))
+    COVERAGE.write_text(coverage.render(rows, len(book.pages)))
+    with_claims = sum(1 for row in rows if row.status is coverage.Status.CHECKED)
+    nothing = sum(1 for row in rows if row.status is coverage.Status.NOTHING_TO_CHECK)
+    unreached = sum(1 for row in rows if row.status is coverage.Status.NOT_REACHED)
+    print(
+        f"wrote {COVERAGE} — {len(rows)} pages: {with_claims} hold a claim, "
+        f"{nothing} hold nothing to check, {unreached} not reached"
+    )
+    if unreached:
+        print(
+            f"  {unreached} page(s) have no claim and no declaration, which is this "
+            "program's omission rather than a property of the book",
+            file=sys.stderr,
+        )
+
     if args.inventory:
         data = inventory.build_inventory(book)
         INVENTORY.write_text(json.dumps(data.as_dict(), indent=2, ensure_ascii=False) + "\n")

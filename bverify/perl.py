@@ -345,17 +345,3 @@ def verify_perl_constant(claim: Claim) -> Outcome:
     )
 
 
-def verify_perl_version(claim: Claim) -> Outcome:
-    """The Perl the book assumes, against the Perl this machine ships."""
-    minimum = claim.params["minimum"]
-    got = system_perl_version()
-    got_tuple = tuple(int(p) for p in got.split(".")[:2])
-    detail = f"system perl -V:version -> {got}; the book's examples assume v{minimum}"
-    evidence = Evidence(method="perl -V:version", detail=detail, result=got)
-    if got_tuple >= tuple(int(p) for p in minimum.split(".")[:2]):
-        return Verdict.VERIFIED, f"{claim.assertion} — holds", evidence
-    return (
-        Verdict.CONTRADICTED,
-        f"{claim.assertion} — the book assumes v{minimum}, this machine's perl is {got}",
-        evidence,
-    )

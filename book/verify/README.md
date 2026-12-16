@@ -26,9 +26,20 @@ statements and whether each module loads, the note-naming convention read from t
 book's own sentences, the numeric comments, and the external tools the prose
 names.
 
+`COVERAGE.md` is the denominator. Every page of the book is named, with whether it
+holds a claim that can be checked, how many were checked, and what was left alone.
+A page with nothing to compute against appears as nothing-to-check rather than
+being left out, because a page missing from a findings file and a page that holds
+no findings look the same to a reader. A page that is in the book but has neither a
+claim nor a declaration appears as not-reached, which is how an omission shows up
+instead of passing for a clean page. The kinds of content no computation reached —
+prose with no number behind it, code whose result the page never states, a command
+for a program this machine does not have — are counted there with the reason each
+one is out of reach.
+
 ## Making it say it again
 
-    bin/bverify verify --inventory     # judge every claim, write all three files
+    bin/bverify verify --inventory     # judge every claim, write all four files
     bin/bverify inventory              # the inventory alone
     bin/bverify setup-perl             # install the book's CPAN modules locally
 

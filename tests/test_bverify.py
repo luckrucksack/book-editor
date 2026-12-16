@@ -25,7 +25,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from bverify import emit, perl, theory, timing  # noqa: E402
+from bverify import coverage, emit, perl, theory, timing  # noqa: E402
 from bverify.corpus import CLAIMS  # noqa: E402
 from bverify.model import (  # noqa: E402
     Claim,
@@ -172,9 +172,9 @@ class DeliberateErrors(ScratchCase):
 
     def test_a_wrong_tick_count_is_contradicted(self) -> None:
         wrong = claim(
-            verifier="ticks",
-            params={"quarter_notes": 1, "ppq": 96},
-            expected=100,
+            verifier="duration_table",
+            params={"rows": {"qn": 1}, "ppqs": [96]},
+            expected={"qn": [1, 100]},
             assertion="a quarter note is 100 ticks",
         )
         self.assertIs(run_claim(wrong).verdict, Verdict.CONTRADICTED)
@@ -467,6 +467,76 @@ class AgainstTheRealBook(unittest.TestCase):
     def test_the_claims_pages_exist(self) -> None:
         for c in CLAIMS:
             self.assertLessEqual(c.page, self.doc.page_count, f"{c.id} names a page past the end")
+
+
+class CoverageOfTheBook(unittest.TestCase):
+    """A page nothing looked at and a page that holds nothing read the same.
+
+    They must not. Every page of the book is named, a page with nothing to compute
+    against is named as nothing-to-check, and a page nobody declared is named as
+    not-reached rather than dropped from the record.
+    """
+
+    def test_the_declarations_run_from_the_first_page_without_a_gap(self) -> None:
+        numbers = [page.number for page in coverage.PAGES]
+        self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
+
+    def test_every_page_of_the_book_is_named(self) -> None:
+        rows = coverage.build(CLAIMS, 28)
+        self.assertEqual([row.number for row in rows], list(range(1, 29)))
+        self.assertEqual(
+            [row.number for row in rows if row.status is coverage.Status.NOT_REACHED], []
+        )
+
+    def test_a_page_with_no_claim_and_no_declaration_is_not_reached(self) -> None:
+        """The mechanism has to be able to say it, or an omission is invisible."""
+        declared = len(coverage.PAGES)
+        rows = coverage.build([], declared + 3)
+        self.assertEqual(
+            [row.number for row in rows if row.status is coverage.Status.NOT_REACHED],
+            [declared + 1, declared + 2, declared + 3],
+        )
+
+    def test_a_declared_page_with_no_claim_is_nothing_to_check(self) -> None:
+        rows = coverage.build([], 1)
+        self.assertIs(rows[0].status, coverage.Status.NOTHING_TO_CHECK)
+
+    def test_a_page_holding_a_claim_is_checked_and_counts_it(self) -> None:
+        one = dataclasses.replace(CLAIMS[0], page=1)
+        rows = coverage.build([one], 1)
+        self.assertIs(rows[0].status, coverage.Status.CHECKED)
+        self.assertEqual(rows[0].checked, 1)
+        self.assertEqual(rows[0].claims, (CLAIMS[0].id,))
+
+    def test_a_page_that_holds_a_claim_can_still_have_left_something_alone(self) -> None:
+        """Checked and left-alone are different counts, and a page can have both."""
+        rows = coverage.build(CLAIMS, 28)
+        both = [row for row in rows if row.checked and row.left_alone]
+        self.assertTrue(both, "no page both holds a claim and leaves content alone")
+
+    def test_every_kind_left_alone_is_declared_and_gives_a_reason(self) -> None:
+        for page in coverage.PAGES:
+            for kind, detail in page.unchecked:
+                self.assertIn(kind, coverage.KINDS)
+                self.assertTrue(detail.strip(), f"page {page.number} gives no reason")
+
+    def test_the_kinds_are_counted_and_the_largest_hole_comes_first(self) -> None:
+        rows = coverage.build(CLAIMS, 28)
+        kinds = coverage.skipped_kinds(rows)
+        self.assertEqual(sum(count for _, count, _ in kinds), sum(r.left_alone for r in rows))
+        counts = [count for _, count, _ in kinds]
+        self.assertEqual(counts, sorted(counts, reverse=True))
+
+    def test_the_record_names_every_page(self) -> None:
+        rows = coverage.build(CLAIMS, 28)
+        text = coverage.render(rows, 28)
+        for number in range(1, 29):
+            self.assertIn(f"**{number}**", text)
+
+    def test_no_verifier_is_registered_without_a_claim_using_it(self) -> None:
+        """Dead scaffolding: a verifier nothing calls is a check nobody made."""
+        used = {claim.verifier for claim in CLAIMS}
+        self.assertEqual(sorted(set(VERIFIERS) - used), [])
 
 
 def _words_for(doc, number: int):

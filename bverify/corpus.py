@@ -46,6 +46,37 @@ my @octave_below = get_scale_MIDI('A', 3, 'minor');
 print "A Minor scale pitches one octave down: @octave_below\\n";
 """
 
+P8_LENGTH_TABLE = """\
+use MIDI::Util qw(midi_dump);
+
+my %lengths = midi_dump('length');
+
+my %names = (
+    wn => 'Whole Note',
+    hn => 'Half Note',
+    qn => 'Quarter Note',
+    en => 'Eighth Note',
+    sn => 'Sixteenth Note',
+);
+
+printf "| %-13s | %-6s | %-13s | %-15s | %-15s |\\n",
+    "Note Duration", "Symbol", "Quarter notes", "Ticks at 96 PPQ", "Ticks at 24 PPQ";
+print "|---|---|---|---|---|\\n";
+
+my @column;
+for my $symbol (qw(wn hn qn en sn)) {
+    my $ticks_96 = $lengths{$symbol};
+    my $ticks_24 = int($ticks_96 * 24 / 96);
+    my $qn_beats = $ticks_96 / 96;
+    printf "| %-13s | %-6s | %-13g | %-15d | %-15d |\\n",
+        $names{$symbol}, $symbol, $qn_beats, $ticks_96, $ticks_24;
+    # added: the page prints this column inside the table above; printing the same
+    # value on a line of its own lets the claim read it without the column padding
+    push @column, $ticks_96;
+}
+print "ticks at 96 PPQ: ", join(",", @column), "\\n";
+"""
+
 P10_TEST_CHORD_PITCHES = """\
 use Test::More;
 use Music::Scales qw(get_scale_MIDI);
@@ -193,6 +224,33 @@ my $f_maj_inv  = [60, 65, 69];
 
 print "Distance to root position: ", voice_leading_distance($c_maj, $f_maj_root), "\\n";
 print "Distance to inversion: ", voice_leading_distance($c_maj, $f_maj_inv), "\\n";
+"""
+
+P22_SONG_STRUCTURE = """\
+use MIDI::Util qw(setup_score);
+
+my $score = setup_score();
+
+sub section_a {
+    my $s = shift;
+    $s->n('qn', 'C4');
+    $s->n('qn', 'E4');
+    $s->n('hn', 'G4');
+}
+
+sub section_b {
+    my $s = shift;
+    $s->n('qn', 'F4');
+    $s->n('qn', 'A4');
+    $s->n('hn', 'C5');
+}
+
+# Assemble A-B-A Song Structure
+section_a($score);
+section_b($score);
+section_a($score);
+
+$score->write_score('song_structure.mid');
 """
 
 C_MAJOR_TRIAD = [60, 64, 67]
@@ -540,6 +598,29 @@ CLAIMS: tuple[Claim, ...] = (
         },
     ),
     Claim(
+        id="code.length-table",
+        kind=Kind.CODE,
+        page=8,
+        quote="my %lengths = midi_dump('length');",
+        assertion="the code that builds the duration table prints the table page 7 states",
+        verifier="perl_stdout",
+        params={"code": P8_LENGTH_TABLE, "extract": r"^ticks at 96 PPQ: (.+)$"},
+        expected="384,192,96,48,24",
+        note=(
+            "The code prints a table of zeros where the page-7 table it exists to build "
+            "says 4, 384, 96 for a whole note. Two faults, and correcting either one "
+            "alone is not enough. midi_dump('length') returns a hash reference, so "
+            "assigning it to a hash builds a one-key hash and every lookup comes back "
+            "undef. And the value the library does return counts quarter notes rather "
+            "than ticks, so the variable named $ticks_96 holds 4 for a whole note, and "
+            "the column headed 'Ticks at 96 PPQ' would print 4 while the column headed "
+            "'Quarter notes' printed 4/96. Correcting both, with "
+            "my $lengths = midi_dump('length'); and "
+            "my $ticks_96 = $lengths->{$symbol} * 96;, reproduces the page-7 table row "
+            "for row."
+        ),
+    ),
+    Claim(
         id="timing.rushing-range",
         kind=Kind.TIMING,
         page=16,
@@ -697,6 +778,23 @@ CLAIMS: tuple[Claim, ...] = (
         verifier="midi_notes",
         params={"code": P14_PENTATONIC_BASS, "file": "c_pentatonic_minor_bass.mid", "channel": 0},
         expected=[36, 39, 41, 43, 46, 43, 41, 39],
+    ),
+    Claim(
+        id="code.song-structure",
+        kind=Kind.CODE,
+        page=22,
+        quote="# Assemble A-B-A Song Structure",
+        assertion="the arrangement plays section A, then B, then A",
+        verifier="midi_notes",
+        params={"code": P22_SONG_STRUCTURE, "file": "song_structure.mid", "channel": 0},
+        expected=[48, 52, 55, 53, 57, 60, 48, 52, 55],
+        note=(
+            "The pitches sit an octave below the numbers the book gives the same note "
+            "names, because MIDI::Simple numbers octaves one lower than the book's own "
+            "convention: the book calls middle C 60, and the code's 'C4' is written as "
+            "48. The page's claim is about the order of the sections, and the file holds "
+            "A, then B, then A."
+        ),
     ),
     Claim(
         id="code.swing-offbeat",

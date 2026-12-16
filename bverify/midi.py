@@ -213,15 +213,3 @@ def verify_swing_percentage(claim: Claim) -> Outcome:
     )
 
 
-def verify_midi_timing(claim: Claim) -> Outcome:
-    """Note onsets and durations in ticks, as (number, start, duration)."""
-    notes, detail, _ = _run_and_read(claim)
-    got = [[n.number, n.start, n.duration] for n in notes]
-    evidence = Evidence(method=_method(), detail=detail, result=got)
-    if got == claim.expected:
-        return Verdict.VERIFIED, f"{claim.assertion} — holds", evidence
-    return (
-        Verdict.CONTRADICTED,
-        f"{claim.assertion} — the book says {claim.expected!r}, the file holds {got!r}",
-        evidence,
-    )

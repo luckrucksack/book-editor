@@ -270,14 +270,6 @@ def verify_pitch_midi(claim: Claim) -> Outcome:
     return _compare(claim, pitch.midi, detail)
 
 
-def verify_pitch_class(claim: Claim) -> Outcome:
-    """A note name and its pitch class, 0..11."""
-    name = claim.params["name"]
-    pitch = music21().pitch.Pitch(name)
-    detail = f"music21.pitch.Pitch({name!r}).pitchClass -> {pitch.pitchClass}"
-    return _compare(claim, pitch.pitchClass, detail)
-
-
 def verify_frequency(claim: Claim) -> Outcome:
     """A note name and the frequency it sounds at, in Hz."""
     name = claim.params["name"]
@@ -293,15 +285,6 @@ def verify_interval(claim: Claim) -> Outcome:
     interval = music21().interval.Interval(name)
     detail = f"music21.interval.Interval({name!r}).semitones -> {interval.semitones} ({interval.niceName})"
     return _compare(claim, interval.semitones, detail)
-
-
-def verify_key_signature(claim: Claim) -> Outcome:
-    """A key and the accidentals its signature carries."""
-    tonic = claim.params["tonic"]
-    key = music21().key.Key(tonic)
-    altered = [str(p) for p in key.alteredPitches]
-    detail = f"music21.key.Key({tonic!r}).sharps -> {key.sharps}; alteredPitches -> {altered}"
-    return _compare(claim, key.sharps, detail)
 
 
 def verify_chord_pitch_classes(claim: Claim) -> Outcome:
@@ -323,27 +306,6 @@ def verify_chord_pitch_classes(claim: Claim) -> Outcome:
                 outcome[2],
             )
     return outcome
-
-
-def verify_voice_leading(claim: Claim) -> Outcome:
-    """The summed semitone motion between two chord voicings, voice by voice.
-
-    This is the book's own `voice_leading_distance` arithmetic, re-done here from
-    the numbers in the claim rather than by running the book's subroutine, so the
-    check does not depend on the code it is checking.
-    """
-    a = claim.params["a"]
-    b = claim.params["b"]
-    if len(a) != len(b):
-        raise VerifierError(f"voicings differ in length: {len(a)} and {len(b)}")
-    steps = [abs(x - y) for x, y in zip(a, b)]
-    total = sum(steps)
-    detail = (
-        f"sum |a-b| over {a} vs {b} -> "
-        + " + ".join(str(s) for s in steps)
-        + f" = {total} semitones"
-    )
-    return _compare(claim, total, detail)
 
 
 def verify_major_scale_pattern(claim: Claim) -> Outcome:

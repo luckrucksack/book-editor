@@ -117,26 +117,21 @@ def verify_corpus_runs(claim: Claim) -> Outcome:
 VERIFIERS: dict[str, Verifier] = {
     # music21, offline, and the arithmetic that does not need it
     "pitch_midi": theory.verify_pitch_midi,
-    "pitch_class": theory.verify_pitch_class,
     "frequency": theory.verify_frequency,
     "interval": theory.verify_interval,
     "interval_table": theory.verify_interval_table,
-    "key_signature": theory.verify_key_signature,
     "scale_spelling": theory.verify_scale_spelling,
     "scale_length": theory.verify_scale_length,
     "mode_rotation": theory.verify_mode_rotation,
     "major_scale_pattern": theory.verify_major_scale_pattern,
     "chord_pitch_classes": theory.verify_chord_pitch_classes,
     "pitch_table": theory.verify_pitch_table,
-    "voice_leading": theory.verify_voice_leading,
     "voice_leading_pair": theory.verify_voice_leading_pair,
     "gm_percussion": theory.verify_gm_percussion,
     "octave_span": theory.verify_octave_span,
     # arithmetic
-    "ticks": timing.verify_ticks,
     "duration_table": timing.verify_duration_table,
     "swing_split": timing.verify_swing_split,
-    "ratio": timing.verify_ratio,
     "polyrhythm": timing.verify_polyrhythm,
     "bit_range": timing.verify_bit_range,
     "ordinal": timing.verify_ordinal,
@@ -147,11 +142,9 @@ VERIFIERS: dict[str, Verifier] = {
     "perl_stdout": perl.verify_perl_stdout,
     "perl_runs": perl.verify_perl_runs,
     "perl_constant": perl.verify_perl_constant,
-    "perl_version": perl.verify_perl_version,
     # the files the book's code writes
     "midi_notes": midi.verify_midi_notes,
     "midi_notes_velocities": midi.verify_midi_notes_velocities,
-    "midi_timing": midi.verify_midi_timing,
     "midi_invariants": midi.verify_midi_invariants,
     "swing_percentage": midi.verify_swing_percentage,
     # findings that are not computations

@@ -37,15 +37,6 @@ def ticks(quarter_notes: float, ppq: int) -> int:
     return math.floor(quarter_notes * ppq + 0.5)
 
 
-def verify_ticks(claim: Claim) -> Outcome:
-    """A duration in quarter notes, at a resolution, is this many ticks."""
-    qn = claim.params["quarter_notes"]
-    ppq = claim.params["ppq"]
-    got = ticks(qn, ppq)
-    detail = f"{qn} quarter notes x {ppq} PPQ = {qn * ppq} ticks -> {got}"
-    return _compare(claim, got, detail)
-
-
 def verify_duration_table(claim: Claim) -> Outcome:
     """Every row of a note-duration table: quarter notes, and ticks at each PPQ.
 
@@ -77,16 +68,6 @@ def verify_swing_split(claim: Claim) -> Outcome:
         f"eighth = {base} ticks; downbeat {base} + {swing} = {got[0]}, "
         f"offbeat {base} - {swing} = {got[1]}; pair sums to {sum(got)} (unsplit eighth {2 * base})"
     )
-    return _compare(claim, got, detail)
-
-
-def verify_ratio(claim: Claim) -> Outcome:
-    """A ratio written as a fraction in lowest terms, e.g. 60:36 -> 5:3."""
-    a = claim.params["a"]
-    b = claim.params["b"]
-    divisor = math.gcd(a, b)
-    got = [a // divisor, b // divisor]
-    detail = f"gcd({a}, {b}) = {divisor} -> {a} : {b} reduces to {got[0]} : {got[1]}"
     return _compare(claim, got, detail)
 
 
