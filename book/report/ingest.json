@@ -1,0 +1,67 @@
+{
+  "source": "/Users/chriscoon/Library/Mobile Documents/com~apple~CloudDocs/01 Musical Creativity with Perl.pdf",
+  "source_sha256": "e9847d2754f41650bf5ec595432b70da4f4a273b500346df0faa5b0fc1e95321",
+  "pages_total": 28,
+  "pages_processed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "text_layer": {
+    "verdict": "text-layer",
+    "pages": 28,
+    "total_chars": 46275,
+    "blank_pages": [
+      3
+    ],
+    "scan_pages": [],
+    "evidence": "46275 characters extracted over 28 pages (1653 per page on average); 1 page(s) below 20 characters, of which 1 blank (page 3)"
+  },
+  "words_total": 6805,
+  "shapes": {
+    "paths": 458,
+    "figures": 0,
+    "classes": {
+      "code-block": 430,
+      "page-background": 28
+    },
+    "method": "Every path on every page is classified. A chart needs a line, a curve, a stroke or a placed image, and this book has none of those, so the figure count is zero by measurement rather than by assumption. A path that is none of the named classes is an error."
+  },
+  "coverage": {
+    "pages_expected": 28,
+    "pages_written": 28,
+    "figures_found": 0,
+    "figures_described": 0,
+    "code_blocks": 430,
+    "unclassified": [],
+    "missing": [],
+    "ok": true
+  },
+  "document_markdown": "text/document.md",
+  "store_root": "/Users/chriscoon/workspace/book-editor/book"
+}
