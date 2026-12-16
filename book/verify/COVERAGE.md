@@ -23,7 +23,7 @@ The book has 28 pages. 53 claims were checked across 17 of them.
     Left alone (blank): the page is empty.
 
 **4** — Preamble: Making Music with Perl. 1 checked.
-    Claims: env.perl-recommendation.
+    Claims: env.example-perl.
     Left alone (prose): the description of what the book covers and who it is for.
 
 **5** — Real-time MIDI, and the book's structure. nothing to check.

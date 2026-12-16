@@ -100,8 +100,8 @@ def verify_corpus_runs(claim: Claim) -> Outcome:
         )
 
     reason = (
-        f"{claim.assertion} — no example in the book needs it: all {len(snippets)} snippets were "
-        f"run on perl {default_version}, which is older than the {minimum} the preamble names"
+        f"{claim.assertion} — all {len(snippets)} snippets were run on perl {default_version}, "
+        f"which is older than the {minimum} the preamble names"
     )
     if failing_everywhere:
         names = ", ".join(failing_everywhere)
@@ -111,7 +111,7 @@ def verify_corpus_runs(claim: Claim) -> Outcome:
             f"{'that failure is a defect' if count == 1 else 'those failures are defects'} rather "
             f"than a version requirement"
         )
-    return Verdict.CONTRADICTED, reason, evidence
+    return Verdict.VERIFIED, reason, evidence
 
 
 VERIFIERS: dict[str, Verifier] = {

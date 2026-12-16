@@ -608,16 +608,17 @@ CLAIMS: tuple[Claim, ...] = (
         expected="384,192,96,48,24",
         note=(
             "The code prints a table of zeros where the page-7 table it exists to build "
-            "says 4, 384, 96 for a whole note. Two faults, and correcting either one "
-            "alone is not enough. midi_dump('length') returns a hash reference, so "
-            "assigning it to a hash builds a one-key hash and every lookup comes back "
-            "undef. And the value the library does return counts quarter notes rather "
-            "than ticks, so the variable named $ticks_96 holds 4 for a whole note, and "
-            "the column headed 'Ticks at 96 PPQ' would print 4 while the column headed "
-            "'Quarter notes' printed 4/96. Correcting both, with "
-            "my $lengths = midi_dump('length'); and "
-            "my $ticks_96 = $lengths->{$symbol} * 96;, reproduces the page-7 table row "
-            "for row."
+            "says a whole note is 4 quarter notes and 384 ticks. Two faults, and correcting "
+            "either one alone is not enough. midi_dump('length') returns a hash reference, "
+            "so assigning it to a hash builds a one-key hash and every lookup comes back "
+            "undef. And the key is the wrong one: MIDI::Util keeps 'length' and 'ticks' side "
+            "by side, 'length' counting quarter notes and 'ticks' holding the same values "
+            "already multiplied by 96, which is the column this table is headed with. The "
+            "line directly above the call asks for the second of those in as many words, so "
+            "the page disagrees with itself here. Reading the reference and asking for ticks "
+            "together, with my $lengths = midi_dump('ticks'); and "
+            "my $ticks_96 = $lengths->{$symbol};, reproduces the page-7 table row for row: "
+            "wn 4 384 96, hn 2 192 48, qn 1 96 24, en 0.5 48 12, sn 0.25 24 6."
         ),
     ),
     Claim(
@@ -689,7 +690,7 @@ CLAIMS: tuple[Claim, ...] = (
         kind=Kind.CODE,
         page=7,
         quote="# 2 1 2 2 1 2 2",
-        assertion="the A minor step intervals are 2, 1, 2, 2, 1, 2, 2 semitones",
+        assertion="the code prints the step intervals its comment shows",
         verifier="perl_stdout",
         params={
             "code": P7_SCALE_INTERVALS,
@@ -697,10 +698,12 @@ CLAIMS: tuple[Claim, ...] = (
         },
         expected="2 1 2 2 1 2 2",
         note=(
-            "Seven pitches make six steps, so the comment's seventh number has no step to "
-            "describe. The six the code prints are the natural minor scale and match the "
-            "pitches it returns. This is the same fault as the comment above, on the "
-            "following line, and the same octave question decides what the right text is."
+            "The comment's seven numbers are the natural minor pattern, and they are right "
+            "as a statement about the scale. The print has six of them because "
+            "get_scale_MIDI returned seven pitches, so the step from the seventh back up to "
+            "the octave is never computed. The six printed are the first six steps of the "
+            "pattern the comment names. Which side to change is the same octave question the "
+            "comment above raises, so this is a query rather than a replacement."
         ),
     ),
     Claim(
@@ -743,14 +746,18 @@ CLAIMS: tuple[Claim, ...] = (
         ),
         verifier="midi_notes_velocities",
         params={"code": P11_SIMPLE_MIDI, "file": "simple_midi.mid", "channel": 0},
-        expected=[[60, 100]],
-        fix="$score->n('wn', 60, 'V100'); # duration whole-note, pitch c4, velocity 100",
+        expected=[[48, 100]],
+        fix="$score->n('wn', 'C4', 'V100'); # duration whole-note, pitch c4, velocity 100",
         note=(
-            "MIDI::Simple reads each argument to n() by its form, so a bare integer is a "
-            "note number and volume has to be written 'V100'. The file therefore holds two "
-            "notes, 48 and 100, at the setup_score default velocity of 120. The note name "
-            "'C4' also resolves to 48 rather than 60, because MIDI::Simple numbers its "
-            "octaves one lower than the book's own convention."
+            "MIDI::Simple reads each argument to n() by its form: a bare integer is a note "
+            "number, and volume has to be written with a leading V. So the 100 in the book's "
+            "line is played as a second note and the C4 sounds at the setup_score default "
+            "velocity of 120, where the comment says velocity 100. Adding the V is the whole "
+            "of the fix. The pitch is left as the author wrote it: MIDI::Simple's note names "
+            "sit an octave below the scientific convention the book uses in its prose, so "
+            "'C4' here is MIDI 48 while the book's tables call C4 60. Both are correct inside "
+            "their own convention, and which one the code should follow is a separate "
+            "question from this one."
         ),
     ),
     Claim(
@@ -807,11 +814,14 @@ CLAIMS: tuple[Claim, ...] = (
         expected="exit 0",
         fix="$score->n('d' . ($base_ticks - $swing_amount), 42);",
         note=(
-            "In Perl the concatenation operator sits at the same precedence as + and -, "
-            "and they associate left, so 'd' . $base_ticks - $swing_amount is "
-            "('d48') - 12, which is -12. The downbeat line above it is the same expression "
-            "with +, so it passes 12 as a tick count and plays a 12-tick note instead of a "
-            "60-tick one. Parenthesising the arithmetic fixes both."
+            "In Perl the concatenation operator sits at the same precedence as + and -, and "
+            "they associate left, so 'd' . $base_ticks - $swing_amount is ('d48') - 12. A "
+            "string that begins with a letter has no numeric part, so 'd48' counts as 0 and "
+            "the expression is -12; n() refuses it with Unknown note/rest option: \"-12\". "
+            "The downbeat line above it is the same expression with +, and 0 + 12 is 12, so "
+            "it does not crash: it quietly plays a 12-tick note where the 60 ticks the "
+            "comment describes belong. Parenthesising the arithmetic fixes both lines, and "
+            "both perls this machine has refuse the same one at the same place."
         ),
     ),
     Claim(
@@ -869,7 +879,11 @@ CLAIMS: tuple[Claim, ...] = (
         note=(
             "The same argument-form problem as the simple MIDI example. A bare integer in "
             "n() is a note number, so every computed velocity between 80 and 119 is played "
-            "as an extra note and the real notes all sound at setup_score's default 120."
+            "as an extra note and the real notes all sound at setup_score's default 120. The "
+            "page's own text settles which side to change: it says velocity controls note "
+            "volume and timbre, and the point of the example is varying velocities over "
+            "time, so the computed number is meant as the volume and has to be written as "
+            "such for n() to read it that way."
         ),
     ),
     Claim(
@@ -881,12 +895,13 @@ CLAIMS: tuple[Claim, ...] = (
         verifier="perl_stdout",
         params={"code": P18_VOICE_LEADING, "extract": r"root position: (\d+)"},
         expected="15",
-        fix="# {result} semitones",
         note=(
             "The chords the code defines are 7 semitones apart in all three voices, so the "
-            "total is 21. Fifteen is the distance to F major voiced an octave higher, at "
-            "65, 69 and 72, which suggests the comment was written against the wrong "
-            "octave."
+            "total is 21. Fifteen is the distance to F major voiced an octave higher, at 65, "
+            "69 and 72, so the comment was written against a voicing the code does not use. "
+            "Changing the comment to 21 and changing the chord to that higher voicing both "
+            "make the page agree with itself, and the arithmetic does not choose between "
+            "them. No replacement is proposed."
         ),
     ),
     Claim(
@@ -939,14 +954,17 @@ CLAIMS: tuple[Claim, ...] = (
         kind=Kind.PITCH,
         page=14,
         quote="spanning MIDI pitches 60 to 84",
-        assertion="the melody's two octaves span MIDI 60 to 84",
+        assertion="octaves 4 and 5 span MIDI pitches 60 to 84",
         verifier="octave_span",
         params={"first_octave": 4, "last_octave": 5},
         expected=[60, 84],
         note=(
-            "84 is C6, the first note of the next octave up, so the range as written "
-            "includes a note outside the two octaves it names. Whether the intent is C4 to "
-            "C6 inclusive or C4 to B5 is the author's to settle."
+            "84 is C6, the first note of the octave above, so the range as written reaches "
+            "one note past the two octaves it names; those two octaves alone end at 83, which "
+            "is B5. The phrase can also be read as running to the boundary note that opens "
+            "the next octave, which is where 84 comes from. Whether the range is meant to "
+            "stop at B5 or to include the C above it is the author's to settle, and it is a "
+            "question about the prose rather than about the code."
         ),
     ),
 
@@ -965,23 +983,23 @@ CLAIMS: tuple[Claim, ...] = (
         expected=None,
     ),
     Claim(
-        id="env.perl-recommendation",
+        id="env.example-perl",
         kind=Kind.CODE,
         page=4,
         quote="a version identifier with a modern Perl, like use v5.40",
-        assertion="the version the preamble names is the version the examples need",
+        assertion="no example in the book needs a perl newer than the one this machine has",
         verifier="corpus_runs",
         params={"minimum": "5.40"},
         expected=None,
         category="fact",
         note=(
-            "Every snippet in this corpus runs on the perl that ships with macOS, which is older "
-            "than the version the preamble names. The preamble says 'like', so this may be a "
-            "suggestion rather than a requirement; a reader who takes it as one will find that the "
-            "first line of every example fails. Whether the book needs the newer perl is settled by "
-            "running the examples on both rather than by reading either version number, so a perl "
-            "at the named version is installed alongside the system one and every snippet runs on "
-            "each."
+            "The preamble gives 'use v5.40' as an example of a version identifier, so the "
+            "sentence describes how the book's examples are written rather than setting a "
+            "floor under them. What a reader actually needs is settled by running them: every "
+            "snippet in the book runs on perl 5.34.1, which is older than the version named, "
+            "so nothing here needs the newer one. The snippets that fail on 5.34.1 fail on "
+            "5.44.0 as well, so those failures are defects in the examples rather than version "
+            "requirements, and each has its own record."
         ),
     ),
     Claim(

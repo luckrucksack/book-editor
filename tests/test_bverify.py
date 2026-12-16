@@ -232,6 +232,32 @@ class PerlVersions(unittest.TestCase):
         self.assertIn(255, finding.evidence.result)
 
 
+class TheVersionQuestion(unittest.TestCase):
+    """A defect in an example is not a statement about the version the book asks for.
+
+    The preamble names a modern perl and gives "use v5.40" as an example of a
+    version identifier, so the sentence says how the examples are written rather
+    than setting a floor. A reader who takes the name as a floor installs a perl
+    they do not need. Running the examples settles it, and the answer is a fact
+    about the book rather than a fault in it: nothing here needs the newer perl,
+    so the claim holds. A snippet that fails on both perls is a defect in that
+    snippet, it is named here, and it has its own record.
+    """
+
+    def _question(self) -> Claim:
+        return next(c for c in CLAIMS if c.verifier == "corpus_runs")
+
+    def test_nothing_needing_a_newer_perl_is_a_verified_claim(self) -> None:
+        finding = run_claim(self._question())
+        self.assertIs(finding.verdict, Verdict.VERIFIED)
+        self.assertIn("older than", finding.reason)
+
+    def test_a_defect_is_named_as_a_defect_rather_than_a_version_requirement(self) -> None:
+        reason = run_claim(self._question()).reason
+        if "as well" in reason:
+            self.assertIn("defect rather than a version requirement", reason)
+
+
 class Corpus(unittest.TestCase):
     def test_ids_are_unique(self) -> None:
         ids = [c.id for c in CLAIMS]
