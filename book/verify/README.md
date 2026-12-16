@@ -58,3 +58,18 @@ The PDF is located from the iCloud Drive path the book's README names as
 canonical, falling back to the copy under `book/source/`. Its sha256 is checked
 against the pin before anything is read, because every page number in every
 record would be wrong against a different file.
+
+A perl at or above the version the book's preamble names is installed alongside
+the system one, and having both is what lets the engine tell a defect in the book
+apart from a version requirement:
+
+    brew install perl
+
+On this machine the system perl is 5.34.1 and the brewed one is 5.44.0. A snippet
+that will not run is run on every interpreter available, because "the book is
+wrong" and "this machine's perl is older than the book asks for" are different
+findings and only one of them is the author's to fix. The corpus-wide record on
+page 4 runs every snippet in the book on both and reports which failures survive
+the newer interpreter. Only those are defects. With a single interpreter, a
+failure can only be reported as unverifiable, which is the honest answer and a
+weaker one.
