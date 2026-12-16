@@ -19,6 +19,8 @@ from tests._fixture import ScratchCase, StoreDouble
 from viewer.intake import read_submission, submit, take
 from viewer.model import CATEGORIES, KINDS, ChangeError, ChangeSet
 from viewer.pages import Book
+from viewer.consistency import StyleSheet
+from viewer.server import ReviewApp
 
 PAGE_ONE = [
     "An interval is the pitch distance between two pitches in semitones.",
@@ -251,6 +253,68 @@ class Door(ScratchCase):
         with self.assertRaises(ChangeError) as caught:
             read_submission(path)
         self.assertIn("records", str(caught.exception))
+
+
+class Reaching(ScratchCase):
+    """A producer's file has to reach the panel, not only the store.
+
+    The load command writes records while the review app is running. If the app
+    keeps serving the set it read at startup, a finding that arrived is a
+    finding nobody sees, and that reads as a load that did nothing.
+    """
+
+    def setUp(self) -> None:
+        super().setUp()
+        page = self.pdf(PAGE_ONE)
+        self.surface = Surface(page, self.dir / "store")
+        # The app is built first, as it is when the server starts, and the load
+        # command then writes to the same store behind its back.
+        self.app = ReviewApp(
+            self.surface.book,
+            self.surface.changes,
+            StyleSheet.open(self.dir / "store" / "stylesheet.json"),
+        )
+
+    def submission(self, records) -> Path:
+        path = self.dir / "findings.json"
+        path.write_text(
+            json.dumps({"producer": "W3 verification engine", "records": records}),
+            encoding="utf-8",
+        )
+        return path
+
+    def test_a_record_the_load_command_wrote_appears_in_the_panel(self):
+        before = len(self.app.changes_payload()["changes"])
+        submit(self.submission([record()]), self.surface)
+        arrived = self.app.changes_payload()["changes"]
+        self.assertEqual(len(arrived), before + 1)
+        self.assertEqual(arrived[-1]["category"], "claim")
+        self.assertEqual(arrived[-1]["status"], "proposed")
+
+    def test_the_record_arrives_on_the_page_it_names_with_a_resolved_anchor(self):
+        submit(self.submission([record()]), self.surface)
+        served = self.app.changes_payload()["changes"][-1]
+        self.assertEqual(served["page"], 1)
+        self.assertFalse(served["anchor"]["page_level"])
+        self.assertTrue(served["anchor"]["boxes"])
+
+    def test_the_counts_the_panel_shows_include_it(self):
+        submit(self.submission([record()]), self.surface)
+        self.assertEqual(self.app.changes_payload()["counts"]["proposed"], 1)
+
+    def test_a_decision_made_in_the_panel_survives_the_next_read(self):
+        taken = submit(self.submission([record()]), self.surface).added[0]
+        self.app.resolve(taken.id, "accepted")
+        served = {c["id"]: c["status"] for c in self.app.changes_payload()["changes"]}
+        self.assertEqual(served[taken.id], "accepted")
+
+    def test_a_refused_record_never_appears_in_the_panel(self):
+        before = len(self.app.changes_payload()["changes"])
+        result = submit(
+            self.submission([record(original="the quick brown fox")]), self.surface
+        )
+        self.assertFalse(result.ok)
+        self.assertEqual(len(self.app.changes_payload()["changes"]), before)
 
 
 class Schema(unittest.TestCase):

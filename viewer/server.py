@@ -30,8 +30,42 @@ class ReviewApp:
 
     def __init__(self, book: Book, changes: ChangeSet, sheet: StyleSheet):
         self.book = book
-        self.changes = changes
-        self.sheet = sheet
+        self._changes = changes
+        self._sheet = sheet
+        self._changes_stamp = self._stamp(changes.path)
+        self._sheet_stamp = self._stamp(sheet.path)
+
+    @staticmethod
+    def _stamp(path: Path):
+        """What a file looked like when it was last read, or None if it is gone."""
+        try:
+            stat = path.stat()
+        except OSError:
+            return None
+        return (stat.st_mtime_ns, stat.st_size)
+
+    # The store is re-read when the file on disk has moved on. A producer writes
+    # its findings with the load command while this app is running, and a panel
+    # still serving the set it read at startup shows a finding that never
+    # arrived, which reads as "the load did nothing" rather than as a stale page.
+    # Every mutation here is saved in the same breath, so nothing is ever held
+    # unsaved and a re-read cannot lose a decision.
+
+    @property
+    def changes(self) -> ChangeSet:
+        stamp = self._stamp(self._changes.path)
+        if stamp != self._changes_stamp:
+            self._changes = ChangeSet.open(self._changes.path, self._changes.book)
+            self._changes_stamp = stamp
+        return self._changes
+
+    @property
+    def sheet(self) -> StyleSheet:
+        stamp = self._stamp(self._sheet.path)
+        if stamp != self._sheet_stamp:
+            self._sheet = StyleSheet.open(self._sheet.path)
+            self._sheet_stamp = stamp
+        return self._sheet
 
     # -- reading ------------------------------------------------------------
 

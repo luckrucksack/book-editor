@@ -111,6 +111,18 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; height: calc(
   border-top: 2px solid var(--del);
 }
 .mark.insert { background: rgba(26, 127, 55, .16); box-shadow: 0 0 0 1px var(--add); }
+/* A query proposes nothing, so it does not take the red of a replacement. It
+   gets a dotted amber outline, which reads as a question asked of the words
+   rather than an edit proposed to them. Without this rule a query draws no
+   mark at all, and a finding from the verification engine arrives on the page
+   invisible. */
+.mark.query { background: rgba(154, 103, 0, .12); box-shadow: 0 0 0 1px var(--hold); }
+.mark.query::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  border-top: 2px dotted var(--hold);
+}
 .mark.accepted { box-shadow: 0 0 0 2px var(--add); background: rgba(26, 127, 55, .12); }
 .mark.accepted::after { border-top-color: var(--add); }
 .mark.rejected { box-shadow: 0 0 0 1px var(--dim); background: rgba(87, 96, 106, .12); }
