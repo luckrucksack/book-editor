@@ -1,8 +1,9 @@
 # Writable paths, and who owns them
 
-For W2. The store's rail is gone, and this is the exact list of what is now
-writable. Written by W1 on Book Editor's instruction, so that W2 does not route
-around the guard or hold `book/` private out of caution.
+The exact list of what the code may write. W1 and W2 are the workstreams that
+built the ingest and the review surface; the names are historical and the list
+below is the current contract. The store's rail is gone, so this stands in its
+place.
 
 ## The rule
 
@@ -33,11 +34,12 @@ Open the store with `BookStore.open(root, find_repo())` as you already do in
 | `book/source/*.pdf` | W1 | yes |
 | `viewer/` | W2 | yes |
 
-`.gitignore` ignores `book/review/render/` and `book/review/draft/draft*` only.
-Everything else under `book/review/` is tracked, so your records and the final
-draft get committed.
+`.gitignore` ignores `book/review/render/` and `book/review/draft/draft*`, the
+ingest's `book/smoke/` and `book/proof/` runs, and the generated `export/`
+directory. Everything else under `book/review/` is tracked, so the records and
+the final draft get committed.
 
-## What W1 no longer writes
+## What the ingest does not write
 
 The ingest does not render pages and does not describe figures.
 
@@ -49,7 +51,7 @@ The ingest does not render pages and does not describe figures.
   backgrounds. No lines, no curves, no placed images. A chart needs one of those.
   See `book/report/shapes.json` for the census, per page.
 
-## What the ingest does write, for you
+## What the ingest writes
 
 `book/pages/pNNN.json` carries, per page:
 

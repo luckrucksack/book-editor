@@ -50,17 +50,37 @@ def open_store(root: str | None) -> BookStore:
 
 
 def resolve_source(given: str | None) -> Path:
+    """The PDF to read: the one named, then the environment, then the committed copy.
+
+    `bedit` and `bverify` both fall back to the copy under `book/source/`, so a
+    clean checkout runs with no arguments. This one used to refuse, which made
+    `bin/bedit-view` the only entry point that could not run from a fresh clone.
+    """
     if given:
-        path = Path(given).expanduser()
-        if not path.exists():
-            raise ViewerError(f"no such file: {path}")
-        return path
+        return _existing(Path(given).expanduser())
     import os
 
     from_env = os.environ.get("BEDIT_SOURCE")
     if from_env:
-        return Path(from_env).expanduser()
-    raise ViewerError("no source PDF given; pass --source /path/to/book.pdf")
+        return _existing(Path(from_env).expanduser())
+    candidates = sorted((find_repo() / BOOK_DIR / "source").glob("*.pdf"))
+    if len(candidates) == 1:
+        return candidates[0]
+    if not candidates:
+        raise ViewerError(
+            "no source PDF given and none in book/source/. Pass --source "
+            "/path/to/book.pdf (or set BEDIT_SOURCE)."
+        )
+    raise ViewerError(
+        "several PDFs in book/source/; name one with --source:\n  "
+        + "\n  ".join(str(c) for c in candidates)
+    )
+
+
+def _existing(path: Path) -> Path:
+    if not path.exists():
+        raise ViewerError(f"no such file: {path}")
+    return path
 
 
 class Surface:

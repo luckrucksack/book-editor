@@ -1,13 +1,15 @@
 # The book directory
 
-Everything derived from the book lands here, and `bedit ingest` writes nothing
-outside it.
+The book's material lives here, and `bedit ingest` writes nothing outside it.
 
 ```
 source/    the PDF, committed. A byte-identical copy of the file in iCloud Drive.
 text/      the extracted text: document.md for the whole book, pages/pNNN.md per page
 pages/     pNNN.json — the page's word grid and its code blocks
 report/    what the run found and what it checked: pages.json, shapes.json, ingest.json
+review/    the change records and the style sheet they are checked against
+verify/    the verification engine's findings (see verify/README.md)
+prose/     a prose pass's submission, in the change-record form
 ```
 
 `smoke/` and `proof/` are generated run output and are gitignored. `bedit smoke`

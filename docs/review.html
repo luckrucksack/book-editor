@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review sheet — 01 Musical Creativity with Perl</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2.5rem 1.5rem 4rem;
+  font: 16px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #14161a; background: #fff;
+}
+main, header { max-width: 60rem; margin: 0 auto; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .4rem; letter-spacing: -.01em; }
+h2 { font-size: 1.05rem; margin: 0; letter-spacing: -.005em; }
+.byline { margin: 0 0 1.4rem; color: #5b616e; }
+.tally { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 0 0 1.8rem;
+  padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.tally b { font-weight: 600; }
+.files { border: 1px solid #e2e5ea; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 0 0 2.6rem; }
+.files h2 { margin: 0 0 .7rem; }
+.files ol { margin: 0; padding-left: 1.3rem; }
+.files li { margin: .35rem 0; }
+.files .what { color: #5b616e; }
+a { color: #0b57d0; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; border-radius: 3px; }
+.page { border-top: 1px solid #e2e5ea; padding: 1.5rem 0 0; margin: 0 0 1.6rem; }
+.page > header { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 1rem; }
+.page > header .count { color: #5b616e; font-size: .85rem; }
+.note { border-left: 3px solid #d7dbe2; padding: .1rem 0 .1rem 1rem; margin: 0 0 1.4rem; }
+.note:last-child { margin-bottom: .4rem; }
+.note.q { border-left-color: #c8a24a; }
+.note.c { border-left-color: #4a86c8; }
+.note-head { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-bottom: .5rem; }
+.kind { font-size: .78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em; padding: .1rem .45rem; border-radius: 4px; }
+.kind.c { background: #e8f0fa; color: #17457a; }
+.kind.q { background: #f7efdb; color: #6b5210; }
+.cat { font-size: .8rem; color: #5b616e; }
+.id { font: .8rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #8a909c; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; margin: 0 0 .6rem; }
+dt { color: #5b616e; font-size: .85rem; padding-top: .08rem; }
+dd { margin: 0; }
+code, .word { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+.word { background: #f1f3f6; border-radius: 3px; padding: .05rem .3rem; }
+.none { color: #8a909c; }
+.reason { margin: 0; max-width: 52rem; }
+.status { font-size: .8rem; color: #5b616e; }
+footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
+  padding-top: 1.2rem; color: #5b616e; font-size: .87rem; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e6e8ec; background: #16181d; }
+  .byline, dt, .cat, .status, .page > header .count, .files .what, footer { color: #9aa1ad; }
+  .files, .page, footer { border-color: #2b2f37; }
+  .note { border-left-color: #333842; }
+  .note.c { border-left-color: #4a86c8; }
+  .note.q { border-left-color: #c8a24a; }
+  .kind.c { background: #1d2b3d; color: #a8c8ee; }
+  .kind.q { background: #322b16; color: #e6cd8c; }
+  .word { background: #23262d; }
+  .id { color: #767d89; }
+  a { color: #8ab4f8; }
+}
+</style>
+<header>
+<h1>Review sheet — 01 Musical Creativity with Perl</h1>
+<p class="byline">Gene Boggs, 28 pages. Every note recorded against the book, in page order.</p>
+<ul class="tally">
+<li><b>37</b> notes</li>
+<li><b>27</b> corrections</li>
+<li><b>10</b> questions</li>
+<li><b>17</b> pages touched</li>
+</ul>
+<section class="files">
+<h2>The book, with the notes drawn on it</h2>
+<ol><li><a href="https://drive.google.com/open?id=1UJjjHB2fnPRfF7T64vaz9vpF9WLICEMI">original-changes-marked.pdf</a> <span class="what">— the book exactly as printed, with a yellow mark on each place flagged</span></li>
+<li><a href="https://drive.google.com/open?id=1cLsTvVUNRwuYuc5l50EtymOsQKg-XbBa">corrected-corrections-marked.pdf</a> <span class="what">— the corrections written in where the old words sat, each one marked</span></li>
+<li><a href="https://drive.google.com/open?id=1YPfebS5NKy4VckyLW-KHhxyQb7iE0QEA">corrected-clean.pdf</a> <span class="what">— the corrected text with no marks on it</span></li></ol>
+<p class="what">All three are in <a href="https://drive.google.com/drive/folders/1vgDNguEeqHTTBcTrmHOV0WmGp9qMKEPu">one folder</a>.</p>
+</section>
+</header>
+<main>
+<section class="page">
+<header><h2>Page 2</h2><span class="count">1 note</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">cc05e44c6</span>
+<span class="status">page 2 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">(Advanced)**</span></dd><dt>Proposed</dt><dd><span class="word">(Advanced)</span></dd></dl>
+<p class="reason">the source&#x27;s Markdown bold markers were not stripped here, so the table of contents prints two asterisks after the parenthetical. The other three part titles carry no asterisks</p>
+</article>
+</section><section class="page">
+<header><h2>Page 3</h2><span class="count">1 note</span></header>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">layout</span>
+<span class="id">c040b0821</span>
+<span class="status">page 3 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">the whole page</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">this page holds no text at all: no heading, no prose, no code, no page number, and no shading band. If it is deliberate front matter (a blank verso or a part divider) it needs no change. If it is not deliberate, a page is missing from the PDF. Confirm which</p>
+</article>
+</section><section class="page">
+<header><h2>Page 4</h2><span class="count">7 notes</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c4417df59</span>
+<span class="status">page 4 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">While books exist on music theory and creativity, and books exist on musical computer programming, few resources directly address creativity itself in code.</span></dd><dt>Proposed</dt><dd><span class="word">There are books on music theory and creativity, and books on musical computer programming, but few resources directly address creativity itself in code.</span></dd></dl>
+<p class="reason">The sentence opens the book by contrasting it with other books, and the frame costs it two clauses that say almost the same thing: books exist on music theory, books exist on musical programming. The replacement keeps the author&#x27;s own words from &#x27;few resources&#x27; onward and states the two kinds of book once each. A reader who opens the book here gets the same claim in fewer words.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c6b9d2567</span>
+<span class="status">page 4 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Music programming tutorials often stop at basic MIDI output or standard data structures, without showing how to compose with complex variation, structural evolution, and artistic intent.</span></dd><dt>Proposed</dt><dd><span class="word">Music programming tutorials often stop at basic MIDI output or standard data structures. They never show you how a piece can vary, how its structure can evolve, or where the composer&#x27;s intent comes in.</span></dd></dl>
+<p class="reason">The sentence ends on three abstract nouns with matching modifiers, which is the cadence the style guide flags, and it is 32 words long. The replacement keeps the author&#x27;s meaning and most of his words, but turns the three nouns into three clauses and gives the paragraph a 10-word sentence to land on. It also breaks the tail, which is the book&#x27;s measured defect.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c4ea3e60d</span>
+<span class="status">page 4 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">A central rule of musical programming is that thoughtful, intricate, or elaborate logic creates more engaging music.</span></dd><dt>Proposed</dt><dd><span class="word">A central rule of musical programming is that intricate logic creates more engaging music.</span></dd></dl>
+<p class="reason">Three adjectives stand in front of &#x27;logic&#x27; and two of them are doing the same job: thoughtful, intricate, and elaborate all describe the same quality, and the sentence is stating one rule. One adjective carries it. The sentence drops from 19 words to 14 and the rule reads more firmly for it.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">ceb6bbfca</span>
+<span class="status">page 4 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Programs with layered rules, creative variation, and smart constraints generate music that has the potential to excite the listener.</span></dd><dt>Proposed</dt><dd><span class="word">Programs with layered rules and smart constraints make music that excites the listener.</span></dd></dl>
+<p class="reason">Two faults in one sentence. The three-item list repeats &#x27;creative variation&#x27;, which is the same idea as &#x27;complex variation&#x27; two sentences earlier, and &#x27;has the potential to excite&#x27; hedges a claim the book should be making plainly. The replacement keeps the two items that are not a repeat and turns the hedge into a claim, using the author&#x27;s own verb. 17 words become 13.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c016c372b</span>
+<span class="status">page 4 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">It is written for programmers who want to delve into music or musicians who want to jump into programming.</span></dd><dt>Proposed</dt><dd><span class="word">It is written for programmers who want to get into music or musicians who want to jump into programming.</span></dd></dl>
+<p class="reason">&#x27;delve into&#x27; is the elevated verb where the plain one belongs, and the sentence&#x27;s second half already uses the plain one: musicians &#x27;jump into&#x27; programming. Making the halves match costs one word and removes the only instance of the tell on the page.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">ca1cfd183</span>
+<span class="status">page 4 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Going forward, all code examples will assume either the standard Perl program preamble syntax of the env &#x27;shebang&#x27; followed by strict, warnings, and feature imports or a version identifier with a modern Perl, like use v5.40.</span></dd><dt>Proposed</dt><dd><span class="word">Going forward, all code examples will assume one of two preambles. Either the standard Perl program preamble, with the env &#x27;shebang&#x27; followed by strict, warnings, and feature imports, or a version identifier with a modern Perl, like use v5.40.</span></dd></dl>
+<p class="reason">One sentence carries an either/or choice in which the first branch is a 20-word noun phrase, so the reader holds &#x27;either&#x27; across 25 words before reaching &#x27;or&#x27;. The replacement states that there are two preambles in 11 words and then gives them. Same words, same rule, and the choice is visible before it is spelled out.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c3c966b26</span>
+<span class="status">page 4 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">To accomplish this efficiently, the examples throughout this book rely on high-level modules (such as Music::Scales and Music::Duration::Partition) to manage details, with modern Perl syntax (such as try/catch, signatures, &quot;post-deref,&quot; etc.) for clean and expressive programming.</span></dd><dt>Proposed</dt><dd><span class="word">To accomplish this efficiently, the examples rely on high-level modules such as Music::Scales and Music::Duration::Partition to manage details. They also use modern Perl syntax, such as try/catch, signatures, and post-deref, for clean and expressive programming.</span></dd></dl>
+<p class="reason">The sentence carries two ideas and interrupts itself twice to do it, so the reader is 33 words in before the main clause finishes. Splitting it gives each idea its own sentence, 19 words and 21 words, and drops the parentheses that were holding the examples away from what they exemplify. Nothing is lost; &#x27;throughout this book&#x27; goes because the sentence is in the book.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 5</h2><span class="count">2 notes</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c8711b187</span>
+<span class="status">page 5 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Instead of saving audio events to a static file on disk, real-time systems output live MIDI messages (such as note_on, note_off, control_change, timing clocks, etc.) directly to software synthesizers or hardware instruments [1, 137, 144].</span></dd><dt>Proposed</dt><dd><span class="word">Instead of saving audio events to a static file on disk, real-time systems output live MIDI messages directly to software synthesizers or hardware instruments [1, 137, 144]. The messages carry note_on, note_off, control_change, and timing clock events.</span></dd></dl>
+<p class="reason">The sentence puts a four-item list inside parentheses in the middle of its main clause, and ends the list on &#x27;etc.&#x27;, which tells the reader the list was not the point. The replacement lets the clause finish, then gives the message names their own 13-word sentence where they can be read. The citation stays with the claim it supports.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">cc4911fe3</span>
+<span class="status">page 5 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Rather than pausing execution with blocking delays like sleep(), real-time MIDI relies on non-blocking asynchronous event loops and high-precision periodic timers to schedule events dynamically, enabling interactive, generative, and live algorithmic music creation [1, 137].</span></dd><dt>Proposed</dt><dd><span class="word">Rather than pausing execution with blocking delays like sleep(), real-time MIDI relies on non-blocking asynchronous event loops and high-precision periodic timers to schedule events dynamically. That is what makes interactive, generative, and live algorithmic music possible [1, 137].</span></dd></dl>
+<p class="reason">The sentence is 33 words and does three jobs: it says what real-time MIDI does not do, what it does instead, and what that makes possible. The trailing &#x27;enabling&#x27; clause is where a reader loses the thread, because it hangs a fourth idea off a sentence that already had three. Splitting at &#x27;enabling&#x27; gives the payoff its own 15-word sentence.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 6</h2><span class="count">1 note</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c455514a7</span>
+<span class="status">page 6 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">In code, a musical note can be described as a multi-dimensional vector of numeric things like pitch (high or low), duration (long or short), and velocity (loud or soft):</span></dd><dt>Proposed</dt><dd><span class="word">In code, a musical note is a little vector of a pitch (high or low) and a duration (long or short):</span></dd></dl>
+<p class="reason">The author&#x27;s own Perl.com article states this in one line: &#x27;A note is a little vector of a pitch (high or low) and a duration (long or short).&#x27; The book&#x27;s version inflates it with &#x27;multi-dimensional&#x27; and &#x27;of numeric things like&#x27;, and then names velocity, which the third bullet below already defines on its own line. Handing him his own sentence back keeps his phrasing, removes the inflation, and stops the sentence and the bullet list saying the same thing twice.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 7</h2><span class="count">3 notes</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">consistency</span>
+<span class="id">ca02b2311</span>
+<span class="status">page 7 · accepted</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">midi</span></dd><dt>Proposed</dt><dd><span class="word">MIDI</span></dd></dl>
+<p class="reason">the book writes MIDI in capitals 112 times and in lower case 4 times; this is a code comment, so it is text and not a Perl identifier</p>
+</article>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">claim</span>
+<span class="id">cffd0eb25</span>
+<span class="status">page 7 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word"># 2 1 2 2 1 2 2</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">the code prints the step intervals its comment shows — the book says [&#x27;2 1 2 2 1 2 2&#x27;], the code prints &#x27;2 1 2 2 1 2&#x27;. The comment&#x27;s seven numbers are the natural minor pattern, and they are right as a statement about the scale. The print has six of them because get_scale_MIDI returned seven pitches, so the step from the seventh back up to the octave is never computed. The six printed are the first six steps of the pattern the comment names. Which side to change is the same octave question the comment above raises, so this is a query rather than a replacement.</p>
+</article>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">claim</span>
+<span class="id">c24d16bea</span>
+<span class="status">page 7 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word"># 57, 59, 60, 62, 64, 65, 67, 69</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">get_scale_MIDI(&#x27;A&#x27;, 4, &#x27;minor&#x27;) returns 57, 59, 60, 62, 64, 65, 67, 69 — the book says [&#x27;57 59 60 62 64 65 67 69&#x27;], the code prints &#x27;69 71 72 74 76 77 79&#x27;. Two independent reproductions of this contradiction now exist: this engine ran the code, and the viewer&#x27;s workstream ran it separately, both getting 69 71 72 74 76 77 79. The comment&#x27;s eight values are the octave-3 scale, 57 59 60 62 64 65 67, with the octave-4 tonic 69 appended, which the library never returns as one scale. The comment on that line and the call on that line cannot both be right as written: either the comments belong to an octave-3 call, or the call asks for the wrong octave. Which of the two to change is the author&#x27;s to settle, so this is a query rather than a replacement.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 8</h2><span class="count">1 note</span></header>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">claim</span>
+<span class="id">c35f03f05</span>
+<span class="status">page 8 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">my %lengths = midi_dump(&#x27;length&#x27;);</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">the code that builds the duration table prints the table page 7 states — the book says [&#x27;384,192,96,48,24&#x27;], the code prints &#x27;,,,,&#x27;. The code prints a table of zeros where the page-7 table it exists to build says a whole note is 4 quarter notes and 384 ticks. Two faults, and correcting either one alone is not enough. midi_dump(&#x27;length&#x27;) returns a hash reference, so assigning it to a hash builds a one-key hash and every lookup comes back undef. And the key is the wrong one: MIDI::Util keeps &#x27;length&#x27; and &#x27;ticks&#x27; side by side, &#x27;length&#x27; counting quarter notes and &#x27;ticks&#x27; holding the same values already multiplied by 96, which is the column this table is headed with. The line directly above the call asks for the second of those in as many words, so the page disagrees with itself here. Reading the reference and asking for ticks together, with my $lengths = midi_dump(&#x27;ticks&#x27;); and my $ticks_96 = $lengths-&gt;{$symbol};, reproduces the page-7 table row for row: wn 4 384 96, hn 2 192 48, qn 1 96 24, en 0.5 48 12, sn 0.25 24 6.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 9</h2><span class="count">3 notes</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c4956a028</span>
+<span class="status">page 9 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Writing music software requires managing multi-dimensional state. Your programs must keep track of pitch choices, duration ticks, and active synth channels all at the same time.</span></dd><dt>Proposed</dt><dd><span class="word">Writing music software means keeping track of pitch choices, duration ticks, and active synth channels all at the same time.</span></dd></dl>
+<p class="reason">Two sentences say one thing. The first names the subject in the abstract, &#x27;managing multi-dimensional state&#x27;, with a gerund standing where the actor belongs; the second names it with the three things the state actually holds. Merging them keeps the author&#x27;s own concrete words, drops the abstraction, and takes the paragraph&#x27;s opening from 37 words to 19.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">cb847f802</span>
+<span class="status">page 9 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">A music program moves sequentially through distinct phases: setting up the environment and variable scoping, executing loops and variation subroutines to build-up state in memory (often with a musical score object), and handling file I/O to write out MIDI files.</span></dd><dt>Proposed</dt><dd><span class="word">A music program moves through three phases in order. It sets up the environment and scopes its variables. It executes loops and variation subroutines to build state in memory, usually in a score object. Then it handles file I/O to write out MIDI files.</span></dd></dl>
+<p class="reason">This is the longest real prose sentence in the book at 41 words, and its three phases are buried in a colon list where each item is 10 to 14 words long and the second one interrupts itself with a parenthesis. The replacement says there are three phases, then gives one sentence each, 9, 8, 15 and 11 words. The list becomes readable and the paragraph gains the short sentences the book is short of.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c96681920</span>
+<span class="status">page 9 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Also, using descriptive variable and subroutine names, such as $beats, bass(), or section_A(), saves you time and brain cells when revisiting and trying to understand your code, and your future self will thank you.</span></dd><dt>Proposed</dt><dd><span class="word">Descriptive variable and subroutine names, such as $beats, bass(), or section_A(), save you time and brain cells when you revisit your code. Your future self will thank you.</span></dd></dl>
+<p class="reason">The sentence opens on &#x27;Also,&#x27; which adds nothing, and ends by saying its own point a second time: if good names save you time and brain cells, the reader already knows the future self is grateful. The replacement drops the opener, fixes the subject-verb agreement the participial opening was hiding, and gives the joke its own short sentence where it lands. The author&#x27;s phrasing survives intact.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 11</h2><span class="count">3 notes</span></header>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">fact</span>
+<span class="id">c3fa0b223</span>
+<span class="status">page 11 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">machines 2, 159.</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">stray numerals sit in the running text of this chapter — &#x27;to and from machines 2, 159.&#x27;, &#x27;categories 159:&#x27;, &#x27;chunk blocks 159:&#x27;, &#x27;delta times 159.&#x27; They read as reference markers left behind by the drafting tool rather than as part of the sentence. Confirm they should be removed, and whether other chapters carry the same</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">cc53e4d6a</span>
+<span class="status">page 11 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">MIDI does not transmit actual audio, rather, it sends lightweight data messages that tell synthesizers which notes to play, how loud to play them, when to turn them off, and how to apply various dynamic parameters 2, 98.</span></dd><dt>Proposed</dt><dd><span class="word">MIDI transmits no audio. It sends lightweight data messages that tell a synthesizer which notes to play, how loud to play them, and when to turn them off. It also carries various dynamic parameters 2, 98.</span></dd></dl>
+<p class="reason">The sentence joins two independent clauses with a comma, which is the grammar fault, and then lists four things the messages do in one breath, 36 words in all. The replacement makes the first statement a 4-word sentence, keeps the three actions the messages perform, and gives the fourth its own short sentence. The citation stays with the claim it supports.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">claim</span>
+<span class="id">c8a094a63</span>
+<span class="status">page 11 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">$score-&gt;n(&#x27;wn&#x27;, &#x27;C4&#x27;, 100); # duration whole-note, pitch c4, velocity 100</span></dd><dt>Proposed</dt><dd><span class="word">$score-&gt;n(&#x27;wn&#x27;, &#x27;C4&#x27;, &#x27;V100&#x27;); # duration whole-note, pitch c4, velocity 100</span></dd></dl>
+<p class="reason">the example writes one whole note at C4 with velocity 100, as its comment says — the book says [[48, 100]], the file holds [[48, 120], [100, 120]]. MIDI::Simple reads each argument to n() by its form: a bare integer is a note number, and volume has to be written with a leading V. So the 100 in the book&#x27;s line is played as a second note and the C4 sounds at the setup_score default velocity of 120, where the comment says velocity 100. Adding the V is the whole of the fix. The pitch is left as the author wrote it: MIDI::Simple&#x27;s note names sit an octave below the scientific convention the book uses in its prose, so &#x27;C4&#x27; here is MIDI 48 while the book&#x27;s tables call C4 60. Both are correct inside their own convention, and which one the code should follow is a separate question from this one. the words here should read: $score-&gt;n(&#x27;wn&#x27;, &#x27;C4&#x27;, &#x27;V100&#x27;); # duration whole-note, pitch c4, velocity 100.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 14</h2><span class="count">1 note</span></header>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">claim</span>
+<span class="id">c2e6dff7f</span>
+<span class="status">page 14 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">spanning MIDI pitches 60 to 84).</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">octaves 4 and 5 span MIDI pitches 60 to 84 — the book says [60, 84], computed [60, 83]. 84 is C6, the first note of the octave above, so the range as written reaches one note past the two octaves it names; those two octaves alone end at 83, which is B5. The phrase can also be read as running to the boundary note that opens the next octave, which is where 84 comes from. Whether the range is meant to stop at B5 or to include the C above it is the author&#x27;s to settle, and it is a question about the prose rather than about the code.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 15</h2><span class="count">1 note</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c2a951b7e</span>
+<span class="status">page 15 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">While basic timing relies on steady subdivisions of the measure (such as quarter notes, eighth notes, or sixteenth notes), groove and feel emerge from the subtle interplay of repetition and syncopation.</span></dd><dt>Proposed</dt><dd><span class="word">Basic timing relies on steady subdivisions of the measure. Groove and feel emerge from the subtle interplay of repetition and syncopation.</span></dd></dl>
+<p class="reason">The sentence holds a contrast open across a 9-word parenthesis that names quarter, eighth and sixteenth notes, which the book has already introduced by this page. Dropping the parenthesis and the &#x27;While&#x27; lets both halves stand as sentences, 9 words and 13, and the contrast lands harder when the reader is not holding it across a bracket.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 16</h2><span class="count">3 notes</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c262fbc43</span>
+<span class="status">page 16 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">The MIDI::Drummer::Tiny counter attribute tracks elapsed beats as notes are generated, while the MIDI::Util dura_size function converts the duration names that the MIDI module recognizes, into numeric, rhythmic duration subdivisions for time calculation and score alignment.</span></dd><dt>Proposed</dt><dd><span class="word">The MIDI::Drummer::Tiny counter attribute tracks elapsed beats as notes are generated. The MIDI::Util dura_size function converts the duration names that the MIDI module recognizes into numeric, rhythmic subdivisions for time calculation and score alignment.</span></dd></dl>
+<p class="reason">Two unrelated modules are described in one 40-word sentence joined by &#x27;while&#x27;, so a reader following the counter attribute runs into a second subject without a full stop to mark the change. The replacement gives each module its own sentence, 14 words and 26, and drops the comma that was sitting between &#x27;recognizes&#x27; and &#x27;into&#x27;.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">cd240a062</span>
+<span class="status">page 16 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Keeping track of elapsed beats, ticks, or measures is essential to process musical events in order and maintain synchronization between rhythmic drum patterns and tonal parts (such as basslines and melodies).</span></dd><dt>Proposed</dt><dd><span class="word">Keeping track of elapsed beats, ticks, or measures is essential. Musical events must be processed in order, and the drum patterns must stay in sync with the tonal parts, such as basslines and melodies.</span></dd></dl>
+<p class="reason">The sentence loads two purposes onto one gerund subject and then brackets an example inside the second one, which is where 31 words stop being followable. The replacement states the requirement in 10 words, then gives the two consequences a sentence of their own with the examples as part of the line rather than a parenthesis.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">claim</span>
+<span class="id">c365b1c09</span>
+<span class="status">page 16 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">$score-&gt;n(&#x27;d&#x27; . $base_ticks - $swing_amount, 42);</span></dd><dt>Proposed</dt><dd><span class="word">$score-&gt;n(&#x27;d&#x27; . ($base_ticks - $swing_amount), 42);</span></dd></dl>
+<p class="reason">the swing example runs and writes a swung hi-hat part — the example exited 255 on every perl this machine has (5.34.1, 5.44.0): Unknown note/rest option: &quot;-12&quot; at /var/folders/86/v7zcbdl57yn6dqlk4dshvqj40000gn/T/bverify-perl-_bjhvkwq/snippet.pl line 12. In Perl the concatenation operator sits at the same precedence as + and -, and they associate left, so &#x27;d&#x27; . $base_ticks - $swing_amount is (&#x27;d48&#x27;) - 12. A string that begins with a letter has no numeric part, so &#x27;d48&#x27; counts as 0 and the expression is -12; n() refuses it with Unknown note/rest option: &quot;-12&quot;. The downbeat line above it is the same expression with +, and 0 + 12 is 12, so it does not crash: it quietly plays a 12-tick note where the 60 ticks the comment describes belong. Parenthesising the arithmetic fixes both lines, and both perls this machine has refuse the same one at the same place. the words here should read: $score-&gt;n(&#x27;d&#x27; . ($base_ticks - $swing_amount), 42);.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 18</h2><span class="count">4 notes</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c4c2fd654</span>
+<span class="status">page 18 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">core,  harmony  is</span></dd><dt>Proposed</dt><dd><span class="word">core, harmony is</span></dd></dl>
+<p class="reason">doubled spaces were left behind where the source&#x27;s bold markup was stripped; they print as a visible gap either side of the word</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c3e923bbc</span>
+<span class="status">page 18 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Building harmonic progressions requires generating chord progressions and managing smooth transitions and voice leading.</span></dd><dt>Proposed</dt><dd><span class="word">Building harmonic progressions means choosing the chords and moving between them smoothly, with attention to voice leading.</span></dd></dl>
+<p class="reason">The sentence says that building progressions requires generating progressions, which is the same thing twice, and &#x27;managing smooth transitions&#x27; leaves out whoever is doing the managing. The replacement names the two acts a composer actually performs and keeps the term voice leading, which the section goes on to define.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c82c5ba70</span>
+<span class="status">page 18 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">At its core, harmony is the vertical organization of sound created when two or more distinct pitches sound simultaneously, producing chords that establish tonal context, tension, and resolution.</span></dd><dt>Proposed</dt><dd><span class="word">At its core, harmony is the vertical organization of sound created when two or more distinct pitches sound simultaneously. The chords it produces establish tonal context, tension, and resolution.</span></dd></dl>
+<p class="reason">The definition is 28 words long because a participial clause is carrying the second half of it, and the three-item list at the end arrives before the reader has finished the definition. Splitting at &#x27;producing&#x27; gives the definition 18 words and the consequence 12, and the triad reads as three separate things rather than a cadence.</p>
+</article>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">ceb89232c</span>
+<span class="status">page 18 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Voice leading is the horizontal management of individual pitch lines (or &quot;voices&quot;) as they transition from one chord to the next, seeking to minimize wide pitch leaps and produce smooth, natural motion across a musical progression.</span></dd><dt>Proposed</dt><dd><span class="word">Voice leading is the horizontal management of individual pitch lines, or &quot;voices&quot;, as they move from one chord to the next. Its aim is to minimize wide pitch leaps and produce smooth, natural motion across a progression.</span></dd></dl>
+<p class="reason">The sentence is a definition followed by an aim, run together with a participle, and it interrupts the definition with a parenthetical. The replacement ends the definition where it ends, then gives the aim its own sentence, 21 words each. &#x27;transition&#x27; becomes &#x27;move&#x27;, which is the plainer verb and the one the rest of the section uses.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 19</h2><span class="count">2 notes</span></header>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">layout</span>
+<span class="id">cf13bb909</span>
+<span class="status">page 19 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">print &quot;Distance to root</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">the code block that begins on page 18 ends there at &#x27;my $f_maj_inv = [60, 65, 69]; # C F A&#x27; and these two print statements are stranded alone at the top of page 19, with the rest of the page empty. Either the block should not break here, or text that belonged on this page is missing. Confirm which</p>
+</article>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">claim</span>
+<span class="id">cdfb128df</span>
+<span class="status">page 19 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word"># 15 semitones</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">the distance from C major to F major in root position is 15 semitones — the book says [&#x27;15&#x27;], the code prints &#x27;21&#x27;. The chords the code defines are 7 semitones apart in all three voices, so the total is 21. Fifteen is the distance to F major voiced an octave higher, at 65, 69 and 72, so the comment was written against a voicing the code does not use. Changing the comment to 21 and changing the chord to that higher voicing both make the page agree with itself, and the arithmetic does not choose between them. No replacement is proposed.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 20</h2><span class="count">1 note</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">claim</span>
+<span class="id">cee4c7849</span>
+<span class="status">page 20 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">$score-&gt;n(&#x27;en&#x27;, $pitch, $velocity);</span></dd><dt>Proposed</dt><dd><span class="word">$score-&gt;n(&#x27;en&#x27;, $pitch, &#x27;V&#x27; . $velocity);</span></dd></dl>
+<p class="reason">each note carries the velocity the code computed, and every pitch is in C minor — the book says {&#x27;count&#x27;: 8, &#x27;channels&#x27;: [0], &#x27;outside_scale&#x27;: [], &#x27;outside_velocity&#x27;: []}, the file holds {&#x27;count&#x27;: 16, &#x27;channels&#x27;: [0], &#x27;outside_scale&#x27;: [82, 91, 93, 96, 107, 111, 113, 118], &#x27;outside_velocity&#x27;: [120]}. The same argument-form problem as the simple MIDI example. A bare integer in n() is a note number, so every computed velocity between 80 and 119 is played as an extra note and the real notes all sound at setup_score&#x27;s default 120. The page&#x27;s own text settles which side to change: it says velocity controls note volume and timbre, and the point of the example is varying velocities over time, so the computed number is meant as the volume and has to be written as such for n() to read it that way. the words here should read: $score-&gt;n(&#x27;en&#x27;, $pitch, &#x27;V&#x27; . $velocity);.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 21</h2><span class="count">1 note</span></header>
+<article class="note c">
+<div class="note-head">
+<span class="kind c">correction</span>
+<span class="cat">style</span>
+<span class="id">c1a9dd2b5</span>
+<span class="status">page 21 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">By oscillating pitch bend values slightly above and below the center at 0 (for instance, using a sine wave function), you can create natural vibrato on sustained notes:</span></dd><dt>Proposed</dt><dd><span class="word">By oscillating pitch bend values slightly above and below the center at 0, you can create natural vibrato on sustained notes:</span></dd></dl>
+<p class="reason">The parenthesis splits the sentence&#x27;s main clause in half to say &#x27;for instance, using a sine wave function&#x27;, and the code directly below uses sin() to do exactly that, so the reader is told twice. Removing it leaves 22 words and an unbroken clause, and the example arrives where it can be seen.</p>
+</article>
+</section><section class="page">
+<header><h2>Page 27</h2><span class="count">2 notes</span></header>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">claim</span>
+<span class="id">c39853fde</span>
+<span class="status">page 27 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">CC7 Volume, CC10 Pan, CC11 Expression, CC64 Sustain)</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">fixed by MIDI 1.0 control change assignments, which this package does not carry, so there is nothing here to compute and no offline authority to check it against.</p>
+</article>
+<article class="note q">
+<div class="note-head">
+<span class="kind q">question</span>
+<span class="cat">consistency</span>
+<span class="id">cfc5463f4</span>
+<span class="status">page 27 · proposed</span>
+</div>
+<dl><dt>Printed</dt><dd><span class="word">Channel 10 percussion sounds</span></dd><dt>Proposed</dt><dd><span class="none">no rewrite proposed</span></dd></dl>
+<p class="reason">a question rather than a computation: the glossary names the percussion channel in the one-based numbering the specification uses, while every code comment in the book names it zero-based. Page 15 is the only place that gives both forms, so the book is not wrong. A reader who takes the glossary entry to an API that counts from zero will be one channel off.</p>
+</article>
+</section>
+</main>
+<footer>
+<p>A correction says the words on the left should read as the words on the right. A question asks for a decision and proposes no rewrite, which is why the questions appear only in the first PDF — there is nothing to draw.</p>
+<p>Generated from <code>book/review/changes.json</code> by <code>tools/make_review_sheet.py</code>. Regenerate it after any change to the store.</p>
+</footer>
+</html>
