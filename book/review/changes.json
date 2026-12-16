@@ -4533,6 +4533,652 @@
         "side": null,
         "page_level": false
       }
+    },
+    {
+      "id": "cffd0eb25",
+      "page": 7,
+      "kind": "query",
+      "category": "claim",
+      "original": "# 2 1 2 2 1 2 2",
+      "replacement": "",
+      "reason": "the code prints the step intervals its comment shows \u2014 the book says ['2 1 2 2 1 2 2'], the code prints '2 1 2 2 1 2'. The comment's seven numbers are the natural minor pattern, and they are right as a statement about the scale. The print has six of them because get_scale_MIDI returned seven pitches, so the step from the seventh back up to the octave is never computed. The six printed are the first six steps of the pattern the comment names. Which side to change is the same octave question the comment above raises, so this is a query rather than a replacement.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 7,
+        "rect": [
+          468.07037353515625,
+          512.3715209960938,
+          569.1857299804688,
+          524.8345336914062
+        ],
+        "boxes": [
+          [
+            468.07037353515625,
+            512.3715209960938,
+            474.6703796386719,
+            524.8345336914062
+          ],
+          [
+            481.572509765625,
+            512.3715209960938,
+            488.1725158691406,
+            524.8345336914062
+          ],
+          [
+            495.07470703125,
+            512.3715209960938,
+            501.6747131347656,
+            524.8345336914062
+          ],
+          [
+            508.57684326171875,
+            512.3715209960938,
+            515.1768188476562,
+            524.8345336914062
+          ],
+          [
+            522.0791625976562,
+            512.3715209960938,
+            528.6791381835938,
+            524.8345336914062
+          ],
+          [
+            535.581298828125,
+            512.3715209960938,
+            542.1812744140625,
+            524.8345336914062
+          ],
+          [
+            549.08349609375,
+            512.3715209960938,
+            555.6834716796875,
+            524.8345336914062
+          ],
+          [
+            562.5857543945312,
+            512.3715209960938,
+            569.1857299804688,
+            524.8345336914062
+          ]
+        ],
+        "before": "@intervals\\n\";",
+        "after": "6.",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c24d16bea",
+      "page": 7,
+      "kind": "query",
+      "category": "claim",
+      "original": "# 57, 59, 60, 62, 64, 65, 67, 69",
+      "replacement": "",
+      "reason": "get_scale_MIDI('A', 4, 'minor') returns 57, 59, 60, 62, 64, 65, 67, 69 \u2014 the book says ['57 59 60 62 64 65 67 69'], the code prints '69 71 72 74 76 77 79'. Two independent reproductions of this contradiction now exist: this engine ran the code, and the viewer's workstream ran it separately, both getting 69 71 72 74 76 77 79. The comment's eight values are the octave-3 scale, 57 59 60 62 64 65 67, with the octave-4 tonic 69 appended, which the library never returns as one scale. The comment on that line and the call on that line cannot both be right as written: either the comments belong to an octave-3 call, or the call asks for the wrong octave. Which of the two to change is the author's to settle, so this is a query rather than a replacement.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 7,
+        "rect": [
+          353.30169677734375,
+          426.39111328125,
+          569.1857299804688,
+          438.8540954589844
+        ],
+        "boxes": [
+          [
+            353.30169677734375,
+            426.39111328125,
+            359.9017028808594,
+            438.8540954589844
+          ],
+          [
+            366.8038635253906,
+            426.39111328125,
+            386.9060363769531,
+            438.8540954589844
+          ],
+          [
+            393.8081970214844,
+            426.39111328125,
+            413.91046142578125,
+            438.8540954589844
+          ],
+          [
+            420.8126220703125,
+            426.39111328125,
+            440.9148254394531,
+            438.8540954589844
+          ],
+          [
+            447.81707763671875,
+            426.39111328125,
+            467.9192199707031,
+            438.8540954589844
+          ],
+          [
+            474.8214111328125,
+            426.39111328125,
+            494.9235534667969,
+            438.8540954589844
+          ],
+          [
+            501.8258056640625,
+            426.39111328125,
+            521.927978515625,
+            438.8540954589844
+          ],
+          [
+            528.8301391601562,
+            426.39111328125,
+            548.9324340820312,
+            438.8540954589844
+          ],
+          [
+            555.8345947265625,
+            426.39111328125,
+            569.1857299804688,
+            438.8540954589844
+          ]
+        ],
+        "before": "'minor');",
+        "after": "#",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c35f03f05",
+      "page": 8,
+      "kind": "query",
+      "category": "claim",
+      "original": "my %lengths = midi_dump('length');",
+      "replacement": "",
+      "reason": "the code that builds the duration table prints the table page 7 states \u2014 the book says ['384,192,96,48,24'], the code prints ',,,,'. The code prints a table of zeros where the page-7 table it exists to build says a whole note is 4 quarter notes and 384 ticks. Two faults, and correcting either one alone is not enough. midi_dump('length') returns a hash reference, so assigning it to a hash builds a one-key hash and every lookup comes back undef. And the key is the wrong one: MIDI::Util keeps 'length' and 'ticks' side by side, 'length' counting quarter notes and 'ticks' holding the same values already multiplied by 96, which is the column this table is headed with. The line directly above the call asks for the second of those in as many words, so the page disagrees with itself here. Reading the reference and asking for ticks together, with my $lengths = midi_dump('ticks'); and my $ticks_96 = $lengths->{$symbol};, reproduces the page-7 table row for row: wn 4 384 96, hn 2 192 48, qn 1 96 24, en 0.5 48 12, sn 0.25 24 6.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 8,
+        "rect": [
+          36.0,
+          17.99471664428711,
+          265.38623046875,
+          30.457719802856445
+        ],
+        "boxes": [
+          [
+            36.0,
+            17.99471664428711,
+            49.35110092163086,
+            30.457719802856445
+          ],
+          [
+            56.253292083740234,
+            17.99471664428711,
+            110.1109848022461,
+            30.457719802856445
+          ],
+          [
+            117.01319885253906,
+            17.99471664428711,
+            123.61319732666016,
+            30.457719802856445
+          ],
+          [
+            130.515380859375,
+            17.99471664428711,
+            265.38623046875,
+            30.457719802856445
+          ]
+        ],
+        "before": "",
+        "after": "my",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c8a094a63",
+      "page": 11,
+      "kind": "replace",
+      "category": "claim",
+      "original": "$score->n('wn', 'C4', 100); # duration whole-note, pitch c4, velocity 100",
+      "replacement": "$score->n('wn', 'C4', 'V100'); # duration whole-note, pitch c4, velocity 100",
+      "reason": "the example writes one whole note at C4 with velocity 100, as its comment says \u2014 the book says [[48, 100]], the file holds [[48, 120], [100, 120]]. MIDI::Simple reads each argument to n() by its form: a bare integer is a note number, and volume has to be written with a leading V. So the 100 in the book's line is played as a second note and the C4 sounds at the setup_score default velocity of 120, where the comment says velocity 100. Adding the V is the whole of the fix. The pitch is left as the author wrote it: MIDI::Simple's note names sit an octave below the scientific convention the book uses in its prose, so 'C4' here is MIDI 48 while the book's tables call C4 60. Both are correct inside their own convention, and which one the code should follow is a separate question from this one. the words here should read: $score->n('wn', 'C4', 'V100'); # duration whole-note, pitch c4, velocity 100.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 11,
+        "rect": [
+          36.0,
+          613.3034057617188,
+          528.6791381835938,
+          625.7664184570312
+        ],
+        "boxes": [
+          [
+            36.0,
+            613.3034057617188,
+            137.11538696289062,
+            625.7664184570312
+          ],
+          [
+            144.01754760742188,
+            613.3034057617188,
+            177.62197875976562,
+            625.7664184570312
+          ],
+          [
+            184.52413940429688,
+            613.3034057617188,
+            218.1285858154297,
+            625.7664184570312
+          ],
+          [
+            225.03074645996094,
+            613.3034057617188,
+            231.63075256347656,
+            625.7664184570312
+          ],
+          [
+            238.53292846679688,
+            613.3034057617188,
+            292.3906555175781,
+            625.7664184570312
+          ],
+          [
+            299.2928161621094,
+            613.3034057617188,
+            373.40386962890625,
+            625.7664184570312
+          ],
+          [
+            380.3060302734375,
+            613.3034057617188,
+            413.91046142578125,
+            625.7664184570312
+          ],
+          [
+            420.8126220703125,
+            613.3034057617188,
+            440.9148254394531,
+            625.7664184570312
+          ],
+          [
+            447.81707763671875,
+            613.3034057617188,
+            501.6747131347656,
+            625.7664184570312
+          ],
+          [
+            508.57684326171875,
+            613.3034057617188,
+            528.6791381835938,
+            625.7664184570312
+          ]
+        ],
+        "before": "0",
+        "after": "$score->write_score('simple_midi.mid');",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c2e6dff7f",
+      "page": 14,
+      "kind": "query",
+      "category": "claim",
+      "original": "spanning MIDI pitches 60 to 84).",
+      "replacement": "",
+      "reason": "octaves 4 and 5 span MIDI pitches 60 to 84 \u2014 the book says [60, 84], computed [60, 83]. 84 is C6, the first note of the octave above, so the range as written reaches one note past the two octaves it names; those two octaves alone end at 83, which is B5. The phrase can also be read as running to the boundary note that opens the next octave, which is where 84 comes from. Whether the range is meant to stop at B5 or to include the C above it is the author's to settle, and it is a question about the prose rather than about the code.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 14,
+        "rect": [
+          36.0,
+          81.87031555175781,
+          194.25827026367188,
+          94.15731811523438
+        ],
+        "boxes": [
+          [
+            36.0,
+            81.87031555175781,
+            80.62085723876953,
+            94.15731811523438
+          ],
+          [
+            83.67218017578125,
+            81.87031555175781,
+            106.87893676757812,
+            94.15731811523438
+          ],
+          [
+            109.92890167236328,
+            81.87031555175781,
+            144.76104736328125,
+            94.15731811523438
+          ],
+          [
+            147.81112670898438,
+            81.87031555175781,
+            160.04052734375,
+            94.15731811523438
+          ],
+          [
+            163.09178161621094,
+            81.87031555175781,
+            172.2617645263672,
+            94.15731811523438
+          ],
+          [
+            175.31309509277344,
+            81.87031555175781,
+            194.25827026367188,
+            94.15731811523438
+          ]
+        ],
+        "before": "5,",
+        "after": "Restricting",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c365b1c09",
+      "page": 16,
+      "kind": "replace",
+      "category": "claim",
+      "original": "$score->n('d' . $base_ticks - $swing_amount, 42);",
+      "replacement": "$score->n('d' . ($base_ticks - $swing_amount), 42);",
+      "reason": "the swing example runs and writes a swung hi-hat part \u2014 the example exited 255 on every perl this machine has (5.34.1, 5.44.0): Unknown note/rest option: \"-12\" at /var/folders/86/v7zcbdl57yn6dqlk4dshvqj40000gn/T/bverify-perl-_bjhvkwq/snippet.pl line 12. In Perl the concatenation operator sits at the same precedence as + and -, and they associate left, so 'd' . $base_ticks - $swing_amount is ('d48') - 12. A string that begins with a letter has no numeric part, so 'd48' counts as 0 and the expression is -12; n() refuses it with Unknown note/rest option: \"-12\". The downbeat line above it is the same expression with +, and 0 + 12 is 12, so it does not crash: it quietly plays a 12-tick note where the 60 ticks the comment describes belong. Parenthesising the arithmetic fixes both lines, and both perls this machine has refuse the same one at the same place. the words here should read: $score->n('d' . ($base_ticks - $swing_amount), 42);.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 16,
+        "rect": [
+          90.0087890625,
+          368.4222106933594,
+          420.6614990234375,
+          380.88519287109375
+        ],
+        "boxes": [
+          [
+            90.0087890625,
+            368.4222106933594,
+            177.62197875976562,
+            380.88519287109375
+          ],
+          [
+            184.52413940429688,
+            368.4222106933594,
+            191.1241455078125,
+            380.88519287109375
+          ],
+          [
+            198.02639770507812,
+            368.4222106933594,
+            272.1373596191406,
+            380.88519287109375
+          ],
+          [
+            279.0395202636719,
+            368.4222106933594,
+            285.6395263671875,
+            380.88519287109375
+          ],
+          [
+            292.5417785644531,
+            368.4222106933594,
+            386.9060363769531,
+            380.88519287109375
+          ],
+          [
+            393.8081970214844,
+            368.4222106933594,
+            420.6614990234375,
+            380.88519287109375
+          ]
+        ],
+        "before": "duration",
+        "after": "}",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "cdfb128df",
+      "page": 19,
+      "kind": "query",
+      "category": "claim",
+      "original": "# 15 semitones",
+      "replacement": "",
+      "reason": "the distance from C major to F major in root position is 15 semitones \u2014 the book says ['15'], the code prints '21'. The chords the code defines are 7 semitones apart in all three voices, so the total is 21. Fifteen is the distance to F major voiced an octave higher, at 65, 69 and 72, so the comment was written against a voicing the code does not use. Changing the comment to 21 and changing the chord to that higher voicing both make the page agree with itself, and the arithmetic does not choose between them. No replacement is proposed.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 19,
+        "rect": [
+          171.02197265625,
+          32.324790954589844,
+          265.38623046875,
+          44.78779220581055
+        ],
+        "boxes": [
+          [
+            171.02197265625,
+            32.324790954589844,
+            177.62197875976562,
+            44.78779220581055
+          ],
+          [
+            184.52413940429688,
+            32.324790954589844,
+            197.8752899169922,
+            44.78779220581055
+          ],
+          [
+            204.77745056152344,
+            32.324790954589844,
+            265.38623046875,
+            44.78779220581055
+          ]
+        ],
+        "before": "\"\\n\";",
+        "after": "print",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "cee4c7849",
+      "page": 20,
+      "kind": "replace",
+      "category": "claim",
+      "original": "$score->n('en', $pitch, $velocity);",
+      "replacement": "$score->n('en', $pitch, 'V' . $velocity);",
+      "reason": "each note carries the velocity the code computed, and every pitch is in C minor \u2014 the book says {'count': 8, 'channels': [0], 'outside_scale': [], 'outside_velocity': []}, the file holds {'count': 16, 'channels': [0], 'outside_scale': [82, 91, 93, 96, 107, 111, 113, 118], 'outside_velocity': [120]}. The same argument-form problem as the simple MIDI example. A bare integer in n() is a note number, so every computed velocity between 80 and 119 is played as an extra note and the real notes all sound at setup_score's default 120. The page's own text settles which side to change: it says velocity controls note volume and timbre, and the point of the example is varying velocities over time, so the computed number is meant as the volume and has to be written as such for n() to read it that way. the words here should read: $score->n('en', $pitch, 'V' . $velocity);.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 20,
+        "rect": [
+          63.00439453125,
+          423.1228332519531,
+          299.14178466796875,
+          435.5858154296875
+        ],
+        "boxes": [
+          [
+            63.00439453125,
+            423.1228332519531,
+            164.11981201171875,
+            435.5858154296875
+          ],
+          [
+            171.02197265625,
+            423.1228332519531,
+            218.1285858154297,
+            435.5858154296875
+          ],
+          [
+            225.03074645996094,
+            423.1228332519531,
+            299.14178466796875,
+            435.5858154296875
+          ]
+        ],
+        "before": "80;",
+        "after": "$score->r('en');",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c39853fde",
+      "page": 27,
+      "kind": "query",
+      "category": "claim",
+      "original": "CC7 Volume, CC10 Pan, CC11 Expression, CC64 Sustain)",
+      "replacement": "",
+      "reason": "fixed by MIDI 1.0 control change assignments, which this package does not carry, so there is nothing here to compute and no offline authority to check it against.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 27,
+        "rect": [
+          72.0,
+          47.45539855957031,
+          566.8130493164062,
+          74.28866577148438
+        ],
+        "boxes": [
+          [
+            445.2244873046875,
+            47.45539855957031,
+            467.2168273925781,
+            59.742401123046875
+          ],
+          [
+            470.2682189941406,
+            47.45539855957031,
+            509.9896545410156,
+            59.742401123046875
+          ],
+          [
+            513.0396728515625,
+            47.45539855957031,
+            541.1453857421875,
+            59.742401123046875
+          ],
+          [
+            544.1966552734375,
+            47.45539855957031,
+            566.8130493164062,
+            59.742401123046875
+          ],
+          [
+            72.0,
+            62.00166320800781,
+            99.28933715820312,
+            74.28866577148438
+          ],
+          [
+            102.34064483642578,
+            62.00166320800781,
+            159.77455139160156,
+            74.28866577148438
+          ],
+          [
+            162.82455444335938,
+            62.00166320800781,
+            190.9302520751953,
+            74.28866577148438
+          ],
+          [
+            193.98158264160156,
+            62.00166320800781,
+            234.3084716796875,
+            74.28866577148438
+          ]
+        ],
+        "before": "(e.g.,",
+        "after": "used",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "cfc5463f4",
+      "page": 27,
+      "kind": "query",
+      "category": "consistency",
+      "original": "Channel 10 percussion sounds",
+      "replacement": "",
+      "reason": "a question rather than a computation: the glossary names the percussion channel in the one-based numbering the specification uses, while every code comment in the book names it zero-based. Page 15 is the only place that gives both forms, so the book is not wrong. A reader who takes the glossary entry to an API that counts from zero will be one channel off.",
+      "status": "proposed",
+      "created": "2026-12-16T04:44:53+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 27,
+        "rect": [
+          159.38467407226562,
+          711.5894165039062,
+          310.3272399902344,
+          723.8764038085938
+        ],
+        "boxes": [
+          [
+            159.38467407226562,
+            711.5894165039062,
+            200.33152770996094,
+            723.8764038085938
+          ],
+          [
+            203.38560485839844,
+            711.5894165039062,
+            215.6149139404297,
+            723.8764038085938
+          ],
+          [
+            218.66624450683594,
+            711.5894165039062,
+            271.8264465332031,
+            723.8764038085938
+          ],
+          [
+            274.8777770996094,
+            711.5894165039062,
+            310.3272399902344,
+            723.8764038085938
+          ]
+        ],
+        "before": "and",
+        "after": "across",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
     }
   ]
 }
