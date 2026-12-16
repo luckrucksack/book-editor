@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# bverify — check the book's claims, runnable from anywhere.
+#
+# Three things have to be importable: PyMuPDF to read the pages, mido to read the
+# MIDI files the book's code writes, and music21 to compute the theory. `python3`
+# does not always mean the same interpreter here — under launchd or a background
+# shell the PATH can offer one that has none of them — so pick one that proves it
+# can import what it needs, and if none can, say which were tried.
+#
+# music21 is the one exception: it is 112 MB and only the theory claims need it, so
+# an interpreter without it still runs, and the claims that need it come back
+# unverifiable with the import error as their reason. That is the third verdict
+# doing its job, not a failure of this script.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+candidates=("${BVERIFY_PYTHON:-}" python3 /usr/local/bin/python3 python3.14 python3.13 /opt/homebrew/bin/python3)
+python=""
+tried=()
+for candidate in "${candidates[@]}"; do
+  [ -n "$candidate" ] || continue
+  command -v "$candidate" >/dev/null 2>&1 || continue
+  tried+=("$candidate")
+  if "$candidate" -c "import pymupdf, mido" >/dev/null 2>&1; then
+    python="$candidate"
+    break
+  fi
+done
+
+if [ -z "$python" ]; then
+  echo "bverify: no Python here can import pymupdf and mido." >&2
+  echo "  tried: ${tried[*]:-none}" >&2
+  echo "  install them with: python3 -m pip install --user pymupdf mido music21" >&2
+  echo "  or set BVERIFY_PYTHON to an interpreter that has them." >&2
+  exit 1
+fi
+
+if ! "$python" -c "import music21" >/dev/null 2>&1; then
+  echo "bverify: $python has no music21, so the theory claims will report unverifiable." >&2
+  echo "  install it with: $python -m pip install --user music21" >&2
+fi
+
+exec "$python" -c 'import sys; sys.path.insert(0, sys.argv[1]); from bverify.cli import main; sys.exit(main(sys.argv[2:]))' "$here" "$@"

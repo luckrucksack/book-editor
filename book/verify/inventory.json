@@ -20,8 +20,8 @@
       "imports": [],
       "page": 6,
       "line": "use Music::Note::Frequency;",
-      "installed": false,
-      "detail": "Can't locate Music/Note/Frequency.pm in @INC (you may need to install the Music::Note::Frequency module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34)."
+      "installed": true,
+      "detail": "loads under perl with the book's module lib"
     },
     {
       "module": "Music::Scales",
@@ -31,8 +31,8 @@
       ],
       "page": 6,
       "line": "use Music::Scales qw(get_scale_notes);",
-      "installed": false,
-      "detail": "Can't locate Music/Scales.pm in @INC (you may need to install the Music::Scales module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34)."
+      "installed": true,
+      "detail": "loads under perl with the book's module lib"
     },
     {
       "module": "MIDI::Util",
@@ -46,8 +46,8 @@
       ],
       "page": 7,
       "line": "use MIDI::Util qw(midi_dump);",
-      "installed": false,
-      "detail": "Can't locate MIDI/Util.pm in @INC (you may need to install the MIDI::Util module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34)."
+      "installed": true,
+      "detail": "loads under perl with the book's module lib"
     },
     {
       "module": "Data::Dumper::Compact",
@@ -56,8 +56,8 @@
       ],
       "page": 9,
       "line": "use Data::Dumper::Compact qw(ddc);",
-      "installed": false,
-      "detail": "Can't locate Data/Dumper/Compact.pm in @INC (you may need to install the Data::Dumper::Compact module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34)."
+      "installed": true,
+      "detail": "loads under perl with the book's module lib"
     },
     {
       "module": "Test::More",
@@ -65,31 +65,31 @@
       "page": 10,
       "line": "use Test::More;",
       "installed": true,
-      "detail": "loads under system perl"
+      "detail": "loads under perl with the book's module lib"
     },
     {
       "module": "MIDI",
       "imports": [],
       "page": 12,
       "line": "use MIDI;",
-      "installed": false,
-      "detail": "Can't locate MIDI.pm in @INC (you may need to install the MIDI module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34)."
+      "installed": true,
+      "detail": "loads under perl with the book's module lib"
     },
     {
       "module": "MIDI::Drummer::Tiny",
       "imports": [],
       "page": 15,
       "line": "use MIDI::Drummer::Tiny ();",
-      "installed": false,
-      "detail": "Can't locate MIDI/Drummer/Tiny.pm in @INC (you may need to install the MIDI::Drummer::Tiny module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34)."
+      "installed": true,
+      "detail": "loads under perl with the book's module lib"
     },
     {
       "module": "MIDI::Drummer::Tiny::Grooves",
       "imports": [],
       "page": 15,
       "line": "use MIDI::Drummer::Tiny::Grooves ();",
-      "installed": false,
-      "detail": "Can't locate MIDI/Drummer/Tiny/Grooves.pm in @INC (you may need to install the MIDI::Drummer::Tiny::Grooves module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34)."
+      "installed": true,
+      "detail": "loads under perl with the book's module lib"
     },
     {
       "module": "Algorithm::Combinatorics",
@@ -98,8 +98,8 @@
       ],
       "page": 18,
       "line": "use Algorithm::Combinatorics qw(combinations);",
-      "installed": false,
-      "detail": "Can't locate Algorithm/Combinatorics.pm in @INC (you may need to install the Algorithm::Combinatorics module) (@INC contains: /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34)."
+      "installed": true,
+      "detail": "loads under perl with the book's module lib"
     }
   ],
   "code_comments": [
@@ -348,15 +348,6 @@
     },
     {
       "page": 1,
-      "line": "\u25cf Chapter 1: Sound, Pitch, and Timing (15:28)",
-      "numbers": [
-        "1",
-        "15",
-        "28"
-      ]
-    },
-    {
-      "page": 1,
       "line": "3. Properties of a Musical Note",
       "numbers": [
         "3"
@@ -367,24 +358,6 @@
       "line": "4. Number Systems for Pitch and Frequency",
       "numbers": [
         "4"
-      ]
-    },
-    {
-      "page": 1,
-      "line": "\u25cf Chapter 2: Writing, Debugging, and Testing MIDI Code (16:00)",
-      "numbers": [
-        "2",
-        "16",
-        "00"
-      ]
-    },
-    {
-      "page": 1,
-      "line": "\u25cf Chapter 3: Deep Dive into MIDI Protocol and Control (16:09)",
-      "numbers": [
-        "3",
-        "16",
-        "09"
       ]
     },
     {
@@ -466,13 +439,6 @@
     },
     {
       "page": 2,
-      "line": "Part 4: Advanced Variation & Real-Time MIDI (Advanced)**",
-      "numbers": [
-        "4"
-      ]
-    },
-    {
-      "page": 2,
       "line": "1. Pitch, Note, and Frequency Terms",
       "numbers": [
         "1"
@@ -524,35 +490,28 @@
     },
     {
       "page": 5,
-      "line": "\u25cf Part 1: Core Mechanics (The tools): Basic acoustics, MIDI protocol fundamentals, environment setup,",
+      "line": "● Part 1: Core Mechanics (The tools): Basic acoustics, MIDI protocol fundamentals, environment setup,",
       "numbers": [
         "1"
       ]
     },
     {
       "page": 5,
-      "line": "\u25cf Part 2: Single-Voice Generators (Building lines): Creating individual single note lines for melodies,",
+      "line": "● Part 2: Single-Voice Generators (Building lines): Creating individual single note lines for melodies,",
       "numbers": [
         "2"
       ]
     },
     {
       "page": 5,
-      "line": "\u25cf Part 4: Advanced Variation & Real-Time MIDI (Advanced): High-level variation algorithms,",
+      "line": "● Part 4: Advanced Variation & Real-Time MIDI (Advanced): High-level variation algorithms,",
       "numbers": [
         "4"
       ]
     },
     {
       "page": 6,
-      "line": "Chapter 1: Sound, Pitch, and Timing",
-      "numbers": [
-        "1"
-      ]
-    },
-    {
-      "page": 6,
-      "line": "\u25cf 12 Pitch Classes : Western music splits an octave into 12 semitones: C, C#, D, D#, E, F, F#, G, G#, A,",
+      "line": "● 12 Pitch Classes : Western music splits an octave into 12 semitones: C, C#, D, D#, E, F, F#, G, G#, A,",
       "numbers": [
         "12",
         "12"
@@ -568,7 +527,7 @@
     },
     {
       "page": 6,
-      "line": "\u25cf MIDI Pitch Numbers : Middle C is MIDI pitch number 60. Each semitone higher adds 1. Each semitone",
+      "line": "● MIDI Pitch Numbers : Middle C is MIDI pitch number 60. Each semitone higher adds 1. Each semitone",
       "numbers": [
         "60",
         "1"
@@ -576,7 +535,7 @@
     },
     {
       "page": 6,
-      "line": "\u25cf Chords : A C Major triad consists of pitches 60 (C4), 64 (E4), and 67 (G4).",
+      "line": "● Chords : A C Major triad consists of pitches 60 (C4), 64 (E4), and 67 (G4).",
       "numbers": [
         "60",
         "4",
@@ -595,7 +554,7 @@
     },
     {
       "page": 6,
-      "line": "\u25cf Pitch : How high or low the note sounds, represented by MIDI note numbers (0 to 127), pitch names",
+      "line": "● Pitch : How high or low the note sounds, represented by MIDI note numbers (0 to 127), pitch names",
       "numbers": [
         "0",
         "127"
@@ -611,7 +570,7 @@
     },
     {
       "page": 6,
-      "line": "\u25cf Velocity : How hard or loud the note is struck, measured on a MIDI scale from 0 to 127 or the kinetic",
+      "line": "● Velocity : How hard or loud the note is struck, measured on a MIDI scale from 0 to 127 or the kinetic",
       "numbers": [
         "0",
         "127"
@@ -633,14 +592,14 @@
     },
     {
       "page": 7,
-      "line": "\u25cf Unison : 0 semitones",
+      "line": "● Unison : 0 semitones",
       "numbers": [
         "0"
       ]
     },
     {
       "page": 7,
-      "line": "\u25cf Minor 3rd : 3 semitones",
+      "line": "● Minor 3rd : 3 semitones",
       "numbers": [
         "3",
         "3"
@@ -648,7 +607,7 @@
     },
     {
       "page": 7,
-      "line": "\u25cf Major 3rd : 4 semitones",
+      "line": "● Major 3rd : 4 semitones",
       "numbers": [
         "3",
         "4"
@@ -656,7 +615,7 @@
     },
     {
       "page": 7,
-      "line": "\u25cf Perfect 4th : 5 semitones",
+      "line": "● Perfect 4th : 5 semitones",
       "numbers": [
         "4",
         "5"
@@ -664,7 +623,7 @@
     },
     {
       "page": 7,
-      "line": "\u25cf Perfect 5th : 7 semitones",
+      "line": "● Perfect 5th : 7 semitones",
       "numbers": [
         "5",
         "7"
@@ -672,7 +631,7 @@
     },
     {
       "page": 7,
-      "line": "\u25cf Octave : 12 semitones",
+      "line": "● Octave : 12 semitones",
       "numbers": [
         "12"
       ]
@@ -782,13 +741,6 @@
     },
     {
       "page": 9,
-      "line": "Chapter 2: Writing, Debugging, and Testing MIDI Code",
-      "numbers": [
-        "2"
-      ]
-    },
-    {
-      "page": 9,
       "line": "set_chan_patch($score, 0, 35); # bass patch on channel 0",
       "numbers": [
         "0",
@@ -815,13 +767,6 @@
         "60",
         "64",
         "67",
-        "3"
-      ]
-    },
-    {
-      "page": 11,
-      "line": "Chapter 3: Deep Dive into MIDI Protocol and Control",
-      "numbers": [
         "3"
       ]
     },
@@ -868,7 +813,7 @@
     },
     {
       "page": 11,
-      "line": "\u25cf Note On : Triggers a note specifying Note Number (0 to 127) and Velocity (1 to 127) 159.",
+      "line": "● Note On : Triggers a note specifying Note Number (0 to 127) and Velocity (1 to 127) 159.",
       "numbers": [
         "0",
         "127",
@@ -879,7 +824,7 @@
     },
     {
       "page": 11,
-      "line": "\u25cf Note Off : Turns off a note specifying Note Number (0 to 127) and Release Velocity 159.",
+      "line": "● Note Off : Turns off a note specifying Note Number (0 to 127) and Release Velocity 159.",
       "numbers": [
         "0",
         "127",
@@ -888,7 +833,7 @@
     },
     {
       "page": 11,
-      "line": "\u25cf Control Change (CC) : Adjusts continuous controllers such as Volume (CC7), Pan (CC10), and",
+      "line": "● Control Change (CC) : Adjusts continuous controllers such as Volume (CC7), Pan (CC10), and",
       "numbers": [
         "7",
         "10"
@@ -896,7 +841,7 @@
     },
     {
       "page": 11,
-      "line": "\u25cf Program Change : Switches instrument patches (0 to 127) on a target channel 159.",
+      "line": "● Program Change : Switches instrument patches (0 to 127) on a target channel 159.",
       "numbers": [
         "0",
         "127",
@@ -905,7 +850,7 @@
     },
     {
       "page": 11,
-      "line": "\u25cf Pitch Bend : Shifts pitch up or down across continuous pitch bend values 159.",
+      "line": "● Pitch Bend : Shifts pitch up or down across continuous pitch bend values 159.",
       "numbers": [
         "159"
       ]
@@ -1015,7 +960,7 @@
     },
     {
       "page": 15,
-      "line": "instruments\u2014such as kick drum (36), snare drum (38/40), and closed hi-hat (42)\u2014rather than musical pitches.",
+      "line": "instruments—such as kick drum (36), snare drum (38/40), and closed hi-hat (42)—rather than musical pitches.",
       "numbers": [
         "36",
         "38",
@@ -1032,7 +977,7 @@
     },
     {
       "page": 16,
-      "line": "\u25cf Rushing : Play notes slightly ahead of the beat (-4 to -12 ticks) - i.e. before the beat arrives.",
+      "line": "● Rushing : Play notes slightly ahead of the beat (-4 to -12 ticks) - i.e. before the beat arrives.",
       "numbers": [
         "-4",
         "-12"
@@ -1040,7 +985,7 @@
     },
     {
       "page": 16,
-      "line": "\u25cf Lagging (Behind the Beat) : Play notes slightly behind the beat (+4 to +12 ticks) - after the beat has",
+      "line": "● Lagging (Behind the Beat) : Play notes slightly behind the beat (+4 to +12 ticks) - after the beat has",
       "numbers": [
         "4",
         "12"
@@ -1109,28 +1054,28 @@
     },
     {
       "page": 20,
-      "line": "\u25cf Staccato : Gate ratio of 0.5 (note plays for half its duration, rests for half).",
+      "line": "● Staccato : Gate ratio of 0.5 (note plays for half its duration, rests for half).",
       "numbers": [
         "0.5"
       ]
     },
     {
       "page": 20,
-      "line": "\u25cf Normal (Portato) : Gate ratio of 0.8.",
+      "line": "● Normal (Portato) : Gate ratio of 0.8.",
       "numbers": [
         "0.8"
       ]
     },
     {
       "page": 20,
-      "line": "\u25cf Legato : Gate ratio of 1.0 (note plays smoothly into the next event).",
+      "line": "● Legato : Gate ratio of 1.0 (note plays smoothly into the next event).",
       "numbers": [
         "1.0"
       ]
     },
     {
       "page": 20,
-      "line": "\u25cf CC7 (Volume) : Sets main channel volume.",
+      "line": "● CC7 (Volume) : Sets main channel volume.",
       "numbers": [
         "7"
       ]
@@ -1254,7 +1199,7 @@
     },
     {
       "page": 25,
-      "line": "\u25cf Pitch Class : Integers 0 through 11 representing chromatic pitch classes (C=0, C#/Db=1, ... B=11)",
+      "line": "● Pitch Class : Integers 0 through 11 representing chromatic pitch classes (C=0, C#/Db=1, ... B=11)",
       "numbers": [
         "0",
         "11",
@@ -1265,7 +1210,7 @@
     },
     {
       "page": 25,
-      "line": "\u25cf MIDI Note Number : Integer values from 0 to 127 representing chromatic pitches across octaves,",
+      "line": "● MIDI Note Number : Integer values from 0 to 127 representing chromatic pitches across octaves,",
       "numbers": [
         "0",
         "127"
@@ -1281,7 +1226,7 @@
     },
     {
       "page": 25,
-      "line": "\u25cf Frequency (Hz) : Sound wave cycles per second measured in Hertz (e.g., concert pitch A4 = 440 Hz).",
+      "line": "● Frequency (Hz) : Sound wave cycles per second measured in Hertz (e.g., concert pitch A4 = 440 Hz).",
       "numbers": [
         "4",
         "440"
@@ -1303,14 +1248,14 @@
     },
     {
       "page": 25,
-      "line": "\u25cf Chromatic Scale : A 12-note scale containing every semitone within an octave.",
+      "line": "● Chromatic Scale : A 12-note scale containing every semitone within an octave.",
       "numbers": [
         "12"
       ]
     },
     {
       "page": 26,
-      "line": "\u25cf Tritone : A 6-semitone interval (augmented 4th / diminished 5th) dividing the octave in half, historically",
+      "line": "● Tritone : A 6-semitone interval (augmented 4th / diminished 5th) dividing the octave in half, historically",
       "numbers": [
         "6",
         "4",
@@ -1319,7 +1264,7 @@
     },
     {
       "page": 26,
-      "line": "\u25cf Meter / Time Signature : The formal organization of beats into regular measure units (e.g., 4/4, 3/4,",
+      "line": "● Meter / Time Signature : The formal organization of beats into regular measure units (e.g., 4/4, 3/4,",
       "numbers": [
         "4",
         "4",
@@ -1338,14 +1283,14 @@
     },
     {
       "page": 26,
-      "line": "\u25cf Rhythmic Partitioning : Decomposing a total measure length (such as 4 beats) into a set of additive",
+      "line": "● Rhythmic Partitioning : Decomposing a total measure length (such as 4 beats) into a set of additive",
       "numbers": [
         "4"
       ]
     },
     {
       "page": 26,
-      "line": "\u25cf Velocity : A MIDI parameter (0\u2013127) specifying the strike intensity, volume, and attack characteristics",
+      "line": "● Velocity : A MIDI parameter (0–127) specifying the strike intensity, volume, and attack characteristics",
       "numbers": [
         "0",
         "127"
@@ -1353,7 +1298,7 @@
     },
     {
       "page": 27,
-      "line": "\u25cf Control Change (CC) : Continuous MIDI parameter control messages (e.g., CC7 Volume, CC10 Pan,",
+      "line": "● Control Change (CC) : Continuous MIDI parameter control messages (e.g., CC7 Volume, CC10 Pan,",
       "numbers": [
         "7",
         "10"
@@ -1368,14 +1313,14 @@
     },
     {
       "page": 27,
-      "line": "\u25cf SoundFont (.sf2) : A file format containing digitized audio samples mapped to MIDI patch numbers for",
+      "line": "● SoundFont (.sf2) : A file format containing digitized audio samples mapped to MIDI patch numbers for",
       "numbers": [
         "2"
       ]
     },
     {
       "page": 27,
-      "line": "\u25cf General MIDI (GM) : A standardized specification establishing a consistent mapping of 128 instrument",
+      "line": "● General MIDI (GM) : A standardized specification establishing a consistent mapping of 128 instrument",
       "numbers": [
         "128"
       ]
