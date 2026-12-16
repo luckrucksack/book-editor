@@ -69,8 +69,15 @@ class Intake:
     def ok(self) -> bool:
         return not self.refused
 
-    def summary(self) -> str:
-        parts = [f"{len(self.added)} taken"]
+    def summary(self, dry_run: bool = False) -> str:
+        """What happened, in one line.
+
+        A dry run counts what would land rather than what was taken. `10 taken`
+        over a list of ten records is a receipt for work that has not happened,
+        and nothing in that line lets the producer reading it tell.
+        """
+        count = f"{len(self.added)} would land" if dry_run else f"{len(self.added)} taken"
+        parts = [count]
         if self.duplicates:
             parts.append(f"{len(self.duplicates)} already recorded")
         parts.append(f"{len(self.refused)} refused")

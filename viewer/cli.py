@@ -190,12 +190,23 @@ def cmd_draft(args: argparse.Namespace) -> int:
     return 0
 
 
+# A dry run writes nothing, so its output must not read like a run that wrote.
+# The count is the part that lies: `10 taken` over a list of ten records is a
+# receipt for work that has not happened, and nothing else in the output says so.
+DRY_RUN_NOTICE = (
+    "DRY RUN — nothing was written. These records are not in the store, and running "
+    "the same command without --dry-run is what writes them."
+)
+
+
 def cmd_intake(args: argparse.Namespace) -> int:
     """Take change records from another program, anchored against the real pages."""
     surface = Surface(args.source, args.store, args.dpi)
     result = submit(Path(args.file), surface)
 
-    print(f"{result.producer or 'a producer'}: {result.summary()}")
+    if args.dry_run:
+        print(f"{DRY_RUN_NOTICE}\n")
+    print(f"{result.producer or 'a producer'}: {result.summary(dry_run=args.dry_run)}")
     for change in result.added:
         anchor = change.anchor
         where = "the page as a whole" if anchor.page_level else (
@@ -210,7 +221,7 @@ def cmd_intake(args: argparse.Namespace) -> int:
     for refusal in result.refused:
         print(f"  REFUSED  {refusal.line()}")
 
-    if result.added and not args.dry_run:
+    if not args.dry_run and result.added:
         surface.changes.save()
         print(f"\n{len(result.added)} record(s) written to {surface.changes.path}")
 

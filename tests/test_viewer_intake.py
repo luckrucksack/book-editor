@@ -9,13 +9,17 @@ draw a box around nothing and put an edit somewhere else.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import re
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tests._fixture import ScratchCase, StoreDouble
 
+from viewer import cli
 from viewer.intake import read_submission, submit, take
 from viewer.model import CATEGORIES, KINDS, ChangeError, ChangeSet
 from viewer.pages import Book
@@ -346,6 +350,76 @@ class Schema(unittest.TestCase):
 
     def test_the_document_says_what_gets_a_record_refused(self):
         self.assertIn("What gets a record refused", self.text)
+
+
+class DryRun(ScratchCase):
+    """A dry run has to say, in its own output, that it wrote nothing.
+
+    What a producer reads is the output, not the store. A count of records taken
+    printed above a list of them is a receipt for work that has not happened, and
+    the only thing separating it from a real run was a line that was absent
+    rather than a line that said so.
+    """
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.pdf_path = self.pdf(PAGE_ONE)
+        self.surface = Surface(self.pdf_path, self.dir / "store")
+
+    def intake(self, *flags) -> tuple[int, str]:
+        """Run the real command line over a submission and read what it printed."""
+        submission = self.dir / "findings.json"
+        submission.write_text(
+            json.dumps({"producer": "W3 verification engine", "records": [record()]}),
+            encoding="utf-8",
+        )
+        out = io.StringIO()
+        with mock.patch("viewer.cli.Surface", return_value=self.surface):
+            with contextlib.redirect_stdout(out):
+                code = cli.main(
+                    [
+                        "intake",
+                        str(submission),
+                        "--source", str(self.pdf_path),
+                        "--store", str(self.dir / "store"),
+                        *flags,
+                    ]
+                )
+        return code, out.getvalue()
+
+    def stored(self) -> list[dict]:
+        path = self.dir / "store" / "changes.json"
+        if not path.exists():
+            return []
+        return json.loads(path.read_text(encoding="utf-8"))["changes"]
+
+    def test_a_dry_run_says_in_its_own_output_that_nothing_was_written(self):
+        code, text = self.intake("--dry-run")
+        self.assertEqual(code, 0)
+        self.assertIn("nothing was written", text)
+        self.assertIn("without --dry-run", text)
+
+    def test_a_dry_run_does_not_count_records_as_taken(self):
+        _, text = self.intake("--dry-run")
+        self.assertNotIn("taken", text)
+        self.assertIn("would land", text)
+
+    def test_a_dry_run_writes_nothing(self):
+        self.intake("--dry-run")
+        self.assertEqual(self.stored(), [])
+
+    def test_a_dry_run_still_lists_what_it_would_take(self):
+        # Seeing what would be taken is the whole point of the flag.
+        _, text = self.intake("--dry-run")
+        self.assertIn("  + ", text)
+
+    def test_a_real_run_says_what_it_took_and_where_it_went(self):
+        code, text = self.intake()
+        self.assertEqual(code, 0)
+        self.assertIn("1 taken", text)
+        self.assertIn("written to", text)
+        self.assertNotIn("DRY RUN", text)
+        self.assertEqual(len(self.stored()), 1)
 
 
 if __name__ == "__main__":
