@@ -22,7 +22,7 @@ from .anchor import locate, locate_page
 from .consistency import StyleEntry, StyleSheet, from_accepted
 from .errors import AnchoringError, ExportError, ViewerError
 from .export import build, write
-from .model import CATEGORIES, KINDS, STATUSES, Change, ChangeSet, new_id
+from .model import CATEGORIES, KINDS, STATUSES, Change, ChangeError, ChangeSet, new_id
 from .pages import Book
 
 WEB_ROOT = Path(__file__).parent / "web"
@@ -185,10 +185,15 @@ class ReviewApp:
     def resolve(self, change_id: str, status: str) -> Change:
         change = self.changes.resolve(change_id, status)
         self.changes.save()
-        if status == "accepted":
+        if change.resolved_status:
             added = from_accepted(self.changes, self.sheet)
             if added:
                 self.sheet.save()
+        elif self.sheet.drop_for_change(change.id):
+            # The decision behind this entry has been undone, so the entry goes
+            # with it. The style sheet is derived from the accepted changes, and a
+            # derived record that outlives its source is worse than no record.
+            self.sheet.save()
         return change
 
     def add_style_entry(self, payload: dict) -> StyleEntry:
@@ -283,6 +288,8 @@ class Handler(BaseHTTPRequestHandler):
             self._error(HTTPStatus.CONFLICT, str(exc), "unanchored")
         except ExportError as exc:
             self._error(HTTPStatus.CONFLICT, str(exc), "unresolved")
+        except ChangeError as exc:
+            self._error(HTTPStatus.UNPROCESSABLE_ENTITY, str(exc), "change")
         except (ViewerError, KeyError, ValueError, TypeError) as exc:
             self._error(HTTPStatus.UNPROCESSABLE_ENTITY, f"{type(exc).__name__}: {exc}")
 

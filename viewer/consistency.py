@@ -121,6 +121,19 @@ class StyleSheet:
         self.entries.append(entry)
         return entry
 
+    def drop_for_change(self, change_id: str) -> list[StyleEntry]:
+        """Remove the entries a change filed, once it is no longer accepted.
+
+        An entry names the change it came from, so when the decision behind it is
+        undone the entry goes with it. Leaving it would leave the sheet asserting a
+        ruling the store no longer holds, which is the one thing a sheet kept for
+        later reference must not do.
+        """
+        dropped = [entry for entry in self.entries if entry.change_id == change_id]
+        if dropped:
+            self.entries = [entry for entry in self.entries if entry.change_id != change_id]
+        return dropped
+
     def for_term(self, term: str) -> StyleEntry | None:
         wanted = term.strip().lower()
         for entry in self.entries:

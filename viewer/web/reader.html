@@ -26,8 +26,6 @@
   <span class="warn" id="warn"></span>
 </div>
 
-<div class="record" id="record" hidden></div>
-
 <main>
   <section class="pane" id="pane-left">
     <div class="pane-head">As printed</div>
@@ -46,6 +44,16 @@
     </div>
   </section>
 </main>
+
+<footer class="decisions">
+  <button class="decisions-head" id="decisions-head" aria-expanded="false" aria-controls="decisions-body">
+    <span class="chev" id="decisions-chev">&rsaquo;</span>
+    Decisions on this page
+    <span class="pill" id="decisions-count">0</span>
+    <span class="hint">tap a yellow mark to open its record</span>
+  </button>
+  <div class="decisions-body" id="decisions-body" hidden></div>
+</footer>
 
 <div class="toast" id="toast" hidden></div>
 <script src="/reader.js"></script>

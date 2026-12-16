@@ -118,16 +118,93 @@ button.step:active { background: var(--wash); border-color: var(--accent); }
 .warn { color: var(--hl-edge); font-weight: 600; }
 .warn:not(:empty)::before { content: "⚠ "; }
 
-.record {
-  padding: .35rem .6rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--wash);
-  font-size: .82rem;
+/* -- the decisions: one row per record on the page, collapsed by default so
+      the two panes keep the height on a tablet --------------------------------- */
+
+.decisions {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
-.record .old { color: var(--dim); text-decoration: line-through; }
-.record .new { font-weight: 600; }
-.record .q { font-weight: 600; }
-.record .why { color: var(--dim); }
+
+.decisions-head {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .5rem .7rem;
+  font: inherit;
+  font-size: .85rem;
+  text-align: left;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.decisions-head .chev { font-size: 1.05rem; color: var(--dim); width: 1rem; }
+.decisions-head .hint { color: var(--dim); font-size: .74rem; font-style: italic; }
+
+.pill {
+  padding: 0 .5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--wash);
+  font-size: .78rem;
+}
+
+.decisions-body { max-height: 34vh; overflow: auto; border-top: 1px solid var(--line); }
+.decisions-body .none { margin: 0; padding: .7rem; color: var(--dim); font-size: .82rem; }
+
+.decision {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .5rem .7rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .84rem;
+}
+.decision:last-child { border-bottom: none; }
+.decision.selected { background: var(--wash); box-shadow: inset 3px 0 0 var(--accent); }
+.decision .what { min-width: 0; }
+.decision .change { margin-top: .1rem; }
+.decision .why { color: var(--dim); }
+.decision .old { color: var(--dim); text-decoration: line-through; }
+.decision .new { font-weight: 600; }
+.decision .q { font-weight: 600; }
+
+/* The state badge speaks the same language as the marks: one yellow, and the
+   border says which state it is. */
+.badge {
+  display: inline-block;
+  margin-right: .3rem;
+  padding: 0 .4rem;
+  border-radius: 3px;
+  background: var(--hl);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.badge.proposed { border: 1px dashed var(--hl-edge); }
+.badge.accepted { border: 1px solid var(--hl-edge); }
+.badge.rejected { border: 1px dotted var(--dim); background: rgba(140, 140, 140, .2); }
+
+.decision .acts { display: flex; flex: 0 0 auto; gap: .3rem; }
+
+button.act {
+  font: inherit;
+  font-size: .82rem;
+  min-height: 2.4rem;
+  padding: 0 .6rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: inherit;
+  cursor: pointer;
+}
+button.act:active { border-color: var(--accent); }
+button.act.on { background: var(--wash); color: var(--dim); cursor: default; }
+button.act:disabled { opacity: .6; }
 
 /* -- the two panes -------------------------------------------------------- */
 

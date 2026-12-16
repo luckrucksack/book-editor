@@ -187,11 +187,19 @@ class ChangeSet:
         raise ChangeError(f"no change with id {change_id}")
 
     def resolve(self, change_id: str, status: str) -> Change:
-        if status not in ("accepted", "rejected"):
-            raise ChangeError(f"a change is resolved to accepted or rejected, not {status!r}")
+        """Decide a change, or put a decided one back among the proposals.
+
+        `proposed` is how a decision is undone: the record goes back to where it
+        started and carries no resolution time, because a resolution time on a
+        change nothing has decided reads as a decision nobody made. Every status
+        the model allows is reachable here, so a caller asking for one of them is
+        never refused on the grounds that the store has no word for it.
+        """
+        if status not in STATUSES:
+            raise ChangeError(f"a change is resolved to one of {STATUSES}, not {status!r}")
         change = self.get(change_id)
         change.status = status
-        change.resolved = now()
+        change.resolved = now() if change.resolved_status else None
         return change
 
     def for_page(self, page: int) -> list[Change]:
