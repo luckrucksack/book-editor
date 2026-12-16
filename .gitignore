@@ -17,5 +17,9 @@ __pycache__/
 .venv/
 venv/
 
+# W6: the review PDFs. They are regenerable binaries — tools/export_review_pdfs.py
+# rebuilds all three from book/review/changes.json and the source PDF.
+export/
+
 # macOS
 .DS_Store
