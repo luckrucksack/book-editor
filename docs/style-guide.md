@@ -35,10 +35,13 @@ and a lever:
   over thirty words, 7.2% under eight. That is the thing that would raise the
   quality several notches, and §6 is it, with the numbers attached.
 
-Everything here is a rate or a shape. There is no list of banned words, because a
-banned-word list catches the surface of a slop paragraph and walks past the
-paragraph. The book is the proof: four instances of a tell in five thousand words
-is not a rate problem and never was.
+Two instruments, and it is worth keeping them apart. A **rate** measures a text: it
+says how often a habit occurs and lets the book be compared with a reference. A
+**checklist** finds a candidate: it tells a proofreader where to look inside a
+sentence, and it is the only instrument a person hunting slop from memory has.
+Neither one decides anything, and neither one is a verdict on a sentence. §7b
+carries the checklist and the standard that governs it; §11 says which program
+measures what.
 
 ## 2. Who the book is for
 
@@ -228,8 +231,10 @@ reports that the commonest signs have moved from words to structure: Markdown th
 leaked into prose, edit-summary voice, hedged disclaimers about sources, and vague
 claims of connection. It names the rule of three and negative parallelism as the
 structural tells that replaced the easy lexical ones. That matches what Chris has
-been saying for months, and it is why every rule here is a rate or a shape rather
-than a word to avoid.
+been saying for months, and it is why the rules in this section are rates and
+shapes: a rate is what a measurement can decide. §7b then adds the checklist a
+proofreader needs in order to find a candidate at all, with the standard that
+governs it.
 
 This is the section to run a newly drafted passage against. The book is clean
 today; these are the ways a passage drafted with help stops matching it.
@@ -259,10 +264,13 @@ verification engine owns that one.
 of", "sheds light on", "plays a crucial role". Zero here. Say what the connection
 is or drop the sentence.
 
-**S6 · Negative parallelism is a rate, not a crime.** Measured: Puckette runs 0.15
-instances per 1,000 words, Gene's article 0.00, this book 0.00. The band is 0.5
-per 1,000. One "not X but Y" in a book is fine, and a contrast that carries
-information spends from the budget honestly. Forty is a habit.
+**S6 · Negative parallelism is judged by rate and by reason.** Measured: Puckette
+runs 0.15 instances per 1,000 words, Gene's article 0.00, this book 0.00. The band
+is 0.5 per 1,000. One instance in a book is fine, and forty is a diagnosis. An
+instance that is there for a good reason stands, and the reason is the test: a
+contrast earns its place when it names the thing the reader would otherwise
+assume, and it spends from the budget honestly when it does. The book's own
+example is on page 20, and §10 keeps it.
 
 **S7 · The em dash is a rate signal.** Wikipedia moved it to the historical list
 in December 2026, covering 2022 to September of that year. This book contains two
@@ -289,6 +297,86 @@ readers noticing "matters", "load-bearing" and "it's worth mentioning" as Claude
 tells. That is one writer's impression rather than a measurement, so it is
 recorded as a lead with its provenance: worth a second look at a passage, not
 worth a change on its own. Weight it below everything measured in this section.
+
+## 7b. The checklist
+
+Every entry below is a signal to look hard at a sentence, and none of them is an
+automatic edit. A checklist is a finding instrument: it produces candidates, and a
+candidate is something to read twice and decide about. The standard is Chris's and
+it governs every row: **one instance is fine and forty is a diagnosis, and an
+instance that is there for a good reason can stand.** The reason is the test, not
+the count. A proofreader working from memory has no instrument at all, which is
+what this list is for.
+
+The middle column says what the book already contains, measured by
+`./bin/bedit tells` on 2026-12-16, so a hit can be read against the baseline
+rather than against a feeling.
+
+### Leaked formatting and voice
+
+From the field guide (Wikipedia, *Signs of AI writing*, December 2026) and the
+research file Chris supplied:
+
+| tell | in this book | what to do |
+|---|---|---|
+| `**bold**`, `##`, bullet markers, backticks, `[link](url)`, pipe tables inside a sentence | 0 of each | Delete the markers and set the text as prose. |
+| "In this section we will explore…", "This chapter covers…" | not measured | Cut the frame and state the thing. |
+| "It's worth noting", "it should be noted", "arguably" | 0; one hedged predication on p4 | Delete the hedge, keep the fact, or drop the sentence if the fact is not needed. |
+| "studies show", "experts agree", with no name attached | not measured | Name the source, or cut the claim. |
+| A heading's Title Case inside a sentence | not measured | Lowercase it. |
+| "In conclusion", "Ultimately", "At the end of the day" | not measured | Delete. The last real sentence is the closer. |
+
+### Verbs that hide the action
+
+| tell | in this book | what to do |
+|---|---|---|
+| "serves as" where "is" or "are" belongs | 0 | Write "is". |
+| "underscores", "highlights the importance of", "sheds light on", "plays a crucial role", "is a testament to" | not measured | Say what the connection is, or drop the sentence. |
+| "requires managing", "involves generating" | 2 (p9, p18) | Name the actor and the act: "the program manages…" |
+| "is capable of", "allows for", "plays a role" | 0 | State what it does. |
+| "delve into", "dive into", "leverage", "utilize", "embark on", "navigate the complexities of" | 1 (delve, p4) | Use the plain verb: dig into, use, start. |
+| "with respect to", "in terms of" | 0 | Delete, or name the relation. |
+| "has the potential to", "can help to" | 1 (p4) | Say what it does. |
+
+### Adverbs and adjectives that add nothing
+
+| tell | in this book | what to do |
+|---|---|---|
+| "ultimately", "essentially", "notably", "importantly", "crucially" opening a sentence | 0 | Delete. If the sentence matters, the reader will see it. |
+| "robust", "comprehensive", "seamless", "intricate", "nuanced", "powerful", "cutting-edge" | 0 | Cut it, or replace it with the measurement. |
+| "rich", "vibrant", "vital", "pivotal", "crucial" in front of a noun | 0 | Cut. |
+| "the best of both worlds", "a game-changer", "unlock", "empower", "supercharge" | 0 | Advert copy. State the benefit, or delete. |
+
+### Openers and closers
+
+| tell | in this book | what to do |
+|---|---|---|
+| "In today's fast-paced world", "When it comes to X", "It's no secret that" | not measured | Start with the sentence. |
+| "Let's dive in", "Here's the thing", "But here's the catch" | not measured | Delete. |
+| A closing line that generalises into wisdom | not measured | Delete it, or move the lesson into the body where it does work. |
+| "Whether you're a … or a …" | not measured | Name the actual reader. |
+
+### Structure and cadence
+
+| tell | in this book | what to do |
+|---|---|---|
+| Three items where the third exists to complete a shape | 26 triads, 3 of them all abstract (all on p4) | Keep three when they are three different things; cut the one filling the shape. |
+| "It's not just X, it's Y"; "not X, but Y" | 0 | S6 governs: rate and reason, and a good reason stands. |
+| Every sentence the same length, or every paragraph the same shape | variety 0.74, healthy | Break the pattern where the idea breaks. |
+| A bold label in front of every line | 0 | Write the sentence the label was standing in for. |
+| A dash or a colon holding two long clauses apart | not measured | Split it, unless the second half is the reveal and the reveal is the point. |
+| A paragraph whose last sentence restates its first | not measured | Delete the restatement. |
+
+### Leads recorded but not yet measured
+
+| tell | in this book | what to do |
+|---|---|---|
+| "matters", "load-bearing", "it's worth mentioning" (*The Atlantic*, on Claude) | not measured | One writer's impression, recorded with its provenance. Worth a second look; not on its own a reason to change a sentence. |
+
+What the checklist cannot do: it cannot say whether a description is finished,
+whether a contrast carries information, whether a sentence is the author's or a
+model's, or whether a code comment agrees with its code. Every hit is a reason to
+read the sentence twice, and the second reading is where the decision happens.
 
 ## 8. Rules for sentences and terms
 
@@ -401,11 +489,29 @@ code agree"; "Don't over-comment".*
 
 ### The book's own apparatus
 
-### R13 · Every change record is written to be checked.
+### R13 · A code correction is proposed only after the code has been proved wrong.
+
+The author is an expert programmer, and a wrong correction from us costs more than
+a missed one. Before proposing any change to code, read it from more than one
+angle and check that it is not right in a way that is not obvious on the first
+pass: the module may document the behaviour, the surrounding lines may supply what
+this line appears to be missing, a newer Perl may have made the idiom legal, or
+the construction may be deliberate. Then prove the defect instead of arguing it —
+run the code under the interpreter the book names and record the input, the
+output and the exit status in the `claim` reason. Where the code cannot be run,
+say so and record the change as a query rather than a defect. The verification
+engine owns the proof; this rule owns the restraint.
+
+*Chris's standing instruction, 2026-12-16; the proof itself belongs to the
+verification engine's records.*
+
+### R14 · Every change record is written to be checked.
+
 A `reason` names what is wrong and why, in one sentence, and it adds information
 the reader of the record does not already have. A `claim` reason carries the
 working: the inputs, what was computed, what came out, and what the book says
 instead. "Changed the comma" is not a reason.
+
 *`docs/change-record-schema.md`; this is R1 applied to the record itself.*
 
 ## 9. Proposing a change without sanding his voice
@@ -552,8 +658,9 @@ book yet: a proposed replacement, a change reason, an editorial note. It reads a
 file or standard input, names the line and the tell, exits 1 on a hit, and never
 rewrites. It decides four shapes: a hook-style title line, the reversal family
 including the cross-sentence form, a selling comparison, and a bold label doing a
-sentence's work. It ignores quoted spans, so a rule quoted inside prose does not
-trip it.
+sentence's work. Those four are rows in the §7b checklist, and it is the only part
+of that list a program decides on its own. It ignores quoted spans, so a rule
+quoted inside prose does not trip it.
 
 **What neither can decide:** whether a description is finished, whether a sentence
 is clear, whether a term is consistent, whether a contrast carries information,
