@@ -21,6 +21,8 @@ from .ingest import run_ingest
 from .pdf import open_book, sha256, text_layer_report
 from .shapes import census_document
 from .store import BOOK_DIR, BookStore, find_repo
+from .tells import render as render_tells
+from .tells import scan as scan_prose
 
 
 def parse_pages(spec: str | None, total: int) -> list[int] | None:
@@ -223,6 +225,38 @@ def cmd_smoke(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_tells(args: argparse.Namespace) -> int:
+    repo = find_repo()
+    source = resolve_source(args.source, repo)
+    report = scan_prose(source)
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "source": str(report.source),
+                    "pages": report.pages,
+                    "prose_words": report.prose_words,
+                    "code_words": report.code_words,
+                    "sentences": len(report.sentences),
+                    "mean_sentence": round(report.mean_sentence, 1),
+                    "variety": round(report.variety, 2),
+                    "lexical": {f.label: f.count for f in report.lexical},
+                    "nominalisation": {f.label: f.count for f in report.nominal},
+                    "markdown": {f.label: f.count for f in report.markdown},
+                    "triads": len(report.triads),
+                    "abstract_triads": [
+                        f"p{page} {first}, {second}, and {third}"
+                        for page, first, second, third in report.abstract_triads
+                    ],
+                },
+                indent=2,
+            )
+        )
+        return 0
+    print(render_tells(report, verbose=args.verbose))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="bedit",
@@ -263,6 +297,12 @@ def build_parser() -> argparse.ArgumentParser:
     span.add_argument("--out", help=f"the store to read (default: {BOOK_DIR}/)")
     span.add_argument("--json", action="store_true")
     span.set_defaults(func=cmd_span)
+
+    tells = sub.add_parser("tells", help="measure the prose: tells, nominalisation, rhythm")
+    tells.add_argument("--source", help="the PDF to read")
+    tells.add_argument("--verbose", action="store_true", help="also print what was set aside, and why")
+    tells.add_argument("--json", action="store_true")
+    tells.set_defaults(func=cmd_tells)
 
     return parser
 

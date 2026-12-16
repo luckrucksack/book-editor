@@ -403,6 +403,67 @@ class CliTests(RepoCase):
         self.assertIn("BEDIT_PYTHON", result.stderr)
 
 
+class ProseTests(RepoCase):
+    """The tells scan, on a page built to carry one of each thing it looks for."""
+
+    def scanned(self):
+        path = self.dir / "prose.pdf"
+        doc = pymupdf.open()
+        page = doc.new_page(width=612, height=792)
+        page.insert_text((72, 90), "Rhythm Groove Feel and Timing", fontsize=12)
+        page.insert_text(
+            (72, 130),
+            "The cadence shows up in layered rules, creative variation, and smart constraints.",
+            fontsize=11,
+        )
+        page.insert_text((72, 160), "It is not just fast but reliable for the player.", fontsize=11)
+        page.insert_text((72, 190), "This sentence carries a **bold** marker in it.", fontsize=11)
+        page.insert_text((72, 240), "my $x = 1; my $y = 2; return $x + $y;", fontname="cour", fontsize=10)
+        doc.save(path)
+        doc.close()
+        from bedit.tells import scan
+
+        return scan(path)
+
+    def test_code_is_set_aside_and_never_counted_as_prose(self):
+        report = self.scanned()
+        self.assertGreater(report.code_words, 4)
+        self.assertGreater(report.prose_words, 10)
+        self.assertNotIn("return", " ".join(report.sentences))
+
+    def test_a_heading_is_set_aside_rather_than_read_as_a_sentence(self):
+        report = self.scanned()
+        self.assertTrue(any(why == "heading" for _, why, _ in report.set_aside))
+        self.assertFalse(any("Rhythm Groove Feel" in s for s in report.sentences))
+
+    def test_an_abstract_triad_is_found_and_carries_its_page(self):
+        report = self.scanned()
+        self.assertTrue(report.abstract_triads)
+        self.assertTrue(
+            any("smart constraints" in third for _, _, _, third in report.abstract_triads)
+        )
+        self.assertEqual(report.abstract_triads[0][0], 1)
+
+    def test_the_reversal_is_found(self):
+        report = self.scanned()
+        found = [f for f in report.lexical if f.label == "reversal: not just X but Y"]
+        self.assertEqual(found[0].count, 1)
+
+    def test_markdown_that_leaked_into_the_prose_is_found(self):
+        report = self.scanned()
+        bold = [f for f in report.markdown if f.label == "bold markers"]
+        self.assertEqual(bold[0].count, 1)
+
+    def test_every_finding_names_the_page_it_came_from(self):
+        report = self.scanned()
+        specimens = [s for f in report.lexical if f.count for s in f.specimens]
+        self.assertTrue(specimens)
+        self.assertTrue(all(s.startswith("p") for s in specimens))
+
+    def test_the_summary_line_reports_the_counts(self):
+        self.assertIn("prose words", self.scanned().line())
+
+
 class RepoDiscoveryTests(RepoCase):
     def test_find_repo_walks_up_to_the_checkout(self):
         root = self.repo()
