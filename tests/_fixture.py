@@ -50,8 +50,9 @@ def open_page(path: Path):
 class StoreDouble:
     """The three things the viewer asks of a store, and nothing else.
 
-    The real store is W1's, guarded by git. The tests that only need somewhere
-    for a draft to land use this instead, so they run without a checkout.
+    The real store is W1's, and it refuses only a path outside the repository
+    and a path that escapes the store. The tests that only need somewhere for a
+    draft to land use this instead, so they run without a checkout.
     """
 
     def __init__(self, root: Path):

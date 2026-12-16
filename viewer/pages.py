@@ -1,8 +1,10 @@
 """The book as pages: rendered, measured, and readable one page at a time.
 
-Nothing here writes into the repository except through the store, and the store
-refuses any path git would track. The rendered page images are cached beside
-the rest of the book material for the same reason: they are the book.
+Every write goes through the store, which refuses a path outside the repository
+and a path that escapes the store with `..`, and nothing else (docs/paths.md).
+The rendered page images are a cache rather than book material: they are made
+again from the PDF whenever they are asked for, so they live under `render/`,
+which is ignored.
 """
 
 from __future__ import annotations
@@ -33,7 +35,7 @@ class PageGeometry:
 
 
 class Book:
-    """An open PDF, plus the private store its renders are cached in."""
+    """An open PDF, plus the store its renders are cached in."""
 
     def __init__(self, source: Path, store, dpi: int = DEFAULT_DPI):
         self.source = Path(source)
