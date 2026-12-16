@@ -1,0 +1,18 @@
+{
+  "producer": "W3 verification engine (example — replace with your own records)",
+  "book": {
+    "source": "/Users/chriscoon/Library/Mobile Documents/com~apple~CloudDocs/01 Musical Creativity with Perl.pdf",
+    "sha256": "e9847d2754f41650bf5ec595432b70da4f4a273b500346df0faa5b0fc1e95321",
+    "pages": 28
+  },
+  "records": [
+    {
+      "page": 7,
+      "kind": "query",
+      "category": "claim",
+      "original": "# 57, 59, 60, 62, 64, 65, 67, 69",
+      "reason": "this comment lists the pitches get_scale_MIDI('A', 4, 'minor') returns. Computing A natural minor from 57 gives 57, 59, 60, 62, 64, 65, 67, 69, so the comment agrees with the code. It repeats what the next line prints, which is worth a decision: keep it as a worked example, or cut it as noise. This record is a format example, not a finding",
+      "evidence": "A natural minor = 57 + [0, 2, 3, 5, 7, 8, 10], plus the octave 69"
+    }
+  ]
+}

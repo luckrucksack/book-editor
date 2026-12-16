@@ -1,0 +1,21 @@
+# Generated run output. Regenerate with `bedit smoke` or the command named in
+# the README; the real book's ingest output is tracked and lives under book/.
+
+# W1: smoke and proof runs of the ingest
+book/smoke/
+book/proof/
+
+# W2: the review surface's cache and its working drafts. Its records are not
+# here — book/review/changes.json, stylesheet.json and draft/final.* are the
+# work product and are tracked.
+book/review/render/
+book/review/draft/draft*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store

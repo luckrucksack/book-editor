@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "term": "midi",
+      "treatment": "MIDI",
+      "rejected": "midi",
+      "reason": "the book writes MIDI in capitals 112 times and in lower case 4 times; this is a code comment, so it is text and not a Perl identifier",
+      "evidence": "page 7: 'midi' appears as 'MIDI'",
+      "source": "change ca02b2311 on page 7",
+      "change_id": "ca02b2311",
+      "date": "2026-12-16"
+    }
+  ]
+}

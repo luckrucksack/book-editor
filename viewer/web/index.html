@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Editor — proof</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <span class="who" id="book-name">Book</span>
+  <span class="meta" id="book-meta"></span>
+  <span class="spacer"></span>
+  <span class="pager">
+    <button id="prev" title="previous page">&lsaquo;</button>
+    <input id="page-no" type="text" inputmode="numeric" value="1">
+    <span class="meta" id="page-total">/ ?</span>
+    <button id="next" title="next page">&rsaquo;</button>
+  </span>
+  <span class="tally" id="tally"></span>
+</header>
+
+<main>
+  <section class="canvas-wrap" id="canvas-wrap">
+    <div class="page" id="page">
+      <img id="page-img" alt="page">
+      <div class="layer" id="layer"></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <nav class="tabs">
+      <button data-tab="changes" class="on">Changes</button>
+      <button data-tab="style">Style sheet</button>
+      <button data-tab="draft">Draft</button>
+    </nav>
+
+    <div class="tab on" id="tab-changes">
+      <div class="filters">
+        <select id="f-page"><option value="">all pages</option></select>
+        <select id="f-category"><option value="">all categories</option></select>
+        <select id="f-status">
+          <option value="">any status</option>
+          <option value="proposed">proposed</option>
+          <option value="accepted">accepted</option>
+          <option value="rejected">rejected</option>
+        </select>
+        <button id="new-change" class="small">+ change on this page</button>
+      </div>
+      <div id="change-list"></div>
+    </div>
+
+    <div class="tab" id="tab-style">
+      <div class="filters">
+        <button id="sync-sheet" class="small">File accepted decisions</button>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
+
+    <div class="tab" id="tab-draft">
+      <div id="draft-banner"></div>
+      <div class="filters">
+        <button id="preview-draft" class="small">Preview</button>
+        <button id="write-draft" class="small">Write draft</button>
+        <button id="write-final" class="small primary">Write final</button>
+      </div>
+      <div id="draft-out"></div>
+    </div>
+  </aside>
+</main>
+
+<dialog id="propose">
+  <h3>Propose a change</h3>
+  <form method="dialog" id="propose-form">
+    <div class="two">
+      <div>
+        <label for="p-kind">kind</label>
+        <select id="p-kind">
+          <option value="replace">replace</option>
+          <option value="delete">delete</option>
+          <option value="insert">insert</option>
+          <option value="query">query (ask, propose nothing)</option>
+        </select>
+      </div>
+      <div>
+        <label for="p-category">category</label>
+        <select id="p-category"></select>
+      </div>
+    </div>
+    <label for="p-original">original text on the page</label>
+    <input type="text" id="p-original" autocomplete="off">
+    <label for="p-replacement">proposed text</label>
+    <input type="text" id="p-replacement" autocomplete="off">
+    <div class="two">
+      <div>
+        <label for="p-occurrence">which occurrence on the page</label>
+        <input type="text" id="p-occurrence" inputmode="numeric" value="1">
+      </div>
+      <div>
+        <label for="p-side">for an insertion</label>
+        <select id="p-side">
+          <option value="after">after that text</option>
+          <option value="before">before that text</option>
+        </select>
+      </div>
+    </div>
+    <label for="p-reason">why</label>
+    <textarea id="p-reason" rows="2"></textarea>
+    <div class="note" id="p-note"></div>
+    <div class="acts">
+      <button value="cancel">Cancel</button>
+      <button id="p-submit" class="primary" value="save">Record it</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

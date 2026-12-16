@@ -1,0 +1,248 @@
+{
+  "book": {
+    "source": "/Users/chriscoon/Library/Mobile Documents/com~apple~CloudDocs/01 Musical Creativity with Perl.pdf",
+    "sha256": "e9847d2754f41650bf5ec595432b70da4f4a273b500346df0faa5b0fc1e95321",
+    "pages": 28
+  },
+  "changes": [
+    {
+      "id": "cc05e44c6",
+      "page": 2,
+      "kind": "replace",
+      "category": "style",
+      "original": "(Advanced)**",
+      "replacement": "(Advanced)",
+      "reason": "the source's Markdown bold markers were not stripped here, so the table of contents prints two asterisks after the parenthetical. The other three part titles carry no asterisks",
+      "status": "proposed",
+      "created": "2026-12-16T02:32:21+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 2,
+        "rect": [
+          313.8104248046875,
+          322.9063720703125,
+          394.69287109375,
+          337.4273681640625
+        ],
+        "boxes": [
+          [
+            313.8104248046875,
+            322.9063720703125,
+            394.69287109375,
+            337.4273681640625
+          ]
+        ],
+        "before": "MIDI",
+        "after": "\u25cf",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c040b0821",
+      "page": 3,
+      "kind": "query",
+      "category": "layout",
+      "original": "",
+      "replacement": "",
+      "reason": "this page holds no text at all: no heading, no prose, no code, no page number, and no shading band. If it is deliberate front matter (a blank verso or a part divider) it needs no change. If it is not deliberate, a page is missing from the PDF. Confirm which",
+      "status": "proposed",
+      "created": "2026-12-16T02:32:21+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 3,
+        "rect": [
+          0.0,
+          0.0,
+          612.0,
+          792.0
+        ],
+        "boxes": [],
+        "before": "",
+        "after": "",
+        "occurrence": 1,
+        "side": null,
+        "page_level": true
+      }
+    },
+    {
+      "id": "ca02b2311",
+      "page": 7,
+      "kind": "replace",
+      "category": "consistency",
+      "original": "midi",
+      "replacement": "MIDI",
+      "reason": "the book writes MIDI in capitals 112 times and in lower case 4 times; this is a code comment, so it is text and not a Perl identifier",
+      "status": "accepted",
+      "created": "2026-12-16T02:32:21+00:00",
+      "resolved": "2026-12-16T02:32:21+00:00",
+      "anchor": {
+        "page": 7,
+        "rect": [
+          76.506591796875,
+          412.06103515625,
+          103.3598861694336,
+          424.5240173339844
+        ],
+        "boxes": [
+          [
+            76.506591796875,
+            412.06103515625,
+            103.3598861694336,
+            424.5240173339844
+          ]
+        ],
+        "before": "get",
+        "after": "pitch",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c3fa0b223",
+      "page": 11,
+      "kind": "query",
+      "category": "fact",
+      "original": "machines 2, 159.",
+      "replacement": "",
+      "reason": "stray numerals sit in the running text of this chapter \u2014 'to and from machines 2, 159.', 'categories 159:', 'chunk blocks 159:', 'delta times 159.' They read as reference markers left behind by the drafting tool rather than as part of the sentence. Confirm they should be removed, and whether other chapters carry the same",
+      "status": "proposed",
+      "created": "2026-12-16T02:32:21+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 11,
+        "rect": [
+          94.65361785888672,
+          101.29121398925781,
+          178.37109375,
+          113.57821655273438
+        ],
+        "boxes": [
+          [
+            94.65361785888672,
+            101.29121398925781,
+            141.70172119140625,
+            113.57821655273438
+          ],
+          [
+            144.75180053710938,
+            101.29121398925781,
+            153.92312622070312,
+            113.57821655273438
+          ],
+          [
+            156.97312927246094,
+            101.29121398925781,
+            178.37109375,
+            113.57821655273438
+          ]
+        ],
+        "before": "from",
+        "after": "MIDI",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "c4c2fd654",
+      "page": 18,
+      "kind": "replace",
+      "category": "style",
+      "original": "core,  harmony  is",
+      "replacement": "core, harmony is",
+      "reason": "doubled spaces were left behind where the source's bold markup was stripped; they print as a visible gap either side of the word",
+      "status": "proposed",
+      "created": "2026-12-16T02:32:21+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 18,
+        "rect": [
+          63.485836029052734,
+          115.83747863769531,
+          154.5027313232422,
+          128.12448120117188
+        ],
+        "boxes": [
+          [
+            63.485836029052734,
+            115.83747863769531,
+            87.92707824707031,
+            128.12448120117188
+          ],
+          [
+            94.0310287475586,
+            115.83747863769531,
+            140.4552459716797,
+            128.12448120117188
+          ],
+          [
+            146.56057739257812,
+            115.83747863769531,
+            154.5027313232422,
+            128.12448120117188
+          ]
+        ],
+        "before": "its",
+        "after": "the",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    },
+    {
+      "id": "cf13bb909",
+      "page": 19,
+      "kind": "query",
+      "category": "layout",
+      "original": "print \"Distance to root",
+      "replacement": "",
+      "reason": "the code block that begins on page 18 ends there at 'my $f_maj_inv = [60, 65, 69]; # C F A' and these two print statements are stranded alone at the top of page 19, with the rest of the page empty. Either the block should not break here, or text that belonged on this page is missing. Confirm which",
+      "status": "proposed",
+      "created": "2026-12-16T02:32:21+00:00",
+      "resolved": null,
+      "anchor": {
+        "page": 19,
+        "rect": [
+          36.0,
+          17.99471664428711,
+          191.1241455078125,
+          30.457719802856445
+        ],
+        "boxes": [
+          [
+            36.0,
+            17.99471664428711,
+            69.6043930053711,
+            30.457719802856445
+          ],
+          [
+            76.506591796875,
+            17.99471664428711,
+            137.11538696289062,
+            30.457719802856445
+          ],
+          [
+            144.01754760742188,
+            17.99471664428711,
+            157.36868286132812,
+            30.457719802856445
+          ],
+          [
+            164.27084350585938,
+            17.99471664428711,
+            191.1241455078125,
+            30.457719802856445
+          ]
+        ],
+        "before": "",
+        "after": "position:",
+        "occurrence": 1,
+        "side": null,
+        "page_level": false
+      }
+    }
+  ]
+}

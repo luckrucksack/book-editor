@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# bedit-view — the review surface, runnable from anywhere.
+#
+# The book is read with PyMuPDF. It is installed in this machine's system
+# Python and not in every interpreter here, and `python3` does not always mean
+# the same interpreter: under launchd or a background shell the PATH can offer
+# a different one that cannot import pymupdf. So pick an interpreter that
+# proves it can, and if none can, say which were tried.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+candidates=("${BEDIT_PYTHON:-}" python3 /usr/local/bin/python3 python3.14 python3.13 /opt/homebrew/bin/python3)
+python=""
+tried=()
+for candidate in "${candidates[@]}"; do
+  [ -n "$candidate" ] || continue
+  if command -v "$candidate" >/dev/null 2>&1; then
+    tried+=("$candidate")
+    if "$candidate" -c "import pymupdf" >/dev/null 2>&1; then
+      python="$candidate"
+      break
+    fi
+  fi
+done
+
+if [ -z "$python" ]; then
+  echo "bedit-view: no Python here can import pymupdf." >&2
+  echo "  tried: ${tried[*]:-none}" >&2
+  echo "  set BEDIT_PYTHON to the interpreter that has it." >&2
+  exit 1
+fi
+
+exec "$python" -c 'import sys; sys.path.insert(0, sys.argv[1]); from viewer.cli import main; sys.exit(main(sys.argv[2:]))' "$here" "$@"
