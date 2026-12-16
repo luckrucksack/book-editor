@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book Editor — reader</title>
+<link rel="stylesheet" href="/reader.css">
+</head>
+<body>
+
+<header>
+  <button id="prev" class="step" aria-label="previous page">&lsaquo;</button>
+  <input id="page-no" type="text" inputmode="numeric" value="1" aria-label="page number">
+  <span class="meta" id="page-total">/ ?</span>
+  <button id="next" class="step" aria-label="next page">&rsaquo;</button>
+  <span class="spacer"></span>
+  <span class="meta" id="book-name"></span>
+  <span class="tally" id="tally"></span>
+</header>
+
+<div class="legend">
+  <span class="key"><i class="sw proposed"></i>proposed</span>
+  <span class="key"><i class="sw accepted"></i>accepted</span>
+  <span class="key"><i class="sw rejected"></i>rejected</span>
+  <span class="hint">the same yellow on both panes; the border says which state the record is in</span>
+  <span class="warn" id="warn"></span>
+</div>
+
+<div class="record" id="record" hidden></div>
+
+<main>
+  <section class="pane" id="pane-left">
+    <div class="pane-head">As printed</div>
+    <div class="scroll">
+      <div class="sheet" id="sheet">
+        <img id="page-img" alt="">
+        <div class="overlay" id="overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-right">
+    <div class="pane-head">Rebuilt from the page&rsquo;s own lines</div>
+    <div class="scroll">
+      <div class="text" id="text"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/reader.js"></script>
+</body>
+</html>

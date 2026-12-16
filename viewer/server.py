@@ -15,6 +15,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from bedit.store import BookStore
+
+from . import reader
 from .anchor import locate, locate_page
 from .consistency import StyleEntry, StyleSheet, from_accepted
 from .errors import AnchoringError, ExportError, ViewerError
@@ -97,6 +100,24 @@ class ReviewApp:
             "entries": [e.__dict__ for e in self.sheet.entries],
             "findings": [f.to_dict() for f in findings],
         }
+
+    def reader_page(self, page: int) -> dict:
+        """One page for the reader: as printed, and rebuilt from its own lines.
+
+        The left pane is the page image plus the boxes each record was anchored to,
+        which is what makes a record visible over the printed page. The right pane
+        is the page's own lines with the decided changes written in.
+        """
+        # The grids are book material and sit under `book/pages/`, which is the book
+        # store's root; this surface's own store is `book/review/`. docs/paths.md gives
+        # each its own root, so the reader opens the one the grids are under instead of
+        # reaching out of its own with `..`.
+        book_store = BookStore.open(repo=self.book.store.repo)
+        payload = reader.page_payload(page, reader.load_grid(book_store, page),
+                                      self.changes.changes)
+        payload["image"] = f"/api/pages/{page}.png"
+        payload["counts"] = self.changes.counts()
+        return payload
 
     def draft(self):
         return build(self.changes, self.page_texts(), title=self.book.source.stem,
@@ -242,6 +263,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path in ("/", "/index.html"):
                 return self._static("index.html")
+            if path in ("/reader", "/reader/"):
+                return self._static("reader.html")
             if path.startswith("/api/"):
                 return self._api_get(path)
             return self._static(path.lstrip("/"))
@@ -249,6 +272,8 @@ class Handler(BaseHTTPRequestHandler):
             self._error(HTTPStatus.UNPROCESSABLE_ENTITY, str(exc), "viewer")
         except FileNotFoundError:
             self._error(HTTPStatus.NOT_FOUND, f"no such path: {path}", "not-found")
+        except ValueError as exc:
+            self._error(HTTPStatus.UNPROCESSABLE_ENTITY, f"{type(exc).__name__}: {exc}")
 
     def do_POST(self) -> None:  # noqa: N802
         path = unquote(urlparse(self.path).path)
@@ -280,6 +305,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(HTTPStatus.OK, self.app.stylesheet_payload())
         if parts == ["api", "draft"]:
             return self._json(HTTPStatus.OK, self.app.draft_payload())
+        if len(parts) == 3 and parts[1] == "reader":
+            return self._json(HTTPStatus.OK, self.app.reader_page(int(parts[2])))
         if len(parts) == 4 and parts[1] == "pages" and parts[3] == "words":
             number = int(parts[2])
             return self._json(

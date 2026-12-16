@@ -73,6 +73,9 @@ class StoreDouble:
         target.write_bytes(data)
         return target
 
+    def read_text(self, relative) -> str:
+        return (self.root / relative).read_text(encoding="utf-8")
+
 
 class ScratchCase(unittest.TestCase):
     """A test case whose files live in scratch and are gone afterwards."""

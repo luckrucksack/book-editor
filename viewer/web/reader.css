@@ -1,0 +1,233 @@
+/* The reader: the printed page on the left, the same page rebuilt on the right.
+
+   One page index drives both panes, so they are never showing different pages.
+   The yellow is one colour in both panes and the record's state is carried by the
+   border it is drawn with, which is what Chris asked for: a marker rather than a
+   second colour, because a second colour on a page he is proofreading competes
+   with the words. */
+
+:root {
+  color-scheme: light dark;
+  --ink: #1f2328;
+  --paper: #ffffff;
+  --dim: #57606a;
+  --line: #d0d7de;
+  --wash: #f6f8fa;
+  --accent: #0969da;
+  --hl: rgba(255, 214, 10, .38);
+  --hl-edge: #8a6100;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6edf3;
+    --paper: #0d1117;
+    --dim: #9198a1;
+    --line: #30363d;
+    --wash: #161b22;
+    --accent: #4493f8;
+    --hl: rgba(255, 214, 10, .30);
+    --hl-edge: #d6a800;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--wash);
+  color: var(--ink);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: none;
+}
+
+/* -- the strip that drives the page index --------------------------------- */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .6rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  flex-wrap: nowrap;
+}
+
+header .meta { color: var(--dim); font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+header .spacer { flex: 1; }
+header .tally { color: var(--dim); font-size: .78rem; white-space: nowrap; }
+
+button.step {
+  font: inherit;
+  font-size: 1.7rem;
+  line-height: 1;
+  min-width: 3.4rem;
+  height: 2.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: inherit;
+  cursor: pointer;
+}
+button.step:active { background: var(--wash); border-color: var(--accent); }
+
+#page-no {
+  width: 3.6rem;
+  height: 2.9rem;
+  text-align: center;
+  font: inherit;
+  font-size: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: inherit;
+}
+
+/* -- the legend, and what the reader could not place ---------------------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .9rem;
+  padding: .28rem .6rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  font-size: .74rem;
+  color: var(--dim);
+}
+
+.legend .key { display: inline-flex; align-items: center; gap: .3rem; }
+.legend .hint { font-style: italic; }
+
+.sw {
+  width: 1.5rem;
+  height: .85rem;
+  display: inline-block;
+  background: var(--hl);
+}
+.sw.proposed { border: 1.5px dashed var(--hl-edge); }
+.sw.accepted { border: 1.5px solid var(--hl-edge); }
+.sw.rejected { border: 1.5px dotted var(--dim); background: rgba(140, 140, 140, .22); }
+
+.warn { color: var(--hl-edge); font-weight: 600; }
+.warn:not(:empty)::before { content: "⚠ "; }
+
+.record {
+  padding: .35rem .6rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--wash);
+  font-size: .82rem;
+}
+.record .old { color: var(--dim); text-decoration: line-through; }
+.record .new { font-weight: 600; }
+.record .q { font-weight: 600; }
+.record .why { color: var(--dim); }
+
+/* -- the two panes -------------------------------------------------------- */
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+}
+.pane:last-child { border-right: none; }
+
+.pane-head {
+  padding: .25rem .6rem;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scroll { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+
+/* the page as printed */
+
+#pane-left .scroll { padding: .7rem; }
+.sheet {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .22);
+}
+#page-img { display: block; width: 100%; height: auto; }
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+
+.mark {
+  position: absolute;
+  background: var(--hl);
+  border-radius: 1px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mark.proposed { border: 1px dashed var(--hl-edge); }
+.mark.accepted { border: 1.5px solid var(--hl-edge); }
+.mark.rejected { border: 1px dotted var(--dim); background: rgba(140, 140, 140, .22); }
+.mark.page-level { inset: 0; border-radius: 0; background: none; border-width: 2px; }
+.mark.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* the page rebuilt from its own lines */
+
+#pane-right .scroll { padding: .8rem .9rem 5rem; background: var(--paper); }
+
+.text { font-size: clamp(11px, 1.02vw, 14px); }
+
+/* One row per printed line, in the page's order, and never merged with its
+   neighbour: the page's line breaks are what the two panes are comparing. A line
+   wider than the pane wraps inside its own row rather than re-breaking the page. */
+.ln { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.ln + .ln { margin-top: .1em; }
+.ln.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95em; }
+
+.w { border-radius: 2px; }
+.w.chg { background: var(--hl); padding: 0 1px; }
+.w.st-proposed { border-bottom: 2px dashed var(--hl-edge); }
+.w.st-accepted { border-bottom: 2px solid var(--hl-edge); }
+.w.st-rejected { border-bottom: 2px dotted var(--dim); background: rgba(140, 140, 140, .2); }
+.w.k-delete { text-decoration: line-through; }
+.w.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* -- a failure has to be visible ------------------------------------------ */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: .5rem .8rem;
+  border-radius: 6px;
+  font-size: .85rem;
+  max-width: 80vw;
+  z-index: 60;
+}
+
+/* Portrait, or a narrow window: the panes stack, the printed page first, and
+   each keeps its own scroll so the page index still drives both. */
+@media (max-width: 760px), (orientation: portrait) {
+  main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .pane { border-right: none; border-bottom: 1px solid var(--line); }
+  .pane:last-child { border-bottom: none; }
+}
