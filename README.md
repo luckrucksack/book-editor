@@ -48,7 +48,8 @@ The corrections are drawn on copies. Nothing in the manuscript has been changed.
 
 [`docs/review.html`](docs/review.html) lists every note in page order — the words as
 printed, the words proposed, and the reason — with those three links at the top, so it
-reads on its own for someone who has only the repository open. It is generated rather
+reads on its own for someone who has only the repository open. It is served at
+<https://luckrucksack.github.io/book-editor/review.html>, and it is generated rather
 than written by hand:
 
 ```
