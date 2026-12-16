@@ -11,8 +11,8 @@
       "kind": "query",
       "category": "claim",
       "original": "# 57, 59, 60, 62, 64, 65, 67, 69",
-      "reason": "this comment lists the pitches get_scale_MIDI('A', 4, 'minor') returns. Computing A natural minor from 57 gives 57, 59, 60, 62, 64, 65, 67, 69, so the comment agrees with the code. It repeats what the next line prints, which is worth a decision: keep it as a worked example, or cut it as noise. This record is a format example, not a finding",
-      "evidence": "A natural minor = 57 + [0, 2, 3, 5, 7, 8, 10], plus the octave 69"
+      "reason": "this comment lists the pitches it says the call beside it returns. The call asks for octave 4, so its first pitch is A4, which is 69, and running it prints 69 71 72 74 76 77 79: seven pitches, not the eight the comment shows. The comment's values are the octave-3 scale, 57 59 60 62 64 65 67, with 69 appended, and the library never returns those together. The comment on the following line has the same fault, giving seven step intervals where seven pitches make six. Either the comments belong to an octave-3 call, or the call asks for the wrong octave; the two cannot both stand. This record shows the shape of a submission, and the finding it describes is real.",
+      "evidence": "Music::Scales 0.15, the version the book's own code runs against. get_scale_MIDI('A', 4, 'minor') -> 69 71 72 74 76 77 79 (7 pitches). get_scale_MIDI('A', 3, 'minor') -> 57 59 60 62 64 65 67 (7 pitches). Step intervals of the octave-4 result: 71-69=2, 72-71=1, 74-72=2, 76-74=2, 77-76=1, 79-77=2, so 2 1 2 2 1 2: six values for seven pitches, where the next line's comment gives seven."
     }
   ]
 }

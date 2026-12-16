@@ -36,18 +36,21 @@ other than the page is a coordinate the overlay cannot be trusted to draw.
   "records": [
     {
       "page": 7,
-      "kind": "replace",
+      "kind": "query",
       "category": "claim",
       "original": "# 57, 59, 60, 62, 64, 65, 67, 69",
-      "replacement": "# 57, 59, 60, 62, 64, 65, 67, 69  (A natural minor)",
-      "reason": "the comment duplicates what the program prints on the next line...",
-      "occurrence": 1,
-      "producer": "W3 verification engine",
-      "evidence": "computed A natural minor from A=57: 57, 59, 60, 62, 64, 65, 67, 69"
+      "reason": "the call beside this comment asks for octave 4, so its first pitch is A4, which is 69, and it returns seven pitches where the comment lists eight. The comment's values are the octave-3 scale with 69 appended.",
+      "evidence": "get_scale_MIDI('A', 4, 'minor') -> 69 71 72 74 76 77 79 (7 pitches)"
     }
   ]
 }
 ```
+
+`docs/examples/findings.example.json` holds this same record written out in
+full, and it is the file to copy. Its reason and evidence are worked through
+rather than abbreviated, because that is the depth the `claim` category asks
+for, and because a shortened version is what a producer is most likely to
+copy.
 
 `producer` is required, at the top and not per record. It is how a finding is
 traced back to the program that computed it.
