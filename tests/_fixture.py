@@ -112,5 +112,6 @@ def _close_quietly(doc) -> None:
     """Close a document, tolerating a test that already closed it."""
     try:
         doc.close()
-    except ValueError:
-        pass
+    except ValueError as exc:
+        print(f"_fixture: doc.close() refused — {exc} (a test already closed it)",
+              file=sys.stderr)
