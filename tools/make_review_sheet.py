@@ -86,12 +86,12 @@ OBJECTIVE_CATS = ("claim", "fact", "consistency", "layout")
 
 CLASSES = (
     ("objective", "objective", "claim, fact, consistency, layout"),
-    ("defect", "defect, not a preference",
-     "filed as style, but they belong with the objective notes"),
-    ("grounded", "preference, with grounds",
-     "the book's own usage elsewhere, the book's own code, or a named authority"),
-    ("our_standard", "our standard, not the book\u2019s",
-     "measured, but the standard is ours \u2014 discarding this set changes no fact"),
+    ("defect", "defect, filed as style",
+     "they are defects, and they belong with the objective notes"),
+    ("grounded", "preference with reasons",
+     "the book's own usage elsewhere, the book's own code, or the author's own published writing"),
+    ("our_standard", "our preference",
+     "counted, but the standard is ours \u2014 throwing this set away changes no fact"),
 )
 CLASS_LABEL = {k: lab for k, lab, _ in CLASSES}
 

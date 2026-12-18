@@ -31,9 +31,8 @@ RECORDS = [
         original="(Advanced)**",
         replacement="(Advanced)",
         reason=(
-            "the source's Markdown bold markers were not stripped here, so the table "
-            "of contents prints two asterisks after the parenthetical. The other three "
-            "part titles carry no asterisks"
+            "Two asterisks print after '(Advanced)' because the bold marks from the "
+            "source were never stripped. The other three part titles have none."
         ),
     ),
     dict(
@@ -42,7 +41,7 @@ RECORDS = [
         category="layout",
         original="",
         reason=(
-            "this page holds no text at all: no heading, no prose, no code, no page "
+            "This page holds no text at all: no heading, no prose, no code, no page "
             "number, and no shading band. If it is deliberate front matter (a blank "
             "verso or a part divider) it needs no change. If it is not deliberate, a "
             "page is missing from the PDF. Confirm which"
@@ -56,7 +55,7 @@ RECORDS = [
         replacement="MIDI",
         occurrence=1,
         reason=(
-            "the book writes MIDI in capitals 112 times and in lower case 4 times; "
+            "The book writes MIDI in capitals 112 times and in lower case 4 times; "
             "this is a code comment, so it is text and not a Perl identifier"
         ),
     ),
@@ -66,7 +65,7 @@ RECORDS = [
         category="fact",
         original="machines 2, 159.",
         reason=(
-            "stray numerals sit in the running text of this chapter — 'to and from "
+            "Stray numerals sit in the running text of this chapter — 'to and from "
             "machines 2, 159.', 'categories 159:', 'chunk blocks 159:', 'delta times "
             "159.' They read as reference markers left behind by the drafting tool "
             "rather than as part of the sentence. Confirm they should be removed, and "
@@ -80,7 +79,7 @@ RECORDS = [
         original="core,  harmony  is",
         replacement="core, harmony is",
         reason=(
-            "doubled spaces were left behind where the source's bold markup was "
+            "Doubled spaces were left behind where the source's bold markup was "
             "stripped; they print as a visible gap either side of the word"
         ),
     ),
@@ -91,7 +90,7 @@ RECORDS = [
         original='print "Distance to root',
         occurrence=1,
         reason=(
-            "the code block that begins on page 18 ends there at 'my $f_maj_inv = "
+            "The code block that begins on page 18 ends there at 'my $f_maj_inv = "
             "[60, 65, 69]; # C F A' and these two print statements are stranded alone "
             "at the top of page 19, with the rest of the page empty. Either the block "
             "should not break here, or text that belonged on this page is missing. "

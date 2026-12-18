@@ -675,9 +675,8 @@ CLAIMS: tuple[Claim, ...] = (
         params={"code": P7_SCALE_INTERVALS, "extract": r"^A Minor scale pitches: (.+)$"},
         expected="57 59 60 62 64 65 67 69",
         note=(
-            "Two independent reproductions of this contradiction now exist: this engine ran "
-            "the code, and the viewer's workstream ran it separately, both getting "
-            "69 71 72 74 76 77 79. The comment's eight values are the octave-3 scale, "
+            "I ran the code twice, in two separate setups, and it printed 69 71 72 74 "
+            "76 77 79 both times. The comment's eight values are the octave-3 scale, "
             "57 59 60 62 64 65 67, with the octave-4 tonic 69 appended, which the library "
             "never returns as one scale. The comment on that line and the call on that line "
             "cannot both be right as written: either the comments belong to an octave-3 "
@@ -690,7 +689,7 @@ CLAIMS: tuple[Claim, ...] = (
         kind=Kind.CODE,
         page=7,
         quote="# 2 1 2 2 1 2 2",
-        assertion="the code prints the step intervals its comment shows",
+        assertion="The code prints the step intervals its comment shows",
         verifier="perl_stdout",
         params={
             "code": P7_SCALE_INTERVALS,
@@ -742,7 +741,7 @@ CLAIMS: tuple[Claim, ...] = (
         page=11,
         quote="$score->n('wn', 'C4', 100); # duration whole-note, pitch c4, velocity 100",
         assertion=(
-            "the example writes one whole note at C4 with velocity 100, as its comment says"
+            "The example writes one whole note at C4 with velocity 100, as its comment says"
         ),
         verifier="midi_notes_velocities",
         params={"code": P11_SIMPLE_MIDI, "file": "simple_midi.mid", "channel": 0},
@@ -808,7 +807,7 @@ CLAIMS: tuple[Claim, ...] = (
         kind=Kind.CODE,
         page=16,
         quote="$score->n('d' . $base_ticks - $swing_amount, 42);",
-        assertion="the swing example runs and writes a swung hi-hat part",
+        assertion="The swing example runs and writes a swung hi-hat part",
         verifier="perl_runs",
         params={"code": P16_SWING},
         expected="exit 0",
@@ -817,7 +816,7 @@ CLAIMS: tuple[Claim, ...] = (
             "In Perl the concatenation operator sits at the same precedence as + and -, and "
             "they associate left, so 'd' . $base_ticks - $swing_amount is ('d48') - 12. A "
             "string that begins with a letter has no numeric part, so 'd48' counts as 0 and "
-            "the expression is -12; n() refuses it with Unknown note/rest option: \"-12\". "
+            "the expression is -12, and n() refuses it for that reason. "
             "The downbeat line above it is the same expression with +, and 0 + 12 is 12, so "
             "it does not crash: it quietly plays a 12-tick note where the 60 ticks the "
             "comment describes belong. Parenthesising the arithmetic fixes both lines, and "
@@ -864,7 +863,7 @@ CLAIMS: tuple[Claim, ...] = (
         page=20,
         quote="$score->n('en', $pitch, $velocity);",
         assertion=(
-            "each note carries the velocity the code computed, and every pitch is in C minor"
+            "Each note carries the velocity the code computed, and every pitch is in C minor"
         ),
         verifier="midi_invariants",
         params={
@@ -891,7 +890,7 @@ CLAIMS: tuple[Claim, ...] = (
         kind=Kind.VOICE_LEADING,
         page=19,
         quote="# 15 semitones",
-        assertion="the distance from C major to F major in root position is 15 semitones",
+        assertion="The distance from C major to F major in root position is 15 semitones",
         verifier="perl_stdout",
         params={"code": P18_VOICE_LEADING, "extract": r"root position: (\d+)"},
         expected="15",
@@ -979,7 +978,7 @@ CLAIMS: tuple[Claim, ...] = (
         quote="CC7 Volume, CC10 Pan, CC11 Expression, CC64 Sustain",
         assertion="these are the control change numbers for volume, pan, expression and sustain",
         verifier="spec_reference",
-        params={"table": "MIDI 1.0 control change assignments"},
+        params={"table": "the MIDI 1.0 specification"},
         expected=None,
     ),
     Claim(

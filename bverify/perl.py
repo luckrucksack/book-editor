@@ -199,6 +199,19 @@ def normalize(text: str) -> list[str]:
     return lines
 
 
+_PERL_LOCATION = re.compile(r"\s+at\s+\S+\s+line\s+\d+\.?\s*$")
+
+
+def without_location(message: str) -> str:
+    """A perl diagnostic with perl's trailing ` at <file> line <n>.` taken off.
+
+    The file is a scratch directory that is gone by the time anyone reads the
+    note, and the line number points into it, so the location is machine noise
+    where the message itself is the finding.
+    """
+    return _PERL_LOCATION.sub("", message).strip()
+
+
 def _method(interpreter: str | None = None, versions: str | None = None) -> str:
     version = versions if versions is not None else system_perl_version(interpreter or "perl")
     lib = perl_lib()
@@ -314,7 +327,8 @@ def verify_perl_runs(claim: Claim) -> Outcome:
     return (
         Verdict.CONTRADICTED,
         f"{claim.assertion} — the example exited {result.returncode} on every perl this "
-        f"machine has ({versions}): {(normalize(result.stderr) or ['no message'])[-1]}",
+        f"machine has ({versions}) with "
+        f"{without_location((normalize(result.stderr) or ['no message'])[-1])}.",
         evidence,
     )
 

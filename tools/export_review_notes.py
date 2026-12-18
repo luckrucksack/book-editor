@@ -12,7 +12,7 @@ the words it is about, the way a copy-edited galley reads.
 Three sections, because the two kinds of change have to be separable:
 
     section 1   objective    claim, fact, consistency, layout
-    section 2   preference   the style records that rest on grounds
+    section 2   preference   the style records that rest on reasons
     section 3   preference   the style records that rest on our standard alone
 
 A reader can accept section 1, take or leave section 2, and discard section 3
@@ -59,29 +59,28 @@ CLASS = {
     "objective": dict(
         label="OBJECTIVE",
         fill=(1.00, 0.90, 0.25),
-        blurb="A statement the book makes that its own code, table or usage "
-              "contradicts. Nothing here is a matter of taste.",
+        blurb="The book's own code, table or usage contradicts what it says. "
+              "Nothing here is a matter of taste.",
     ),
     "defect": dict(
-        label="DEFECT, NOT A PREFERENCE",
+        label="DEFECT, FILED AS STYLE",
         fill=(1.00, 0.78, 0.68),
         blurb="Markup that was not stripped, two sentences joined by a comma, a "
-              "definition that defines nothing. These four are filed as style, "
-              "but they are defects rather than preferences: they belong with "
-              "the objective notes.",
+              "definition that defines nothing. The store files all four as "
+              "style; they are defects, and they belong with the objective notes.",
     ),
     "grounded": dict(
-        label="PREFERENCE, WITH GROUNDS",
+        label="PREFERENCE WITH REASONS",
         fill=(0.72, 0.92, 0.72),
-        blurb="A style change whose reason rests on something outside our taste: "
-              "the book's own usage elsewhere, the book's own code, or a named "
-              "authority.",
+        blurb="A style change whose reason comes from outside our taste: the "
+              "book's own usage elsewhere, the book's own code, or the author's "
+              "own published writing.",
     ),
     "our_standard": dict(
-        label="OUR STANDARD, NOT THE BOOK'S",
+        label="OUR PREFERENCE",
         fill=(0.80, 0.86, 0.96),
-        blurb="A style change whose reason is measured but whose standard is ours. "
-              "Drop every one of these and no fact in the book changes.",
+        blurb="A style change whose reason is counted but whose standard is "
+              "ours. Throw all of these away and no fact in the book changes.",
     ),
 }
 
@@ -110,7 +109,7 @@ OBJECTIVE_CATS = ("claim", "fact", "consistency", "layout")
 GIST = {
     "cc05e44c6": "Markdown bold markers left in the table of contents",
     "c4c2fd654": "doubled spaces left where the bold markup was stripped",
-    "cc53e4d6a": "two sentences joined by a comma",
+    "cc53e4d6a": "two complete statements joined by only a comma",
     "c3e923bbc": "building progressions \u201crequires generating progressions\u201d",
     "ceb6bbfca": "\u201ccreative variation\u201d repeats \u201ccomplex variation\u201d two sentences earlier",
     "c016c372b": "the sentence's own second half says \u201cjump into\u201d",
@@ -125,12 +124,12 @@ GIST = {
     "c8711b187": "a four-item list in brackets, ending on \u201cetc.\u201d",
     "cc4911fe3": "33 words doing three jobs, then a fourth hung off the end",
     "c4956a028": "two sentences saying one thing",
-    "cb847f802": "41 words, the longest real prose sentence in the book",
+    "cb847f802": "41 words, the longest sentence of prose in the book",
     "c96681920": "opens on \u201cAlso,\u201d and says its own point twice",
     "c262fbc43": "two modules in one 40-word sentence joined by \u201cwhile\u201d",
-    "cd240a062": "two purposes loaded onto one verb, with a bracket inside",
-    "c82c5ba70": "a 28-word definition that trails off at the end",
-    "ceb89232c": "definition and aim run together, with a parenthetical inside",
+    "cd240a062": "two purposes in one sentence, with a bracket inside",
+    "c82c5ba70": "a 28-word definition with a second idea inside it",
+    "ceb89232c": "a definition and an aim inside the same sentence",
     "c040b0821": "page 3 is blank \u2014 front matter, or a missing page?",
     "ca02b2311": "the comment says midi; the book writes MIDI 112 times and midi 4",
     "c3fa0b223": "stray numerals in the running text \u2014 \u201cmachines 2, 159.\u201d",
@@ -142,7 +141,7 @@ GIST = {
     "c365b1c09": "the swing line exits 255 on every perl on this machine",
     "cdfb128df": "the comment says 15 semitones, the code prints 21",
     "cee4c7849": "computed velocities play as extra notes: 16 notes where the page says 8",
-    "c39853fde": "CC numbers fixed by the MIDI 1.0 spec, which this package does not carry",
+    "c39853fde": "CC numbers fixed by the MIDI 1.0 specification, which this package does not carry",
     "cfc5463f4": "the glossary counts the percussion channel from one, the code comments from zero",
     "cf13bb909": "two print statements stranded at the top of an otherwise empty page",
 }
@@ -276,20 +275,20 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
                      "A statement the book makes that its own code, table or usage contradicts. "
                      "Claim, fact, consistency, layout. Nothing here is a matter of taste.")),
             ("big", (str(n_pref), "preference changes",
-                     "Style. All 23 carry the same label, but they are three different kinds, "
+                     "Style. All 23 carry the same label in the store, but they are three different kinds, "
                      "separated below so they can be answered separately.")),
             ("rule", None),
             ("h", "The 23 preference changes, split"),
-            ("big", (str(n_def), "defects, not preferences",
+            ("big", (str(n_def), "defects filed as style",
                      "Markup that was not stripped, two sentences joined by a comma, a "
-                     "definition that defines nothing. Filed as style, but they belong with "
-                     "the objective notes.")),
-            ("big", (str(n_gro), "preferences with grounds",
-                     "The reason rests on something outside our taste: the book's own usage "
+                     "definition that defines nothing. The store files all four as style; "
+                     "they belong with the objective notes.")),
+            ("big", (str(n_gro), "preferences with reasons",
+                     "The reason comes from outside our taste: the book's own usage "
                      "elsewhere, the book's own code, or the author's own published writing.")),
-            ("big", (str(n_our), "our standard, not the book's",
-                     "Measured, but measured against a standard we brought. This is the section "
-                     "you can discard in one motion: nothing in it changes a fact.")),
+            ("big", (str(n_our), "our preference",
+                     "Counted, but counted against a standard we brought. This is the section "
+                     "you can throw away whole: nothing in it changes a fact.")),
         ],
         footer="Section 0 of 3 \u00b7 summary",
     )
@@ -311,9 +310,9 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
     # ------------------------------------------------------- section sheets --
     SEC_TITLE = {
         "objective": "1 \u00b7 Objective changes",
-        "defect": "2 \u00b7 Preference: the defects",
-        "grounded": "2 \u00b7 Preference: with grounds",
-        "our_standard": "3 \u00b7 Preference: our standard, not the book's",
+        "defect": "2 \u00b7 Preference: defects filed as style",
+        "grounded": "2 \u00b7 Preference: with reasons",
+        "our_standard": "3 \u00b7 Preference: our preference",
     }
     SEC_INTRO = {
         "objective": (
@@ -325,7 +324,7 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
             "is missing text."
         ),
         "defect": (
-            "Four records filed as style, but they are defects. Two are production: the "
+            "Four records the store files as style, and all four are defects. Two are production: the "
             "Markdown was not stripped, so bold markers print as asterisks in the table of "
             "contents and as doubled spaces in a paragraph on page 18. One is grammar: two "
             "sentences joined by a comma. One is a definition that defines nothing: "
@@ -342,10 +341,10 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
             "sin()."
         ),
         "our_standard": (
-            "Fourteen style changes where the reason is a measurement and the standard is ours. "
-            "Each one is real: a 41-word sentence, a parenthesis that splits the sentence "
-            "in two, three adjectives doing one adjective's work. What is not real is the "
-            "authority. The book does not state a rule about sentence length, and no editor of "
+            "Fourteen style changes where the reason is a count and the standard is ours. "
+            "Each one is real: a 41-word sentence, a parenthesis that splits a sentence "
+            "in two, three adjectives doing one adjective's work. The book does not state a "
+            "rule about sentence length, and no editor of "
             "yours set one. Take them or leave them; this is the set to throw away if you want "
             "the rest to stand on its own."
         ),

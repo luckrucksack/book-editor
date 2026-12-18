@@ -20,7 +20,7 @@
       "category": "style",
       "original": "Music programming tutorials often stop at basic MIDI output or standard data structures, without showing how to compose with complex variation, structural evolution, and artistic intent.",
       "replacement": "Music programming tutorials often stop at basic MIDI output or standard data structures. They never show you how a piece can vary, how its structure can evolve, or where the composer's intent comes in.",
-      "reason": "The sentence ends on three abstract nouns with matching modifiers, which is the cadence the style guide flags, and it is 32 words long. The replacement keeps the author's meaning and most of his words, but turns the three nouns into three clauses and gives the paragraph a 10-word sentence to land on. It also breaks the tail, which is the book's measured defect."
+      "reason": "The sentence ends on three abstract nouns with matching modifiers, so it closes on a rhythm rather than a statement, and it runs 32 words. The replacement keeps the author's meaning and most of his words, turns the three nouns into three clauses and gives the paragraph a 10-word sentence to land on."
     },
     {
       "page": 4,
@@ -44,7 +44,7 @@
       "category": "style",
       "original": "It is written for programmers who want to delve into music or musicians who want to jump into programming.",
       "replacement": "It is written for programmers who want to get into music or musicians who want to jump into programming.",
-      "reason": "'delve into' is the elevated verb where the plain one belongs, and the sentence's second half already uses the plain one: musicians 'jump into' programming. Making the halves match costs one word and removes the only instance of the tell on the page."
+      "reason": "'delve into' is the elevated verb where the plain one belongs, and the sentence's second half already uses the plain one: musicians 'jump into' programming. Making the halves match costs one word."
     },
     {
       "page": 4,
@@ -92,7 +92,7 @@
       "category": "style",
       "original": "Writing music software requires managing multi-dimensional state. Your programs must keep track of pitch choices, duration ticks, and active synth channels all at the same time.",
       "replacement": "Writing music software means keeping track of pitch choices, duration ticks, and active synth channels all at the same time.",
-      "reason": "Two sentences say one thing. The first names the subject in the abstract, 'managing multi-dimensional state', with a gerund standing where the actor belongs; the second names it with the three things the state actually holds. Merging them keeps the author's own concrete words, drops the abstraction, and takes the paragraph's opening from 37 words to 19."
+      "reason": "Two sentences say one thing. The first names the subject in the abstract, 'managing multi-dimensional state', with the action named as a thing instead of as something the reader does; the second names it with the three things the state actually holds. Merging them keeps the author's own concrete words, drops the abstraction, and takes the paragraph's opening from 37 words to 19."
     },
     {
       "page": 9,
@@ -108,7 +108,7 @@
       "category": "style",
       "original": "Also, using descriptive variable and subroutine names, such as $beats, bass(), or section_A(), saves you time and brain cells when revisiting and trying to understand your code, and your future self will thank you.",
       "replacement": "Descriptive variable and subroutine names, such as $beats, bass(), or section_A(), save you time and brain cells when you revisit your code. Your future self will thank you.",
-      "reason": "The sentence opens on 'Also,' which adds nothing, and ends by saying its own point a second time: if good names save you time and brain cells, the reader already knows the future self is grateful. The replacement drops the opener, fixes the subject-verb agreement the participial opening was hiding, and gives the joke its own short sentence where it lands. The author's phrasing survives intact."
+      "reason": "The sentence opens on 'Also,' which adds nothing, and ends by saying its own point a second time: if good names save you time and brain cells, the reader already knows the future self is grateful. The replacement drops the opener, fixes the subject-verb agreement the opening was hiding, and gives the joke its own short sentence where it lands. The author's phrasing survives intact."
     },
     {
       "page": 11,
@@ -116,7 +116,7 @@
       "category": "style",
       "original": "MIDI does not transmit actual audio, rather, it sends lightweight data messages that tell synthesizers which notes to play, how loud to play them, when to turn them off, and how to apply various dynamic parameters 2, 98.",
       "replacement": "MIDI transmits no audio. It sends lightweight data messages that tell a synthesizer which notes to play, how loud to play them, and when to turn them off. It also carries various dynamic parameters 2, 98.",
-      "reason": "The sentence joins two independent clauses with a comma, which is the grammar fault, and then lists four things the messages do in one breath, 36 words in all. The replacement makes the first statement a 4-word sentence, keeps the three actions the messages perform, and gives the fourth its own short sentence. The citation stays with the claim it supports."
+      "reason": "The sentence runs two complete statements together with only a comma between them, and then lists four things the messages do in one breath, 36 words in all. The replacement makes the first statement a 4-word sentence, keeps the three actions the messages perform, and gives the fourth its own short sentence. The citation stays with the claim it supports."
     },
     {
       "page": 15,
@@ -140,7 +140,7 @@
       "category": "style",
       "original": "Keeping track of elapsed beats, ticks, or measures is essential to process musical events in order and maintain synchronization between rhythmic drum patterns and tonal parts (such as basslines and melodies).",
       "replacement": "Keeping track of elapsed beats, ticks, or measures is essential. Musical events must be processed in order, and the drum patterns must stay in sync with the tonal parts, such as basslines and melodies.",
-      "reason": "The sentence loads two purposes onto one gerund subject and then brackets an example inside the second one, which is where 31 words stop being followable. The replacement states the requirement in 10 words, then gives the two consequences a sentence of their own with the examples as part of the line rather than a parenthesis."
+      "reason": "The sentence loads two purposes onto one subject and then brackets an example inside the second one, which is where 31 words stop being followable. The replacement states the requirement in 10 words, then gives the two consequences a sentence of their own with the examples as part of the line rather than a parenthesis."
     },
     {
       "page": 18,
@@ -156,7 +156,7 @@
       "category": "style",
       "original": "At its core, harmony is the vertical organization of sound created when two or more distinct pitches sound simultaneously, producing chords that establish tonal context, tension, and resolution.",
       "replacement": "At its core, harmony is the vertical organization of sound created when two or more distinct pitches sound simultaneously. The chords it produces establish tonal context, tension, and resolution.",
-      "reason": "The definition is 28 words long because a participial clause is carrying the second half of it, and the three-item list at the end arrives before the reader has finished the definition. Splitting at 'producing' gives the definition 18 words and the consequence 12, and the triad reads as three separate things rather than a cadence."
+      "reason": "The definition runs 28 words because a second idea is riding along inside it, and the three-item list at the end arrives before the reader has finished the definition. Splitting at 'producing' gives the definition 18 words and the consequence 12, and the triad reads as three separate things rather than one unit."
     },
     {
       "page": 18,
@@ -164,7 +164,7 @@
       "category": "style",
       "original": "Voice leading is the horizontal management of individual pitch lines (or \"voices\") as they transition from one chord to the next, seeking to minimize wide pitch leaps and produce smooth, natural motion across a musical progression.",
       "replacement": "Voice leading is the horizontal management of individual pitch lines, or \"voices\", as they move from one chord to the next. Its aim is to minimize wide pitch leaps and produce smooth, natural motion across a progression.",
-      "reason": "The sentence is a definition followed by an aim, run together with a participle, and it interrupts the definition with a parenthetical. The replacement ends the definition where it ends, then gives the aim its own sentence, 21 words each. 'transition' becomes 'move', which is the plainer verb and the one the rest of the section uses."
+      "reason": "The sentence gives a definition and then an aim inside the same sentence, and interrupts the definition to do it. The replacement ends the definition where it ends, then gives the aim its own sentence, 21 words each. 'transition' becomes 'move', which is the plainer verb."
     },
     {
       "page": 21,
