@@ -150,6 +150,34 @@ def verify_midi_notes_velocities(claim: Claim) -> Outcome:
     )
 
 
+def _difference(claim: Claim, got: dict) -> str:
+    """What the page says against what the file holds.
+
+    A program that draws its notes with `rand` cannot be compared by printing
+    the two result dicts. The pitches it lands on differ every run, so a list of
+    the ones outside the scale reads as a measurement when it is one sample of
+    many, and even its length changes with the draw. What holds on every run is
+    how many notes the file holds and which velocities fall outside the range,
+    so those are what the comparison names.
+    """
+    if not claim.params.get("randomised"):
+        return f"the book says {claim.expected!r}, the file holds {got!r}"
+    low, high = claim.params.get("velocity_range", (None, None))
+    said = (
+        f"the example writes {got.get('count')} notes where the page's file "
+        f"holds {claim.expected.get('count')}"
+    )
+    stray = list(got.get("outside_velocity") or [])
+    if stray and low is not None:
+        noun = "velocity" if len(stray) == 1 else "velocities"
+        numbers = ", ".join(str(v) for v in stray)
+        said += (
+            f", and the notes the page means sound at {noun} {numbers}, outside "
+            f"the {low} to {high} the code computed"
+        )
+    return said
+
+
 def verify_midi_invariants(claim: Claim) -> Outcome:
     """What has to hold in the file even when the program is randomised.
 
@@ -176,7 +204,7 @@ def verify_midi_invariants(claim: Claim) -> Outcome:
         return Verdict.VERIFIED, f"{claim.assertion} — holds", evidence
     return (
         Verdict.CONTRADICTED,
-        f"{claim.assertion} — the book says {claim.expected!r}, the file holds {got!r}",
+        f"{claim.assertion} — {_difference(claim, got)}",
         evidence,
     )
 

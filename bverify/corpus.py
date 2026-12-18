@@ -602,7 +602,7 @@ CLAIMS: tuple[Claim, ...] = (
         kind=Kind.CODE,
         page=8,
         quote="my %lengths = midi_dump('length');",
-        assertion="the code that builds the duration table prints the table page 7 states",
+        assertion="The code that builds the duration table prints the table page 7 states",
         verifier="perl_stdout",
         params={"code": P8_LENGTH_TABLE, "extract": r"^ticks at 96 PPQ: (.+)$"},
         expected="384,192,96,48,24",
@@ -872,6 +872,9 @@ CLAIMS: tuple[Claim, ...] = (
             "channel": 0,
             "allowed_notes": [60, 62, 63, 65, 67, 68, 70],
             "velocity_range": [80, 119],
+            # the program picks its pitches with rand, so which ones fall outside
+            # the scale is one draw; the reason names the count and the velocities
+            "randomised": True,
         },
         expected={"count": 8, "channels": [0], "outside_scale": [], "outside_velocity": []},
         fix="$score->n('en', $pitch, 'V' . $velocity);",
@@ -953,7 +956,7 @@ CLAIMS: tuple[Claim, ...] = (
         kind=Kind.PITCH,
         page=14,
         quote="spanning MIDI pitches 60 to 84",
-        assertion="octaves 4 and 5 span MIDI pitches 60 to 84",
+        assertion="Octaves 4 and 5 span MIDI pitches 60 to 84",
         verifier="octave_span",
         params={"first_octave": 4, "last_octave": 5},
         expected=[60, 84],
