@@ -62,6 +62,49 @@ KIND_WORDS = {
     "query": "question",
 }
 
+# The store files 23 records under one label, "style", and they are not one thing.
+# A reader deciding what to accept needs the split, so it is computed here and
+# printed on every note. The two sets are ids, not rules: each one was checked
+# against the book (see the record's own reason) rather than inferred from its
+# category.
+#
+#   defect        markup that was not stripped, a comma splice, a definition that
+#                 defines nothing. Filed as style; they belong with the objective
+#                 set.
+#   grounded      the reason rests on the book's own usage elsewhere, the book's
+#                 own code, or a named authority (record c455514a7 quotes the
+#                 author's own perl.com article).
+#   our_standard  measured, but measured against a standard we brought. Nothing
+#                 here changes a fact.
+#
+# ceb89232c stays in our_standard on purpose: it claims the section uses "move"
+# rather than "transition", and the section says "creates a smooth, musical
+# transition" on page 18, so its stated ground does not hold up.
+DEFECT_IDS = frozenset({"cc05e44c6", "c4c2fd654", "cc53e4d6a", "c3e923bbc"})
+GROUNDED_IDS = frozenset({"ceb6bbfca", "c016c372b", "c455514a7", "c2a951b7e", "c1a9dd2b5"})
+OBJECTIVE_CATS = ("claim", "fact", "consistency", "layout")
+
+CLASSES = (
+    ("objective", "objective", "claim, fact, consistency, layout"),
+    ("defect", "defect, not a preference",
+     "filed as style in the store; these belong with the objective set"),
+    ("grounded", "preference, with grounds",
+     "the book's own usage elsewhere, the book's own code, or a named authority"),
+    ("our_standard", "our standard, not the book\u2019s",
+     "measured, but the standard is ours \u2014 discarding this set changes no fact"),
+)
+CLASS_LABEL = {k: lab for k, lab, _ in CLASSES}
+
+
+def classify(record: dict) -> str:
+    if record.get("category") in OBJECTIVE_CATS:
+        return "objective"
+    if record.get("id") in DEFECT_IDS:
+        return "defect"
+    if record.get("id") in GROUNDED_IDS:
+        return "grounded"
+    return "our_standard"
+
 CSS = """
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
@@ -106,6 +149,17 @@ code, .word { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-
 .none { color: #8a909c; }
 .reason { margin: 0; max-width: 52rem; }
 .status { font-size: .8rem; color: #5b616e; }
+.cls { font-size: .78rem; font-weight: 600; padding: .1rem .45rem; border-radius: 4px; }
+.cls.objective { background: #fdf3cd; color: #6b5210; }
+.cls.defect { background: #fbe3dd; color: #7d2d18; }
+.cls.grounded { background: #ddf0dc; color: #1f5220; }
+.cls.our_standard { background: #e3e9f7; color: #2c3f74; }
+.classes { border: 1px solid #e2e5ea; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 0 0 2.6rem; }
+.classes h2 { margin: 0 0 .7rem; }
+.classes ul { margin: 0; padding: 0; list-style: none; }
+.classes li { margin: .5rem 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; }
+.classes .n { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 2ch; }
+.classes .what { color: #5b616e; }
 footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
   padding-top: 1.2rem; color: #5b616e; font-size: .87rem; }
 @media (prefers-color-scheme: dark) {
@@ -117,6 +171,10 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
   .note.q { border-left-color: #c8a24a; }
   .kind.c { background: #1d2b3d; color: #a8c8ee; }
   .kind.q { background: #322b16; color: #e6cd8c; }
+  .cls.objective { background: #322b16; color: #e6cd8c; }
+  .cls.defect { background: #3d2119; color: #f0b6a4; }
+  .cls.grounded { background: #1c2f1d; color: #a9d6a8; }
+  .cls.our_standard { background: #1d2333; color: #a9bce8; }
   .word { background: #23262d; }
   .id { color: #767d89; }
   a { color: #8ab4f8; }
@@ -136,6 +194,7 @@ def words(value: str) -> str:
 
 
 def render_note(record: dict) -> str:
+    cls = classify(record)
     kind = record.get("kind", "")
     anchor = record.get("anchor") or {}
     page_level = bool(anchor.get("page_level"))
@@ -163,6 +222,7 @@ def render_note(record: dict) -> str:
         f'<article class="note {note_class(kind)}">',
         '<div class="note-head">',
         f'<span class="kind {note_class(kind)}">{KIND_WORDS.get(kind, kind)}</span>',
+        f'<span class="cls {cls}">{html.escape(CLASS_LABEL[cls])}</span>',
         f'<span class="cat">{html.escape(record.get("category", ""))}</span>',
         f'<span class="id">{html.escape(record.get("id", ""))}</span>',
         f'<span class="status">page {record.get("page")} · {html.escape(record.get("status", ""))}</span>',
@@ -190,6 +250,14 @@ def render(store: dict, links: dict) -> str:
         for f in links["files"]
     )
 
+    tally = Counter(classify(r) for r in records)
+    legend = "\n".join(
+        f'<li><span class="n">{tally.get(key, 0)}</span>'
+        f'<span class="cls {key}">{html.escape(label)}</span>'
+        f'<span class="what">{html.escape(what)}</span></li>'
+        for key, label, what in CLASSES
+    )
+
     sections = []
     for page in pages:
         notes = by_page[page]
@@ -215,6 +283,14 @@ def render(store: dict, links: dict) -> str:
 <li><b>{counts.get("question", 0)}</b> questions</li>
 <li><b>{len(pages)}</b> pages touched</li>
 </ul>
+<section class="classes">
+<h2>How the notes divide</h2>
+<ul>{legend}</ul>
+<p class="what">The store files every style note under one label. They are not one
+thing: four of the twenty-three are defects rather than preferences, five rest on
+something outside our taste, and fourteen rest on our standard alone. The class is
+printed on each note below.</p>
+</section>
 <section class="files">
 <h2>The book, with the notes drawn on it</h2>
 <ol>{files}</ol>

@@ -47,6 +47,17 @@ code, .word { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-
 .none { color: #8a909c; }
 .reason { margin: 0; max-width: 52rem; }
 .status { font-size: .8rem; color: #5b616e; }
+.cls { font-size: .78rem; font-weight: 600; padding: .1rem .45rem; border-radius: 4px; }
+.cls.objective { background: #fdf3cd; color: #6b5210; }
+.cls.defect { background: #fbe3dd; color: #7d2d18; }
+.cls.grounded { background: #ddf0dc; color: #1f5220; }
+.cls.our_standard { background: #e3e9f7; color: #2c3f74; }
+.classes { border: 1px solid #e2e5ea; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 0 0 2.6rem; }
+.classes h2 { margin: 0 0 .7rem; }
+.classes ul { margin: 0; padding: 0; list-style: none; }
+.classes li { margin: .5rem 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; }
+.classes .n { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 2ch; }
+.classes .what { color: #5b616e; }
 footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
   padding-top: 1.2rem; color: #5b616e; font-size: .87rem; }
 @media (prefers-color-scheme: dark) {
@@ -58,6 +69,10 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
   .note.q { border-left-color: #c8a24a; }
   .kind.c { background: #1d2b3d; color: #a8c8ee; }
   .kind.q { background: #322b16; color: #e6cd8c; }
+  .cls.objective { background: #322b16; color: #e6cd8c; }
+  .cls.defect { background: #3d2119; color: #f0b6a4; }
+  .cls.grounded { background: #1c2f1d; color: #a9d6a8; }
+  .cls.our_standard { background: #1d2333; color: #a9bce8; }
   .word { background: #23262d; }
   .id { color: #767d89; }
   a { color: #8ab4f8; }
@@ -72,6 +87,17 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <li><b>10</b> questions</li>
 <li><b>17</b> pages touched</li>
 </ul>
+<section class="classes">
+<h2>How the notes divide</h2>
+<ul><li><span class="n">14</span><span class="cls objective">objective</span><span class="what">claim, fact, consistency, layout</span></li>
+<li><span class="n">4</span><span class="cls defect">defect, not a preference</span><span class="what">filed as style in the store; these belong with the objective set</span></li>
+<li><span class="n">5</span><span class="cls grounded">preference, with grounds</span><span class="what">the book&#x27;s own usage elsewhere, the book&#x27;s own code, or a named authority</span></li>
+<li><span class="n">14</span><span class="cls our_standard">our standard, not the book’s</span><span class="what">measured, but the standard is ours — discarding this set changes no fact</span></li></ul>
+<p class="what">The store files every style note under one label. They are not one
+thing: four of the twenty-three are defects rather than preferences, five rest on
+something outside our taste, and fourteen rest on our standard alone. The class is
+printed on each note below.</p>
+</section>
 <section class="files">
 <h2>The book, with the notes drawn on it</h2>
 <ol><li><a href="https://drive.google.com/open?id=1UJjjHB2fnPRfF7T64vaz9vpF9WLICEMI">original-changes-marked.pdf</a> <span class="what">— the book exactly as printed, with a yellow mark on each place flagged</span></li>
@@ -86,6 +112,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls defect">defect, not a preference</span>
 <span class="cat">style</span>
 <span class="id">cc05e44c6</span>
 <span class="status">page 2 · proposed</span>
@@ -98,6 +125,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">layout</span>
 <span class="id">c040b0821</span>
 <span class="status">page 3 · proposed</span>
@@ -110,6 +138,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c4417df59</span>
 <span class="status">page 4 · proposed</span>
@@ -120,6 +149,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c6b9d2567</span>
 <span class="status">page 4 · proposed</span>
@@ -130,6 +160,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c4ea3e60d</span>
 <span class="status">page 4 · proposed</span>
@@ -140,6 +171,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls grounded">preference, with grounds</span>
 <span class="cat">style</span>
 <span class="id">ceb6bbfca</span>
 <span class="status">page 4 · proposed</span>
@@ -150,6 +182,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls grounded">preference, with grounds</span>
 <span class="cat">style</span>
 <span class="id">c016c372b</span>
 <span class="status">page 4 · proposed</span>
@@ -160,6 +193,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">ca1cfd183</span>
 <span class="status">page 4 · proposed</span>
@@ -170,6 +204,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c3c966b26</span>
 <span class="status">page 4 · proposed</span>
@@ -182,6 +217,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c8711b187</span>
 <span class="status">page 5 · proposed</span>
@@ -192,6 +228,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">cc4911fe3</span>
 <span class="status">page 5 · proposed</span>
@@ -204,6 +241,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls grounded">preference, with grounds</span>
 <span class="cat">style</span>
 <span class="id">c455514a7</span>
 <span class="status">page 6 · proposed</span>
@@ -216,6 +254,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls objective">objective</span>
 <span class="cat">consistency</span>
 <span class="id">ca02b2311</span>
 <span class="status">page 7 · accepted</span>
@@ -226,6 +265,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">cffd0eb25</span>
 <span class="status">page 7 · proposed</span>
@@ -236,6 +276,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">c24d16bea</span>
 <span class="status">page 7 · proposed</span>
@@ -248,6 +289,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">c35f03f05</span>
 <span class="status">page 8 · proposed</span>
@@ -260,6 +302,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c4956a028</span>
 <span class="status">page 9 · proposed</span>
@@ -270,6 +313,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">cb847f802</span>
 <span class="status">page 9 · proposed</span>
@@ -280,6 +324,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c96681920</span>
 <span class="status">page 9 · proposed</span>
@@ -292,6 +337,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">fact</span>
 <span class="id">c3fa0b223</span>
 <span class="status">page 11 · proposed</span>
@@ -302,6 +348,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls defect">defect, not a preference</span>
 <span class="cat">style</span>
 <span class="id">cc53e4d6a</span>
 <span class="status">page 11 · proposed</span>
@@ -312,6 +359,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">c8a094a63</span>
 <span class="status">page 11 · proposed</span>
@@ -324,6 +372,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">c2e6dff7f</span>
 <span class="status">page 14 · proposed</span>
@@ -336,6 +385,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls grounded">preference, with grounds</span>
 <span class="cat">style</span>
 <span class="id">c2a951b7e</span>
 <span class="status">page 15 · proposed</span>
@@ -348,6 +398,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c262fbc43</span>
 <span class="status">page 16 · proposed</span>
@@ -358,6 +409,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">cd240a062</span>
 <span class="status">page 16 · proposed</span>
@@ -368,6 +420,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">c365b1c09</span>
 <span class="status">page 16 · proposed</span>
@@ -380,6 +433,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls defect">defect, not a preference</span>
 <span class="cat">style</span>
 <span class="id">c4c2fd654</span>
 <span class="status">page 18 · proposed</span>
@@ -390,6 +444,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls defect">defect, not a preference</span>
 <span class="cat">style</span>
 <span class="id">c3e923bbc</span>
 <span class="status">page 18 · proposed</span>
@@ -400,6 +455,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">c82c5ba70</span>
 <span class="status">page 18 · proposed</span>
@@ -410,6 +466,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls our_standard">our standard, not the book’s</span>
 <span class="cat">style</span>
 <span class="id">ceb89232c</span>
 <span class="status">page 18 · proposed</span>
@@ -422,6 +479,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">layout</span>
 <span class="id">cf13bb909</span>
 <span class="status">page 19 · proposed</span>
@@ -432,6 +490,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">cdfb128df</span>
 <span class="status">page 19 · proposed</span>
@@ -444,6 +503,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">cee4c7849</span>
 <span class="status">page 20 · proposed</span>
@@ -456,6 +516,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note c">
 <div class="note-head">
 <span class="kind c">correction</span>
+<span class="cls grounded">preference, with grounds</span>
 <span class="cat">style</span>
 <span class="id">c1a9dd2b5</span>
 <span class="status">page 21 · proposed</span>
@@ -468,6 +529,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">claim</span>
 <span class="id">c39853fde</span>
 <span class="status">page 27 · proposed</span>
@@ -478,6 +540,7 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
 <article class="note q">
 <div class="note-head">
 <span class="kind q">question</span>
+<span class="cls objective">objective</span>
 <span class="cat">consistency</span>
 <span class="id">cfc5463f4</span>
 <span class="status">page 27 · proposed</span>
