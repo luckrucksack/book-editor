@@ -132,14 +132,33 @@ def render_evidence(evidence) -> str | None:
     return f"{evidence.method}: {evidence.detail}"
 
 
+# A reason explains why the change is proposed. The corrected words are the
+# record's own `replacement` field, so a reason that spells them out is telling
+# the reader what to type instead of why, and that is the shape that once put a
+# machine instruction into a note the book's author reads. A reason carrying one
+# is refused rather than emitted.
+INSTRUCTION_MARKERS = ("should read",)
+
+
 def build_reason(finding: Finding, replacement: str | None) -> str:
-    """The record's `reason`: the computation, in the producer's own words."""
+    """The record's `reason`: why the change is proposed, in plain words.
+
+    `replacement` is accepted because every caller already holds it, and it is
+    deliberately not used: the corrected words travel in the record's
+    `replacement` field. A reason that repeats them is refused.
+    """
     parts = [finding.reason.rstrip(".")]
     if finding.claim.note:
         parts.append(finding.claim.note.rstrip("."))
-    if replacement is not None:
-        parts.append(f"the words here should read: {replacement}")
-    return ". ".join(parts) + "."
+    reason = ". ".join(parts) + "."
+    lowered = reason.lower()
+    for marker in INSTRUCTION_MARKERS:
+        if marker in lowered:
+            raise SpanError(
+                f"reason carries an instruction ({marker!r}); the corrected words "
+                "belong in the record's replacement field, not in its reason"
+            )
+    return reason
 
 
 def record_for(finding: Finding, words: list[Any], occurrence: int = 1) -> dict[str, Any]:

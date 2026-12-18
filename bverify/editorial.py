@@ -20,7 +20,26 @@ Neither of these is a pass. Nothing in this module ever returns `verified`.
 
 from __future__ import annotations
 
+import re
+
 from .model import Claim, Evidence, Outcome, Verdict
+
+
+_CC_NUMBER = re.compile(r"\bCC\d+\b")
+
+
+def _cited_values(claim: Claim) -> str:
+    """The values the claim cites, named the way the page names them.
+
+    Read off the quoted span rather than typed into this function, so the reason
+    still says what the page says if the page changes.
+    """
+    found = _CC_NUMBER.findall(claim.quote or "")
+    if not found:
+        return "these values"
+    if len(found) == 1:
+        return found[0]
+    return ", ".join(found[:-1]) + " and " + found[-1]
 
 
 def spec_reference(claim: Claim) -> Outcome:
@@ -28,8 +47,8 @@ def spec_reference(claim: Claim) -> Outcome:
     table = claim.params.get("table", "an external specification")
     return (
         Verdict.UNVERIFIABLE,
-        f"fixed by {table}, which this package does not carry, so there is nothing "
-        f"here to compute and no offline authority to check it against",
+        f"{_cited_values(claim)} are fixed by {table}. Nothing here computes them, "
+        f"and there is no offline source to check the values against",
         Evidence(
             method="no authority available",
             detail=f"the claim cites {table}; no bundled copy of it exists in this repo",
@@ -47,6 +66,6 @@ def ask(claim: Claim) -> Outcome:
     """
     return (
         Verdict.UNVERIFIABLE,
-        "a question rather than a computation: " + claim.assertion,
+        "A question rather than a computation: " + claim.assertion,
         None,
     )

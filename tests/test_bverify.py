@@ -25,7 +25,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from bverify import coverage, emit, perl, theory, timing  # noqa: E402
+from bverify import coverage, emit, midi, perl, theory, timing  # noqa: E402
 from bverify.corpus import CLAIMS  # noqa: E402
 from bverify.model import (  # noqa: E402
     Claim,
@@ -68,6 +68,59 @@ class Model(unittest.TestCase):
         """Claim records are frozen, so a verifier cannot rewrite what it judges."""
         with self.assertRaises(dataclasses.FrozenInstanceError):
             claim().expected = 61  # type: ignore[misc]
+
+
+class Reasons(unittest.TestCase):
+    """A reason says why the change is proposed, and never what to type.
+
+    The corrected words travel in the record's own `replacement` field, so a
+    reason that spells them out is an instruction wearing a reason's clothes.
+    One such string reached a note the book's author reads, which is why it is
+    refused where the reason is built rather than left for a reader to catch.
+    """
+
+    def finding(self, reason: str, note: str | None = None) -> Finding:
+        return Finding(
+            claim=claim(note=note),
+            verdict=Verdict.CONTRADICTED,
+            reason=reason,
+        )
+
+    def test_a_reason_is_the_finding_reason_and_the_claim_note(self) -> None:
+        got = emit.build_reason(self.finding("the value is wrong", note="it prints 62"), "60")
+        self.assertEqual(got, "the value is wrong. it prints 62.")
+
+    def test_the_replacement_is_never_written_into_the_reason(self) -> None:
+        got = emit.build_reason(self.finding("the value is wrong"), "60")
+        self.assertNotIn("60", got)
+
+    def test_a_reason_carrying_an_instruction_is_refused(self) -> None:
+        for reason in (
+            "the value is wrong, the words here should read: 60",
+            "the words here should read: 60",
+        ):
+            with self.assertRaises(emit.SpanError):
+                emit.build_reason(self.finding(reason), "60")
+
+
+class Differences(unittest.TestCase):
+    """A comparison names what holds on every run, never one draw from many."""
+
+    def test_a_fixed_program_is_compared_by_its_values(self) -> None:
+        said = midi._difference(claim(expected={"count": 8}, params={}), {"count": 16})
+        self.assertEqual(said, "the book says {'count': 8}, the file holds {'count': 16}")
+
+    def test_a_randomised_program_does_not_print_the_pitches_it_drew(self) -> None:
+        """The drawn pitches differ every run, so printing them reads as a
+        measurement when it is one sample. The count and the velocity hold."""
+        c = claim(expected={"count": 8}, params={"randomised": True, "velocity_range": [80, 119]})
+        got = {"count": 16, "outside_scale": [82, 91, 93, 96], "outside_velocity": [120]}
+        said = midi._difference(c, got)
+        for drawn in ("82", "91", "93", "96", "outside_scale"):
+            self.assertNotIn(drawn, said)
+        self.assertIn("16 notes where the page's file holds 8", said)
+        self.assertIn("velocity 120", said)
+        self.assertIn("80 to 119", said)
 
 
 class Arithmetic(unittest.TestCase):
