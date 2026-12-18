@@ -87,7 +87,7 @@ OBJECTIVE_CATS = ("claim", "fact", "consistency", "layout")
 CLASSES = (
     ("objective", "objective", "claim, fact, consistency, layout"),
     ("defect", "defect, not a preference",
-     "filed as style in the store; these belong with the objective set"),
+     "filed as style, but they belong with the objective notes"),
     ("grounded", "preference, with grounds",
      "the book's own usage elsewhere, the book's own code, or a named authority"),
     ("our_standard", "our standard, not the book\u2019s",
@@ -286,10 +286,10 @@ def render(store: dict, links: dict) -> str:
 <section class="classes">
 <h2>How the notes divide</h2>
 <ul>{legend}</ul>
-<p class="what">The store files every style note under one label. They are not one
-thing: four of the twenty-three are defects rather than preferences, five rest on
-something outside our taste, and fourteen rest on our standard alone. The class is
-printed on each note below.</p>
+<p class="what">Style notes all carry the same label, but they are three different
+kinds. Four of the twenty-three are defects rather than preferences, five rest on
+something outside our taste, and fourteen rest on our standard alone. Each note
+below says which kind it is.</p>
 </section>
 <section class="files">
 <h2>The book, with the notes drawn on it</h2>
@@ -301,8 +301,8 @@ printed on each note below.</p>
 {"".join(sections)}
 </main>
 <footer>
-<p>A correction says the words on the left should read as the words on the right. A question asks for a decision and proposes no rewrite, which is why the questions appear only in the first PDF — there is nothing to draw.</p>
-<p>Generated from <code>book/review/changes.json</code> by <code>tools/make_review_sheet.py</code>. Regenerate it after any change to the store.</p>
+<p>A correction pairs the words on the page with the words we suggest instead. A question asks for a decision and proposes no rewrite, which is why the questions appear only in the first PDF — there is nothing to draw.</p>
+<p>Generated from <code>book/review/changes.json</code> by <code>tools/make_review_sheet.py</code>. Run it again after any change to the notes.</p>
 </footer>
 </html>
 """
