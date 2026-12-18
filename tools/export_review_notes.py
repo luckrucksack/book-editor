@@ -65,9 +65,10 @@ CLASS = {
     "defect": dict(
         label="DEFECT, NOT A PREFERENCE",
         fill=(1.00, 0.78, 0.68),
-        blurb="Markup that was not stripped, a comma splice, a definition that "
-              "defines nothing. These four are filed as style in the store, and "
-              "they are not style: they belong with the objective set.",
+        blurb="Markup that was not stripped, two sentences joined by a comma, a "
+              "definition that defines nothing. These four are filed as style, "
+              "but they are defects rather than preferences: they belong with "
+              "the objective notes.",
     ),
     "grounded": dict(
         label="PREFERENCE, WITH GROUNDS",
@@ -109,7 +110,7 @@ OBJECTIVE_CATS = ("claim", "fact", "consistency", "layout")
 GIST = {
     "cc05e44c6": "Markdown bold markers left in the table of contents",
     "c4c2fd654": "doubled spaces left where the bold markup was stripped",
-    "cc53e4d6a": "two independent clauses joined by a comma",
+    "cc53e4d6a": "two sentences joined by a comma",
     "c3e923bbc": "building progressions \u201crequires generating progressions\u201d",
     "ceb6bbfca": "\u201ccreative variation\u201d repeats \u201ccomplex variation\u201d two sentences earlier",
     "c016c372b": "the sentence's own second half says \u201cjump into\u201d",
@@ -117,7 +118,7 @@ GIST = {
     "c2a951b7e": "quarter, eighth and sixteenth notes arrive on page 7",
     "c1a9dd2b5": "the code on the next line already uses sin() to do this",
     "c4417df59": "the opening sentence says \u201cbooks exist on\u201d twice",
-    "c6b9d2567": "three abstract nouns with matching modifiers, 32 words",
+    "c6b9d2567": "32 words ending on three matching abstract words",
     "c4ea3e60d": "three adjectives before \u201clogic\u201d, two doing the same job",
     "ca1cfd183": "\u201ceither\u201d held open across 25 words",
     "c3c966b26": "two ideas and two interruptions in 33 words",
@@ -127,8 +128,8 @@ GIST = {
     "cb847f802": "41 words, the longest real prose sentence in the book",
     "c96681920": "opens on \u201cAlso,\u201d and says its own point twice",
     "c262fbc43": "two modules in one 40-word sentence joined by \u201cwhile\u201d",
-    "cd240a062": "two purposes loaded onto one gerund, with a bracket inside",
-    "c82c5ba70": "a 28-word definition with a participial tail",
+    "cd240a062": "two purposes loaded onto one verb, with a bracket inside",
+    "c82c5ba70": "a 28-word definition that trails off at the end",
     "ceb89232c": "definition and aim run together, with a parenthetical inside",
     "c040b0821": "page 3 is blank \u2014 front matter, or a missing page?",
     "ca02b2311": "the comment says midi; the book writes MIDI 112 times and midi 4",
@@ -275,13 +276,14 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
                      "A statement the book makes that its own code, table or usage contradicts. "
                      "Claim, fact, consistency, layout. Nothing here is a matter of taste.")),
             ("big", (str(n_pref), "preference changes",
-                     "Style. The store files all 23 under one label; they are not one thing, and "
-                     "the three kinds are separated below so they can be answered separately.")),
+                     "Style. All 23 carry the same label, but they are three different kinds, "
+                     "separated below so they can be answered separately.")),
             ("rule", None),
             ("h", "The 23 preference changes, split"),
             ("big", (str(n_def), "defects, not preferences",
-                     "Markup that was not stripped, a comma splice, a definition that defines "
-                     "nothing. Filed as style in the store; they belong with the objective set.")),
+                     "Markup that was not stripped, two sentences joined by a comma, a "
+                     "definition that defines nothing. Filed as style, but they belong with "
+                     "the objective notes.")),
             ("big", (str(n_gro), "preferences with grounds",
                      "The reason rests on something outside our taste: the book's own usage "
                      "elsewhere, the book's own code, or the author's own published writing.")),
@@ -323,12 +325,12 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
             "is missing text."
         ),
         "defect": (
-            "Four records filed as style that are not style. Two are production: the source's "
+            "Four records filed as style, but they are defects. Two are production: the "
             "Markdown was not stripped, so bold markers print as asterisks in the table of "
             "contents and as doubled spaces in a paragraph on page 18. One is grammar: two "
-            "independent clauses joined by a comma. One is a definition that defines nothing: "
+            "sentences joined by a comma. One is a definition that defines nothing: "
             "\u201cbuilding harmonic progressions requires generating chord progressions\u201d. "
-            "You can take these with the objective set."
+            "You can take these with the objective notes."
         ),
         "grounded": (
             "Five style changes whose reason rests outside our taste. Record 16 hands you your "
@@ -341,11 +343,11 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
         ),
         "our_standard": (
             "Fourteen style changes where the reason is a measurement and the standard is ours. "
-            "Each one is real: a 41-word sentence, a parenthesis that splits a clause, three "
-            "adjectives doing one adjective's work. What is not real is the authority. The book "
-            "does not state a rule about sentence length, and no editor of yours set one. Take "
-            "them or leave them; this is the set to throw away if you want the rest to stand on "
-            "its own."
+            "Each one is real: a 41-word sentence, a parenthesis that splits the sentence "
+            "in two, three adjectives doing one adjective's work. What is not real is the "
+            "authority. The book does not state a rule about sentence length, and no editor of "
+            "yours set one. Take them or leave them; this is the set to throw away if you want "
+            "the rest to stand on its own."
         ),
     }
 
