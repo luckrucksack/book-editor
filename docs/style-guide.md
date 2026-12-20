@@ -1,11 +1,11 @@
-# Prose style guide — *01 Musical Creativity with Perl*
+# Prose style guide · *01 Musical Creativity with Perl*
 
 This guide governs the prose written for and about this book: change reasons,
 proposals, editorial notes, the front and back matter of the final draft, and any
 sentence of the author's that we propose to change.
 
 It is not the style sheet. The style sheet is the running record of what was
-decided for this book — `MIDI` capitalised, the serial comma, heading case — and
+decided for this book (`MIDI` capitalised, the serial comma, heading case), and
 it lives at `book/review/stylesheet.json`, owned by the viewer workstream and
 described in `docs/change-record-schema.md`. This guide says how prose is
 written. The sheet says what was decided.
@@ -62,7 +62,7 @@ narrower, and they are the ones to write for.
   `Algorithm::Combinatorics`, and they are expected to be at home there.
 - **The reader may know no music theory at all.** The book supplies it from zero:
   pitch classes, semitones, scales, chords, MIDI note numbers. Gene makes the same
-  promise in his articles — "There is no perplexing music theory here: just some
+  promise in his articles: "There is no perplexing music theory here: just some
   terms to know."
 - **The reader reads code for a living.** They will run every example, they notice
   padding immediately, and they can tell when a paragraph is longer than the idea
@@ -152,7 +152,7 @@ headings that were Perl comments and a mean paragraph of 968 words.
 | sentences | 97 |
 
 Lexical tells: four `rather than`, three `ensures` (the right verb for
-constraints), one `delve` (p4). Zero of everything else — no `not just X but Y`,
+constraints), one `delve` (p4). Zero of everything else: no `not just X but Y`,
 no `not X, it's Y`, no serves-as, no hedged aside, no summary adverb, no
 abstraction noun, no padding adjective, no empty superlative. Markdown leakage
 into typeset prose: zero, across all five markers.
@@ -219,22 +219,28 @@ code and bullets, read the sentence list rather than the rate.
 A book with no short sentences does not breathe. Every sentence asks the reader to
 hold a subordinate clause while the next one starts, and after a page of that the
 prose reads as effortful even when every sentence is correct. The repair is not
-"add variety" — the variety is there. It is to move the centre down and give the
+"add variety". The variety is there. It is to move the centre down and give the
 reader sentences to land on.
 
 **R0 · Give the reader short sentences to land on, and split the long ones.** This
 is the book's first-order prose problem and the one rule that changes how it
-reads. Concretely, as a target rather than a quota:
+reads. What to weigh is where the centre of the prose sits and how often a reader
+gets a sentence to land on. The measurements below say where it sits today, and
+they are here so the judgment has something to stand on rather than a number to
+bring up.
 
-- mean sentence in the low twenties, from 24.6
-- at least 10% of sentences under eight words, from 7.2%
-- no more than a quarter of sentences over thirty words: the scan reports 26.8%,
-  and 11 of those 26 spans are real sentences, so this target is close to met
-  already and the mean is where the work is
+- The mean is 24.6 words, against Puckette's 22.8 and Gene's 14.8. A mean that
+  high is felt before it is counted: the reader meets the next clause while the one
+  they are in is still open.
+- One sentence in fourteen lands under eight words, against 9.8% and 20.0%. The
+  short sentence is where a reader rests, and this book gives them few.
+- Eleven sentences really do run past thirty words, once the extraction artifacts
+  are taken out of the scan's 26. That is few enough to take one at a time and read
+  each one, which is what §10 does.
 
-Puckette's book sits inside those numbers and it is not a model of brevity. Gene's
-article is well outside them on the short side, and a book is denser than a blog
-post, so the target is Puckette's band rather than his.
+Puckette's book sits inside that band and it is not a model of brevity. Gene's
+article is well outside it on the short side, and a book is denser than a blog
+post, so the company worth keeping is Puckette's rather than his.
 
 Two habits produce the long tail, and both have a rule already: a list of three
 nominalised items welded into one sentence (R3, R4), and a parenthetical aside
@@ -262,7 +268,7 @@ today; these are the ways a passage drafted with help stops matching it.
 
 **S1 · Look at the shape before the words.** Ask what the paragraph is doing
 before asking whether any word in it is objectionable. The book's own preamble
-contains a paragraph that is a template and no word in it is wrong — §10 takes it
+contains a paragraph that is a template and no word in it is wrong. §10 takes it
 apart.
 
 **S2 · Markdown that leaked into prose.** Zero in this book, and it is the
@@ -423,10 +429,10 @@ replacement, and give the reason.
 
 ### R1 · Lead with the claim; put a negation where it carries information.
 A sentence that opens with what a thing is *not* makes the reader hold a hole open
-until the claim arrives. State the claim first. The prohibition Chris named — the
-`it's not A, it's B` family and its relatives (`not just A but B`, `X isn't
+until the claim arrives. State the claim first. The prohibition Chris named (the
+`it's not A, it's B` family and its relatives: `not just A but B`, `X isn't
 merely Y`, and the cross-sentence form that holds the claim back until after a
-full stop) — is this rule's most common violation, and it is the same quality S6
+full stop) is this rule's most common violation, and it is the same quality S6
 measures.
 *Strunk 1918, rule 11 ("Put statements in positive form"); Williams 2014,
 principle 8; Chris's standing prohibition, enforced in `~/.hermes/bin/prose-lint`
@@ -486,8 +492,8 @@ sheet, `book/review/stylesheet.json`.*
 
 ### R9 · Define a term at first use, with its unit, and cross-reference forward.
 Give the physical picture before the formalism, then the formal definition. Name
-the unit the moment the quantity appears — frequency in hertz, amplitude in
-decibels — and when a term is defined properly in a later section, point at it
+the unit the moment the quantity appears (frequency in hertz, amplitude in
+decibels), and when a term is defined properly in a later section, point at it
 rather than interrupting the paragraph.
 *Loy 2006: "Frequency is measured as cycles per second. The unit of one cycle per
 second is hertz (Hz) (see section 4.3.1)."*
@@ -516,7 +522,7 @@ every comment count, and keep comment and code in agreement.
 The code blocks are read as closely as the paragraphs, and they are 1,259 of this
 book's words. A name that says what the variable holds, a comment that adds
 something the code does not already say, and a claim in the surrounding prose that
-the code actually produces — these are R3 and R4 applied to a different medium.
+the code actually produces. These are R3 and R4 applied to a different medium.
 *Kernighan & Plauger 1974/78: "Write clearly — don't be too clever"; "Say what you
 mean, simply and directly"; "Use variable names that mean something"; "Don't just
 echo the code with comments — make every comment count"; "Make sure comments and
@@ -531,7 +537,7 @@ a missed one. Before proposing any change to code, read it from more than one
 angle and check that it is not right in a way that is not obvious on the first
 pass: the module may document the behaviour, the surrounding lines may supply what
 this line appears to be missing, a newer Perl may have made the idiom legal, or
-the construction may be deliberate. Then prove the defect instead of arguing it —
+the construction may be deliberate. Then prove the defect instead of arguing it:
 run the code under the interpreter the book names and record the input, the
 output and the exit status in the `claim` reason. Where the code cannot be run,
 say so and record the change as a query rather than a defect. The verification
@@ -557,9 +563,9 @@ with ours.
 - Keep his contractions. `don't`, `we'll`, `it's` are his voice, and expanding
   them is not a change we make.
 - Keep his rhythm. Three short sentences in a row for effect is a choice. We do
-  not merge them because a paragraph "should" have variety — and R0's target is a
-  direction for a passage that runs long, never a quota applied to a passage that
-  already lands.
+  not merge them because a paragraph "should" have variety, and R0's measurements
+  are a direction for a passage that runs long, and not a quota applied to a passage
+  that already lands.
 - Keep his idiom. `snapping together code`, `Audio Legos`, `"Your mileage may
   vary," as it is said` are his. A tidier synonym is a worse sentence.
 - Keep his emphasis and his asides. "Of course, this is a rule to be broken!" is
@@ -579,7 +585,7 @@ Each original is the author's, from the typeset book, with its page. Each rewrit
 keeps his vocabulary, his lists and his rhythm, and changes only what the rule
 names.
 
-### Rewrite 1 — the abstract triad, and the hedged predication (S9, R3, R4)
+### Rewrite 1: the abstract triad, and the hedged predication (S9, R3, R4)
 
 Page 4, Preamble:
 
@@ -598,7 +604,7 @@ keeping and it is simpler than the prose makes it look:
 Two sentences where there were three, no adjective does another's job, and the
 claim is stated rather than hedged.
 
-### Rewrite 2 — the template paragraph (S1, S3)
+### Rewrite 2: the template paragraph (S1, S3)
 
 Page 4, Preamble. This is the paragraph a reader meets first, and every sentence
 in it is a frame:
@@ -622,7 +628,7 @@ no sentence is ungrammatical; the paragraph is still assembled rather than writt
 The claim leads, both frames are gone, and the list now says four different
 things.
 
-### Rewrite 3 — split the sentence, and let the list be a list (R0, R6)
+### Rewrite 3: split the sentence, and let the list be a list (R0, R6)
 
 Page 9, Chapter 2, 41 words:
 
@@ -637,12 +643,12 @@ what it needs is to arrive as a list.
 
 > A music program moves through three phases. First it sets up the environment and
 > its variables. Then it runs loops and variation subroutines, building up state in
-> memory — usually a score object. Finally it writes that score out as a MIDI file.
+> memory, usually a score object. Finally it writes that score out as a MIDI file.
 
 Mean sentence length in the paragraph drops from 41 to 11, the reader gets four
 places to stop, and nothing is lost.
 
-### Rewrite 4 — restore his own sentence (R2, R3, R4)
+### Rewrite 4: restore his own sentence (R2, R3, R4)
 
 Page 6:
 
@@ -688,14 +694,14 @@ the sentences over a word count, longest first, which is R0's instrument;
 `--verbose` shows the blocks it set aside and why; `--json` gives the numbers to
 another program.
 
-**`~/.hermes/bin/prose-lint`** is the fleet's checker for prose that is not in the
-book yet: a proposed replacement, a change reason, an editorial note. It reads a
-file or standard input, names the line and the tell, exits 1 on a hit, and never
-rewrites. It decides four shapes: a hook-style title line, the reversal family
-including the cross-sentence form, a selling comparison, and a bold label doing a
-sentence's work. Those four are rows in the §7b checklist, and it is the only part
-of that list a program decides on its own. It ignores quoted spans, so a rule
-quoted inside prose does not trip it.
+**`~/.hermes/bin/prose-lint`** reads prose that is not in the book yet: a proposed
+replacement, a change reason, an editorial note. It reads a file or standard input,
+names the line and the tell, and rewrites nothing. It reports four shapes: a
+hook-style title line, the reversal family including the cross-sentence form, a
+selling comparison, and a bold label doing a sentence's work. Those four are rows in
+the §7b checklist, and they are the part of that list a program can find on its own.
+It reports and exits 0, so it reads as a nudge; `--strict` exits 1 where a hook wants
+a gate. It ignores quoted spans, so a rule quoted inside prose does not trip it.
 
 **What neither can decide:** whether a description is finished, whether a sentence
 is clear, whether a term is consistent, whether a contrast carries information,
@@ -757,6 +763,6 @@ pages, and are marked here so a reader can check them against the 1976 text.
 | Pangram and arXiv studies of negative parallelism frequency | 2026 | **Context only.** Roughly 3x frequency in model prose, and the finding that shallow token bans act as output regularisers rather than removing the habit. Justifies a rate rule; supplies no rule of its own. |
 | Gene Boggs, five articles on Perl.com | Jan 2025 – Oct 2026 | **Authority on his voice**, which is a different question from style. Used in §3 and in Rewrite 4. Not an exemplar under the pre-2022 rule. |
 
-The rules the machine already carries — the fleet's prose rules, the
-`ai-writing-tells` skill, the chat register — are inventoried separately in the
+The rules the machine already carries (the fleet's prose rules, the
+`ai-writing-tells` skill, the chat register) are inventoried separately in the
 companion skill, which is what loads when we sit down to edit.

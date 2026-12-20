@@ -10,7 +10,7 @@ book/pages/p009.json     the page's geometry: size, every word, every line, ever
 ```
 
 There is no page image. The viewer renders the page it needs from the PDF, at
-whatever resolution it likes — `viewer/pages.py` does this — so the ingest and the
+whatever resolution it likes (`viewer/pages.py` does this), so the ingest and the
 viewer never have to agree on a dpi.
 
 ## `pages/pNNN.json`
@@ -82,7 +82,7 @@ An anchor that names a word the page does not have is an error:
 
 ```
 $ ./bin/bedit span --page 2 --words 9000-9100
-ERROR — page 2 has 244 words, so word 9000 cannot be anchored
+ERROR: page 2 has 244 words, so word 9000 cannot be anchored
 ```
 
 Exit code 1. The same applies to an anchor whose last index is below its first.

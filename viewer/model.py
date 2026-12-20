@@ -65,6 +65,11 @@ class Change:
     status: str = "proposed"
     created: str = field(default_factory=now)
     resolved: str | None = None
+    # Written by tools/make_review_sheet.py and read by the note generators.
+    # Carried through a save untouched so accepting a change cannot drop the
+    # classification; opaque here, because which class a change belongs to is an
+    # editor's call and not something this model can check.
+    review: dict | None = None
 
     def __post_init__(self) -> None:
         if self.kind not in KINDS:
@@ -107,6 +112,7 @@ class Change:
             "created": self.created,
             "resolved": self.resolved,
             "anchor": self.anchor.to_dict(),
+            **({"review": self.review} if self.review is not None else {}),
         }
 
     @classmethod
@@ -123,6 +129,7 @@ class Change:
             created=data.get("created") or now(),
             resolved=data.get("resolved"),
             anchor=Anchor.from_dict(data["anchor"]),
+            review=data.get("review"),
         )
 
 

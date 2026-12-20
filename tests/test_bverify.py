@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import dataclasses
 import os
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -495,7 +496,18 @@ class AgainstTheRealBook(unittest.TestCase):
             cls.source = locate()
         except VerifierError as exc:
             raise unittest.SkipTest(str(exc))
-        cls.doc = pymupdf.open(cls.source)
+        try:
+            cls.doc = pymupdf.open(cls.source)
+        except Exception:
+            # iCloud evicts the source to a dataless placeholder, and a
+            # placeholder opens as a corrupt PDF rather than as a missing file.
+            # Ask for the bytes once, then report that the check could not look
+            # instead of failing as though the engine were wrong.
+            subprocess.run(["brctl", "download", str(cls.source)], capture_output=True)
+            try:
+                cls.doc = pymupdf.open(cls.source)
+            except Exception as exc:
+                raise unittest.SkipTest(f"the source cannot be read here: {exc}")
 
     @classmethod
     def tearDownClass(cls) -> None:

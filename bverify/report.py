@@ -115,17 +115,20 @@ def render(
     lines += [
         "## Prose",
         "",
-        f"{style_report.words} words of prose were scanned. The house rules are rate "
-        "budgets, not bans, so what matters is the rate per thousand words.",
+        f"{style_report.words} words of prose were scanned. The shapes below come from "
+        "lists of ours, and a line where one of them appears is a candidate for a "
+        "reader rather than a finding about the book, so the counts are here to show "
+        "scale: how often each shape turns up per thousand words. Every line that "
+        "matched is listed underneath, with the words that tripped it.",
         "",
     ]
     if style_report.counts:
         lines += [
-            f"- {tell}: {n} ({style_report.rate(tell)} per 1,000 words)"
-            for tell, n, _ in style_report.by_tell()
+            f"- {shape}: {n} ({style_report.rate(shape)} per 1,000 words)"
+            for shape, n, _ in style_report.by_shape()
         ]
     else:
-        lines += ["- no house-rule tell was matched"]
+        lines += ["- none of the shapes on our lists appears in the prose"]
     shape = style_report.shape
     lines += [
         "",
@@ -134,10 +137,11 @@ def render(
         f"{shape.short_share:.1%} of them five words or fewer.",
         "",
     ]
-    if style_report.hits:
-        lines += ["### Matched lines", ""]
+    if style_report.candidates:
+        lines += ["### Candidate lines", ""]
         lines += [
-            f"- p{hit.page} [{hit.tell}] {hit.line}" for hit in style_report.hits
+            f"- p{c.page} [{c.shape}] matched {c.matched!r}: {c.line}"
+            for c in style_report.candidates
         ]
         lines += [""]
 

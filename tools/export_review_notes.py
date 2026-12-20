@@ -9,14 +9,26 @@ they were not in the artifact he opened.  This generator fixes that by drawing t
 book's own pages and putting each record's reason in a margin column, level with
 the words it is about, the way a copy-edited galley reads.
 
-Three sections, because the two kinds of change have to be separable:
+The document is not the place to decide what kind of change something is.  That
+judgment lives on the record, in its `review` block: the class it was filed in,
+the one-line description that goes in the index, and the sentence that argues why
+it sits in that class.  This generator reads all four fields and prints them.  It
+computes no class from a category, keeps no list of record ids, and invents
+nothing when a record arrives without a `review` block: such a record is shown as
+having no class recorded, because an absent class is a fact about the store and a
+guessed one is not.
+
+Sections, because the kinds of change have to be separable:
 
     section 1   objective    claim, fact, consistency, layout
-    section 2   preference   the style records that rest on reasons
-    section 3   preference   the style records that rest on our standard alone
+    section 2   preference   the style records that are faults rather than taste
+    section 3   preference   the style records whose ground is the book's own
+    section 4   preference   the style records that rest on our standard
+    section 5   set aside    records weighed and not put to the author
 
-A reader can accept section 1, take or leave section 2, and discard section 3
-whole: nothing in section 3 changes a fact.
+A reader can accept section 1, take or leave sections 2 to 4, and section 5 asks
+for nothing: it is there so the decision to leave those records out is visible
+rather than silent.
 
 Every reason is drawn as real text, so it extracts.  `--verify` reads the finished
 file back and proves it.
@@ -52,9 +64,9 @@ BOTTOM = 30.0
 BADGE_X0, BADGE_X1 = 12.0, 33.0
 
 # ---------------------------------------------------------------- classes ----
-# Every record lands in exactly one class.  The classes are what the document is
-# for, so they are computed here and stated in the text rather than inferred by a
-# reader from a category label.
+# The four classes a record can be filed in, and what each one means.  These are
+# definitions of the classes, not verdicts about records: which record is in which
+# class is on the record itself.
 CLASS = {
     "objective": dict(
         label="OBJECTIVE",
@@ -67,7 +79,8 @@ CLASS = {
         fill=(1.00, 0.78, 0.68),
         blurb="Markup that was not stripped, two sentences joined by a comma, a "
               "definition that defines nothing. The store files all four as "
-              "style; they are defects, and they belong with the objective notes.",
+              "style; they are faults in the sentence or the page, so they are "
+              "put with the objective notes.",
     ),
     "grounded": dict(
         label="PREFERENCE WITH REASONS",
@@ -84,74 +97,69 @@ CLASS = {
     ),
 }
 
-# Measured here, not taken on trust.
-DEFECT_IDS = {
-    "cc05e44c6",   # p2  Markdown bold markers left in the table of contents
-    "c4c2fd654",   # p18 doubled spaces left where the bold markup was stripped
-    "cc53e4d6a",   # p11 two independent clauses joined by a comma
-    "c3e923bbc",   # p18 "requires generating progressions"
-}
-GROUNDED_IDS = {
-    "ceb6bbfca",   # p4  repeats "complex variation" two sentences earlier
-    "c016c372b",   # p4  the same sentence's second half says "jump into"
-    "c455514a7",   # p6  the author's own perl.com article says it in one line
-    "c2a951b7e",   # p15 quarter/eighth/sixteenth notes arrive on page 7
-    "c1a9dd2b5",   # p21 the code on the next line already uses sin()
-}
-# ceb89232c is style and stays in section 3: its stated ground does not hold up.
-# It claims the section uses "move" rather than "transition"; the section says
-# "creates a smooth, musical transition" on page 18.  The plainer-verb argument is
-# real but it is ours, so the record is marked as ours.
+# A record with no `review` block is shown as exactly that.  The alternative --
+# reading its category and calling that its class -- is the program deciding a
+# question it was not asked, and it would print a confident class over a record
+# nobody has filed.
+UNCLASSIFIED = dict(
+    label="NO CLASS RECORDED",
+    fill=(0.88, 0.88, 0.88),
+    blurb="The record carries no class, so this document says so rather than "
+          "picking one for it.",
+)
 
-OBJECTIVE_CATS = ("claim", "fact", "consistency", "layout")
+SECTION_ORDER = ("objective", "defect", "grounded", "our_standard", "unclassified")
 
-# One-line gists for the index, written from the records.
-GIST = {
-    "cc05e44c6": "Markdown bold markers left in the table of contents",
-    "c4c2fd654": "doubled spaces left where the bold markup was stripped",
-    "cc53e4d6a": "two complete statements joined by only a comma",
-    "c3e923bbc": "building progressions \u201crequires generating progressions\u201d",
-    "ceb6bbfca": "\u201ccreative variation\u201d repeats \u201ccomplex variation\u201d two sentences earlier",
-    "c016c372b": "the sentence's own second half says \u201cjump into\u201d",
-    "c455514a7": "the author's own perl.com article says it in one line",
-    "c2a951b7e": "quarter, eighth and sixteenth notes arrive on page 7",
-    "c1a9dd2b5": "the code on the next line already uses sin() to do this",
-    "c4417df59": "the opening sentence says \u201cbooks exist on\u201d twice",
-    "c6b9d2567": "32 words ending on three matching abstract words",
-    "c4ea3e60d": "three adjectives before \u201clogic\u201d, two doing the same job",
-    "ca1cfd183": "\u201ceither\u201d held open across 25 words",
-    "c3c966b26": "two ideas and two interruptions in 33 words",
-    "c8711b187": "a four-item list in brackets, ending on \u201cetc.\u201d",
-    "cc4911fe3": "33 words doing three jobs, then a fourth hung off the end",
-    "c4956a028": "two sentences saying one thing",
-    "cb847f802": "41 words, the longest sentence of prose in the book",
-    "c96681920": "opens on \u201cAlso,\u201d and says its own point twice",
-    "c262fbc43": "two modules in one 40-word sentence joined by \u201cwhile\u201d",
-    "cd240a062": "two purposes in one sentence, with a bracket inside",
-    "c82c5ba70": "a 28-word definition with a second idea inside it",
-    "ceb89232c": "a definition and an aim inside the same sentence",
-    "c040b0821": "page 3 is blank \u2014 front matter, or a missing page?",
-    "ca02b2311": "the comment says midi; the book writes MIDI 112 times and midi 4",
-    "c3fa0b223": "stray numerals in the running text \u2014 \u201cmachines 2, 159.\u201d",
-    "cffd0eb25": "the step-interval comment shows seven numbers, the code prints six",
-    "c24d16bea": "the comment gives the octave-3 scale; the call returns 69 71 72 74 76 77 79",
-    "c35f03f05": "the duration table prints \u201c,,,,\u201d where page 7 says 384,192,96,48,24",
-    "c8a094a63": "velocity 100 is played as a second note; the line needs V100",
-    "c2e6dff7f": "the two octaves are said to reach 84; they end at 83",
-    "c365b1c09": "the swing line exits 255 on every perl on this machine",
-    "cdfb128df": "the comment says 15 semitones, the code prints 21",
-    "cee4c7849": "computed velocities play as extra notes: 16 notes where the page says 8",
-    "c39853fde": "CC numbers fixed by the MIDI 1.0 specification, which this package does not carry",
-    "cfc5463f4": "the glossary counts the percussion channel from one, the code comments from zero",
-    "cf13bb909": "two print statements stranded at the top of an otherwise empty page",
+SET_ASIDE = "set_aside"
+
+
+def spec_of(cls: str) -> dict:
+    return CLASS.get(cls, UNCLASSIFIED)
+
+
+def filing(rec: dict) -> tuple[str, str, str | None, str | None]:
+    """What the record says about itself.
+
+    Returns the class it was filed in, its standing, its one-line gist and the
+    sentence that argues the class.  Anything the record does not carry comes
+    back as None or as the honest default, never as a guess.
+    """
+    review = rec.get("review")
+    if not isinstance(review, dict):
+        return "unclassified", "offered", None, None
+    cls = review.get("class")
+    if cls not in CLASS:
+        return "unclassified", "offered", review.get("gist"), review.get("argument")
+    return (
+        cls,
+        review.get("standing") or "offered",
+        review.get("gist"),
+        review.get("argument"),
+    )
+
+
+# PyMuPDF's base-14 fonts cannot encode a curly quote or an em dash, and
+# insert_text draws the missing glyph, which a reader sees as a dot. Every
+# string that reaches the page goes through this, and `verify` compares against
+# the same mapping, so a substituted character fails the check instead of
+# printing quietly.
+GLYPHS = {
+    "\u2014": ",", "\u2013": "-", "\u2212": "-",
+    "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+    "\u2026": "...", "\u00a0": " ",
 }
+
+
+def enc(text: str) -> str:
+    """The text as the page font can actually draw it."""
+    return "".join(GLYPHS.get(ch, ch) for ch in text)
 
 
 def wrap(text: str, width: float, fontname: str, size: float) -> list[str]:
     """Greedy word wrap measured with the font PyMuPDF will actually draw."""
     lines: list[str] = []
     cur = ""
-    for word in text.split():
+    for word in enc(text).split():
         trial = f"{cur} {word}".strip()
         if not cur or pymupdf.get_text_length(trial, fontname=fontname, fontsize=size) <= width:
             cur = trial
@@ -169,17 +177,7 @@ class Note:
     def __init__(self, n, rec, cls, anchor_y, lines, head):
         self.n, self.rec, self.cls, self.anchor_y = n, rec, cls, anchor_y
         self.lines, self.head = lines, head
-        self.height = HEAD_LEAD + len(lines) * NOTE_LEAD + NOTE_GAP
-
-
-def classify(rec: dict) -> str:
-    if rec["category"] in OBJECTIVE_CATS:
-        return "objective"
-    if rec["id"] in DEFECT_IDS:
-        return "defect"
-    if rec["id"] in GROUNDED_IDS:
-        return "grounded"
-    return "our_standard"
+        self.height = HEAD_LEAD + len(self.lines) * NOTE_LEAD + NOTE_GAP
 
 
 def draw_wrapped(page, x, y, lines, fontname, size, lead, colour=(0, 0, 0)):
@@ -196,33 +194,67 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
     src = pymupdf.open(source_path)
     out = pymupdf.open()
 
-    # Assign section, order, and a running number.
-    sections = {
-        "objective": [], "defect": [], "grounded": [], "our_standard": [],
-    }
+    # Sort each record into the section its own class names, and hold the ones
+    # marked set aside for the last section.
+    sections: dict[str, list[dict]] = {key: [] for key in SECTION_ORDER}
+    aside: list[dict] = []
     for r in recs:
-        sections[classify(r)].append(r)
-    for k in sections:
-        sections[k].sort(key=lambda r: (r["anchor"]["page"], r["anchor"]["rect"][1]))
+        cls, standing, _, _ = filing(r)
+        if standing == SET_ASIDE:
+            aside.append(r)
+        else:
+            sections[cls].append(r)
+    for rows in sections.values():
+        rows.sort(key=lambda r: (r["anchor"]["page"], r["anchor"]["rect"][1]))
+    aside.sort(key=lambda r: (r["anchor"]["page"], r["anchor"]["rect"][1]))
 
     numbered: list[tuple[int, dict, str]] = []
     counter = 0
-    for key in ("objective", "defect", "grounded", "our_standard"):
+    for key in SECTION_ORDER:
         for r in sections[key]:
             counter += 1
             numbered.append((counter, r, key))
+    for r in aside:
+        counter += 1
+        numbered.append((counter, r, "set_aside"))
     by_id = {r["id"]: (n, r, k) for n, r, k in numbered}
 
     # ---------------------------------------------------------------- cover --
     def text_page(title, blocks, footer=None):
+        """Draw blocks onto as many sheets as they need.
+
+        A block that will not fit opens a new sheet rather than running off the
+        bottom of this one, so a longer store grows the document instead of
+        losing the end of it.
+        """
         pg = out.new_page(width=SHEET_W, height=PAGE_H)
-        y = 64.0
-        pg.insert_text((56, y), title, fontname="hebo", fontsize=17)
-        y += 12
-        pg.draw_line(pymupdf.Point(56, y), pymupdf.Point(SHEET_W - 56, y),
-                     color=(0.55, 0.55, 0.55), width=0.7)
-        y += 26
+
+        def head(page, cont):
+            y = 64.0
+            page.insert_text((56, y), title + (" (continued)" if cont else ""),
+                             fontname="hebo", fontsize=17)
+            y += 12
+            page.draw_line(pymupdf.Point(56, y), pymupdf.Point(SHEET_W - 56, y),
+                           color=(0.55, 0.55, 0.55), width=0.7)
+            return y + 26
+
+        y = head(pg, False)
         for kind, payload in blocks:
+            if kind == "h":
+                need = 26.0
+            elif kind == "p":
+                need = len(wrap(payload, SHEET_W - 112, "helv", 9.4)) * 12.4 + 8.0
+            elif kind == "big":
+                need = 13.0 + len(wrap(payload[2], SHEET_W - 160, "helv", 8.6)) * 11.0 + 10.0
+            elif kind == "rule":
+                need = 14.0
+            elif kind == "idx":
+                need = 11.4
+            else:
+                need = 0.0
+            if y + need > PAGE_H - BOTTOM:
+                pg = out.new_page(width=SHEET_W, height=PAGE_H)
+                y = head(pg, True)
             if kind == "h":
                 pg.insert_text((56, y), payload, fontname="hebo", fontsize=10.5)
                 y += 26
@@ -244,13 +276,13 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
                 y += 14
             elif kind == "idx":
                 n, rec, cls = payload
-                c = CLASS[cls]["fill"]
+                c = spec_of(cls)["fill"]
                 pg.draw_rect(pymupdf.Rect(56, y - 7.0, 64, y + 1.0), color=None, fill=c)
                 pg.draw_rect(pymupdf.Rect(56, y - 7.0, 64, y + 1.0), color=(0.45, 0.45, 0.45), width=0.4)
                 pg.insert_text((58.4, y - 0.6), str(n), fontname="hebo", fontsize=5.6)
                 pg.insert_text((70, y), f"p{rec['anchor']['page']}", fontname="hebo", fontsize=7.4)
-                g = GIST.get(rec["id"], rec["category"])
-                pg.insert_text((96, y), g[:118], fontname="helv", fontsize=7.4)
+                _, _, gist, _ = filing(rec)
+                pg.insert_text((96, y), enc((gist or rec["category"])[:118]), fontname="helv", fontsize=7.4)
                 y += 11.4
         if footer:
             pg.insert_text((56, PAGE_H - 30), footer, fontname="helv", fontsize=7,
@@ -261,50 +293,62 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
     n_def = len(sections["defect"])
     n_gro = len(sections["grounded"])
     n_our = len(sections["our_standard"])
-    n_pref = n_def + n_gro + n_our
+    n_unc = len(sections["unclassified"])
+    n_pref = n_def + n_gro + n_our + n_unc
+    n_offered = n_obj + n_pref
+
+    cover = [
+        ("p", "Every change recorded against the book, shown on the page it belongs to, "
+              "with its reason in the margin beside the words it is about. The reasons "
+              "are text in this file, so they copy, search and print."),
+        ("rule", None),
+        ("h", "What is in here"),
+        ("big", (str(n_obj), "objective changes",
+                 "A statement the book makes that its own code, table or usage contradicts. "
+                 "Claim, fact, consistency, layout. Nothing here is a matter of taste.")),
+        ("big", (str(n_pref), "preference changes",
+                 "Style. All of them carry the same label in the store, but they are "
+                 "different kinds, separated below so they can be answered separately.")),
+    ]
+    if aside:
+        cover += [
+            ("big", (str(len(aside)), "set aside",
+                     "Changes we weighed and decided not to put to you. They stay in the "
+                     "record and they are listed at the end with the reason each was set "
+                     "down, so nothing was dropped in silence.")),
+        ]
+    cover += [
+        ("rule", None),
+        ("h", "The preference changes, split"),
+        ("big", (str(n_def), "defects filed as style",
+                 "Markup that was not stripped, two sentences joined by a comma, a "
+                 "definition that defines nothing. The store files all four as style; "
+                 "they belong with the objective notes.")),
+        ("big", (str(n_gro), "preferences with reasons",
+                 "The reason comes from outside our taste: the book's own usage "
+                 "elsewhere, the book's own code, or the author's own published writing.")),
+        ("big", (str(n_our), "our preference",
+                 "Counted, but counted against a standard we brought. This is the section "
+                 "you can throw away whole: nothing in it changes a fact.")),
+    ]
+    if n_unc:
+        cover += [
+            ("big", (str(n_unc), "no class recorded",
+                     "A record the store carries no class for. The document says so "
+                     "instead of choosing one for it.")),
+        ]
+
+    text_page("Review notes \u00b7 01 Musical Creativity with Perl", cover,
+              footer="Section 0 of 5 \u00b7 summary")
 
     text_page(
-        "Review notes \u2014 01 Musical Creativity with Perl",
-        [
-            ("p", "Every change recorded against the book, shown on the page it belongs to, "
-                  "with its reason in the margin beside the words it is about. The reasons "
-                  "are text in this file, so they copy, search and print."),
-            ("rule", None),
-            ("h", "What is in here"),
-            ("big", (str(n_obj), "objective changes",
-                     "A statement the book makes that its own code, table or usage contradicts. "
-                     "Claim, fact, consistency, layout. Nothing here is a matter of taste.")),
-            ("big", (str(n_pref), "preference changes",
-                     "Style. All 23 carry the same label in the store, but they are three different kinds, "
-                     "separated below so they can be answered separately.")),
-            ("rule", None),
-            ("h", "The 23 preference changes, split"),
-            ("big", (str(n_def), "defects filed as style",
-                     "Markup that was not stripped, two sentences joined by a comma, a "
-                     "definition that defines nothing. The store files all four as style; "
-                     "they belong with the objective notes.")),
-            ("big", (str(n_gro), "preferences with reasons",
-                     "The reason comes from outside our taste: the book's own usage "
-                     "elsewhere, the book's own code, or the author's own published writing.")),
-            ("big", (str(n_our), "our preference",
-                     "Counted, but counted against a standard we brought. This is the section "
-                     "you can throw away whole: nothing in it changes a fact.")),
-        ],
-        footer="Section 0 of 3 \u00b7 summary",
-    )
-
-    text_page(
-        "Index of all 37 changes",
-        [("p", "Objective first, then the preference changes in two parts. The number is the "
-               "one on the page. A filled square in the left column is the class."),
+        "Index of all %d changes" % len(numbered),
+        [("p", "Objective first, then the preference changes in three parts, then the "
+               "records set aside. The number is the one on the page, and a filled square "
+               "in the left column is the class."),
          ("rule", None)]
-        + [("idx", (n, r, k)) for n, r, k in numbered[:24]],
-        footer="Index, continued overleaf",
-    )
-    text_page(
-        "Index, continued",
-        [("rule", None)] + [("idx", (n, r, k)) for n, r, k in numbered[24:]],
-        footer="Section 0 of 3 \u00b7 index",
+        + [("idx", row) for row in numbered],
+        footer="Section 0 of 5 \u00b7 index",
     )
 
     # ------------------------------------------------------- section sheets --
@@ -313,44 +357,49 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
         "defect": "2 \u00b7 Preference: defects filed as style",
         "grounded": "2 \u00b7 Preference: with reasons",
         "our_standard": "3 \u00b7 Preference: our preference",
+        "unclassified": "4 \u00b7 No class recorded",
+        "set_aside": "5 \u00b7 Set aside",
     }
     SEC_INTRO = {
         "objective": (
-            "These are the changes the book's own material requires. Each one names what the "
-            "book says, what the code or the page actually does, and how that was measured. "
-            "The nine claim records were reproduced by running the examples; the page 16 swing "
-            "line exits 255 on every perl on this machine. The two layout records are questions "
-            "with a definite answer \u2014 whether page 3 is blank on purpose, and whether page 19 "
-            "is missing text."
+            "These are the changes the book's own material requires. Each record names "
+            "what the book says and what the code, the table or the page actually does, "
+            "and the working behind the verdict is in the record. Where the arithmetic "
+            "settles the count but not which side should move, the record is a question "
+            "rather than a correction."
         ),
         "defect": (
-            "Four records the store files as style, and all four are defects. Two are production: the "
-            "Markdown was not stripped, so bold markers print as asterisks in the table of "
-            "contents and as doubled spaces in a paragraph on page 18. One is grammar: two "
-            "sentences joined by a comma. One is a definition that defines nothing: "
-            "\u201cbuilding harmonic progressions requires generating chord progressions\u201d. "
-            "You can take these with the objective notes."
+            "Four records the store files as style, and each of them is a fault rather "
+            "than a preference: markup that was not stripped, two statements joined by a "
+            "comma, a definition that defines nothing. You can take these with the "
+            "objective notes."
         ),
         "grounded": (
-            "Five style changes whose reason rests outside our taste. Record 16 hands you your "
-            "own sentence back: your perl.com article \u201cAdventures in Real-Time MIDI\u201d says "
-            "\u201ca note is a little vector of a pitch (high or low) and a duration (long or short)\u201d, "
-            "and the book inflates it. Two records point at the book's own usage in the same "
-            "paragraph or the same sentence. Two point at the book's own material elsewhere: the "
-            "duration names were introduced on page 7, and the code on the next line already uses "
-            "sin()."
+            "Style changes whose reason rests outside our taste. One hands you your own "
+            "sentence back from your perl.com article; others point at the book's own "
+            "usage in the same sentence, at material the book introduced earlier, or at "
+            "the code printed directly below the words."
         ),
         "our_standard": (
-            "Fourteen style changes where the reason is a count and the standard is ours. "
-            "Each one is real: a 41-word sentence, a parenthesis that splits a sentence "
-            "in two, three adjectives doing one adjective's work. The book does not state a "
-            "rule about sentence length, and no editor of "
-            "yours set one. Take them or leave them; this is the set to throw away if you want "
-            "the rest to stand on its own."
+            "Style changes where the reason is a count and the standard is ours. Each "
+            "one is real: a 41-word sentence, a parenthesis that splits a sentence in "
+            "two, three adjectives doing one adjective's work. The book states no rule "
+            "about sentence length, and no editor of yours set one. Take them or leave "
+            "them; this is the set to throw away if you want the rest to stand on its "
+            "own."
+        ),
+        "unclassified": (
+            "Records the store carries no class for. Nothing here files them on your "
+            "behalf."
+        ),
+        "set_aside": (
+            "Changes we weighed and decided not to put to you. Each one stays in the "
+            "record with the reason it was set down, so you can see what was considered "
+            "and wave any of them back in. None of them is drawn on the pages."
         ),
     }
 
-    for key in ("objective", "defect", "grounded", "our_standard"):
+    for key in SECTION_ORDER:
         rows = sections[key]
         if not rows:
             continue
@@ -375,12 +424,17 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
             notes: list[Note] = []
             for r in recs_here:
                 n, _, k = by_id[r["id"]]
-                head = f"{n}  \u00b7  {CLASS[k]['label']}  \u00b7  {r['category']}"
+                head = f"{n}  \u00b7  {spec_of(k)['label']}  \u00b7  {r['category']}"
+                _, standing, _, argument = filing(r)
+                if standing == SET_ASIDE:
+                    head += "  \u00b7  set aside"
                 body = r.get("reason") or "(no reason recorded)"
                 if r.get("kind") == "replace" and r.get("replacement"):
                     body += f"    Proposed: {r['replacement']}"
                 elif r.get("kind") == "query":
-                    body += "    No replacement proposed \u2014 this one is yours to settle."
+                    body += "    No replacement proposed. This one is yours to settle."
+                if argument:
+                    body += f"    Why here: {argument}"
                 body_lines = wrap(body, COL_W, "helv", NOTE_SIZE)
                 ay = r["anchor"]["rect"][1]
                 notes.append(Note(n, r, k, ay, body_lines, head))
@@ -413,7 +467,7 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
                              color=(0.78, 0.78, 0.78), width=0.6)
 
                 for nt in chunk:
-                    fill = CLASS[nt.cls]["fill"]
+                    fill = spec_of(nt.cls)["fill"]
                     a = nt.rec["anchor"]
                     if ci == 0:
                         if a.get("page_level"):
@@ -457,46 +511,74 @@ def build(store_path: Path, source_path: Path, out_path: Path) -> dict:
                                f"book page {pno}" + ("" if ci == 0 else " (continued)"),
                                fontname="helv", fontsize=6.8, color=(0.45, 0.45, 0.45))
 
+    # ------------------------------------------------------- set aside list --
+    if aside:
+        blocks: list[tuple[str, object]] = [
+            ("p", SEC_INTRO["set_aside"]),
+            ("rule", None),
+        ]
+        for r in aside:
+            n, _, _ = by_id[r["id"]]
+            _, _, gist, argument = filing(r)
+            blocks.append(("h", f"{n}  \u00b7  p{r['anchor']['page']}  \u00b7  {r['category']}"))
+            if gist:
+                blocks.append(("p", gist))
+            blocks.append(("p", r.get("reason") or "(no reason recorded)"))
+            if r.get("kind") == "replace" and r.get("replacement"):
+                blocks.append(("p", f"Proposed: {r['replacement']}"))
+            if argument:
+                blocks.append(("p", f"Why here: {argument}"))
+            blocks.append(("rule", None))
+        text_page(SEC_TITLE["set_aside"], blocks,
+                  footer=f"{SEC_TITLE['set_aside']} \u00b7 the changes not put to you")
+
     out.set_metadata({
-        "title": "Review notes \u2014 01 Musical Creativity with Perl",
+        "title": "Review notes \u00b7 01 Musical Creativity with Perl",
         "author": "Book Editor (Hermes)",
         "subject": "Every recorded change with its reason, beside the words it concerns",
     })
     out.save(out_path, deflate=True, garbage=3)
     return {"records": len(recs), "objective": n_obj, "defect": n_def,
-            "grounded": n_gro, "our_standard": n_our, "pages": out.page_count}
+            "grounded": n_gro, "our_standard": n_our, "unclassified": n_unc,
+            "offered": n_offered, "set_aside": len(aside), "pages": out.page_count}
 
 
 def verify(store_path: Path, pdf_path: Path) -> int:
-    """Read the finished file back and prove every reason is in it as text."""
+    """Read the finished file back and prove every field is in it as text.
+
+    The comparison is made against `enc`, the same mapping the writer applies,
+    because the page font cannot draw a curly quote or an em dash. Comparing
+    against the raw store text would pass a document that printed a dot where
+    the punctuation belonged, and catching exactly that substitution is why
+    this check exists.
+    """
     import re
-    import unicodedata
 
     def norm(s: str) -> str:
-        s = unicodedata.normalize("NFKD", s)
-        s = s.replace("\u2019", "'").replace("\u2018", "'")
-        s = s.replace("\u201c", '"').replace("\u201d", '"')
-        s = s.replace("\u2014", "-").replace("\u2013", "-")
-        return re.sub(r"\s+", " ", s).strip().lower()
+        return re.sub(r"\s+", " ", enc(s)).strip().lower()
 
     recs = json.loads(store_path.read_text())["changes"]
     doc = pymupdf.open(pdf_path)
     flat = norm(" ".join(p.get_text() for p in doc))
-    bad = []
+    bad: list[tuple[str, str, str]] = []
+    checked = 0
     for r in recs:
-        # the reason's first 70 characters must appear; a wrapped line may break
-        # at any space, so compare on a whitespace-free key too
-        key = norm(r["reason"])[:70]
-        if key not in flat:
-            squeeze = re.sub(r"\W", "", key)
-            if squeeze not in re.sub(r"\W", "", flat):
-                bad.append(r["id"])
+        review = r.get("review") or {}
+        for field in ("reason", "gist", "argument", "original", "replacement"):
+            value = review.get(field) if field in ("gist", "argument") else r.get(field)
+            if not value or len(value.strip()) < 12:
+                continue
+            checked += 1
+            key = norm(value)[:70]
+            if key not in flat:
+                bad.append((r["id"], field, key[:60]))
     print(f"pages           : {doc.page_count}")
-    print(f"reasons found   : {len(recs) - len(bad)}/{len(recs)}")
+    print(f"fields found    : {checked - len(bad)}/{checked}")
     if bad:
-        print("MISSING         :", bad)
+        for rid, field, key in bad[:12]:
+            print(f"MISSING         : {rid} {field} {key!r}")
         return 1
-    print("VERIFIED        : every reason is extractable text in the file")
+    print("VERIFIED        : every field is extractable text in the file")
     return 0
 
 

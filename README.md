@@ -7,7 +7,7 @@ it for editing. It is built for this one book and does not try to be general.
 ## What this is for
 
 An edit to a book is not a note in a margin. It is a span of words on a page, with a
-proposal, a category, a reason and a status — the model Word's Track Changes and a
+proposal, a category, a reason and a status, the model Word's Track Changes and a
 copyeditor's style sheet have used for decades. To draw those marks in the right place
 on a page, something has to know where every word sits. That is the job of
 `bedit ingest`.
@@ -21,7 +21,7 @@ and `docs/paths.md` says which paths the code may write.
 37 notes are recorded, spread over 17 of the 28 pages: 27 corrections and 10 questions.
 
 A correction gives the words as printed and the words that should replace them. A
-question gives the words and asks for a decision, and proposes no rewrite — which is
+question gives the words and asks for a decision, and proposes no rewrite, which is
 why the questions appear only in the first of the three PDFs: there is nothing to draw
 on the page.
 
@@ -34,20 +34,20 @@ that is deliberate front matter or a page missing from the PDF.
 All three are in [one folder](https://drive.google.com/drive/folders/1vgDNguEeqHTTBcTrmHOV0WmGp9qMKEPu).
 
 - [`original-changes-marked.pdf`](https://drive.google.com/open?id=1UJjjHB2fnPRfF7T64vaz9vpF9WLICEMI)
-  — the book exactly as printed, with a yellow mark on each of the 36 places flagged.
+  holds the book exactly as printed, with a yellow mark on each of the 36 places flagged.
   28 pages, 69 marks.
 - [`corrected-corrections-marked.pdf`](https://drive.google.com/open?id=1cLsTvVUNRwuYuc5l50EtymOsQKg-XbBa)
-  — the 27 corrections written in where the old words sat, each one marked. 28 pages,
+  holds the 27 corrections written in where the old words sat, each one marked. 28 pages,
   19 marks.
 - [`corrected-clean.pdf`](https://drive.google.com/open?id=1YPfebS5NKy4VckyLW-KHhxyQb7iE0QEA)
-  — the corrected text with no marks on it. 28 pages, no annotations at all.
+  holds the corrected text with no marks on it. 28 pages, no annotations at all.
 
 The corrections are drawn on copies. Nothing in the manuscript has been changed.
 
 ### The review sheet
 
-[`docs/review.html`](docs/review.html) lists every note in page order — the words as
-printed, the words proposed, and the reason — with those three links at the top, so it
+[`docs/review.html`](docs/review.html) lists every note in page order (the words as printed, the words proposed, and the
+reason), with those three links at the top, so it
 reads on its own for someone who has only the repository open. It is served at
 <https://luckrucksack.github.io/book-editor/review.html>, and it is generated rather
 than written by hand:
@@ -61,9 +61,8 @@ opened straight from disk. Any Python 3 runs it; it needs no PDF library.
 
 ## The pieces
 
-`bedit/` is the ingest. It measures the PDF — pages, text layer, word coordinates, code
-blocks, and what each page is made of — and everything else anchors against what it
-wrote.
+`bedit/` is the ingest. It measures the PDF (pages, text layer, word coordinates, code blocks, and what each
+page is made of), and everything else anchors against what it wrote.
 
 `bverify/` is the verification engine. It reads the book's technical claims and judges
 them by running them, then records what holds, what is contradicted, and what cannot be
@@ -72,7 +71,7 @@ checked at all. Its findings are `book/verify/`.
 `viewer/` is the review surface: a local app that puts the printed page beside the page
 rebuilt from its own lines, and the shell verbs that drive the same code.
 
-`book/review/` is the store — `changes.json`, the notes, and `stylesheet.json`, the
+`book/review/` is the store: `changes.json`, the notes, and `stylesheet.json`, the
 style sheet they are checked against. It is written only through the review surface.
 
 `tools/` holds the two generators that draw the review state for reading: the three
@@ -122,8 +121,7 @@ gitignored: the PDFs are regenerable and do not belong in history.
 
 A rebuild produces the three PDFs at the same sizes, the same 28 pages each and the same
 extracted text, and it is not byte-identical. PyMuPDF writes a fresh document id into
-the trailer on every save, and that id is the only difference — 31 bytes of the last
-kilobyte.
+the trailer on every save, and that id is the only difference: 31 bytes of the last kilobyte.
 
 The review surface's verbs drive the same code the browser drives, so anything the app
 can do to the book can be scripted: `propose`, `list`, `resolve`, `sheet`, `draft` and
@@ -138,7 +136,7 @@ Nothing to install. `bedit` finds an interpreter that has PyMuPDF:
 ```
 
 PyMuPDF lives under `/usr/local/bin/python3` on this machine and not everywhere, and
-`python3` on PATH does not always resolve there — under a background shell it resolved
+`python3` on PATH does not always resolve there: under a background shell it resolved
 to `/usr/bin/python3`, which cannot import it. So the wrapper asks each candidate whether
 it can import PyMuPDF and uses the first that can. Name one explicitly with
 `BEDIT_PYTHON=/path/to/python3`, or when none works it prints the interpreters it tried
@@ -158,7 +156,7 @@ installed inside it.
 
 The book was described as carrying graphs and charts. It does not, and that was
 measured rather than assumed: **458 drawing paths, every one of them a filled
-rectangle** — 430 grey bands at 0.941 fill, which are the shading behind code blocks,
+rectangle**: 430 grey bands at 0.941 fill, which are the shading behind code blocks,
 and 28 white page backgrounds. Zero lines, zero curves, zero stroked paths, zero placed
 images, zero embedded files, and only those two fill colours in the whole document. A
 chart needs a line, a curve, a stroke or an image.

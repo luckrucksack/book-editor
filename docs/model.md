@@ -9,15 +9,15 @@ Editing a book is not one job. The trade splits it, and the split matters becaus
 each stage produces a different kind of mark on the page (Reedsy, "Types of
 Editing"):
 
-1. **Editorial assessment** — a report, not marks: a letter about the book's
+1. **Editorial assessment**: a report, not marks, a letter about the book's
    strengths, weaknesses and direction.
-2. **Developmental editing** — margin edits and comments about plot, structure
+2. **Developmental editing**: margin edits and comments about plot, structure
    and pacing, plus a summary letter.
-3. **Copy editing** — line-level edits for grammar, spelling, punctuation,
+3. **Copy editing**: line-level edits for grammar, spelling, punctuation,
    consistency and clarity, with the *Chicago Manual of Style* as the default
    authority.
-4. **Proofreading** — the last pass, small errors only, on a typeset proof.
-5. **Fact-checking** — for nonfiction, the accuracy of every figure and claim.
+4. **Proofreading**: the last pass, small errors only, on a typeset proof.
+5. **Fact-checking**: for nonfiction, the accuracy of every figure and claim.
 
 We are doing stages 3 and 4 on a technical book, which means a fourth concern
 sits alongside Chicago: the code. Perl module names, CPAN distributions, acronyms
@@ -38,8 +38,8 @@ recording every ruling so the same decision lands the same way on page 300 as on
 page 3 (KN Editorial; Carolina VonKampen). Typical entries are spellings and
 hyphenations that have two accepted forms, capitalisation, punctuation choices
 (Oxford comma, dash style, quote style), and proper nouns. VonKampen's category
-list — Words, Punctuation, Places, People, Timeline, Miscellaneous, plus the
-house style manual — is the shape we follow. For this book the Words category
+list (Words, Punctuation, Places, People, Timeline, Miscellaneous, plus the
+house style manual) is the shape we follow. For this book the Words category
 carries the technical vocabulary, which is where consistency is hardest and
 matters most.
 
@@ -57,6 +57,13 @@ re-decided at each encounter.
 - **A category and a reason.** The category is what kind of edit it is; the
   reason is one sentence saying why. This is what makes a stack of edits
   reviewable in batches instead of one at a time.
+- **A record says what kind of thing it is, and argues it.** The category is what
+  the finding is about. The class is what it is worth, and it sits on the record
+  with the sentence that argues it. Whether a given line is a defect or our own
+  taste is an editor's call about a sentence, so it is written down per record
+  rather than decided by a list inside a program. A record we would not put to the
+  author keeps its class, its standing and the reason it was set down, because
+  demoting a record is a decision and deleting it hides the decision.
 - **The page as it appears.** Marks are drawn over the page rendered from the
   PDF, in the book's own type and layout, so what is being reviewed is what the
   reader will see. This is the part Word cannot do for a PDF, and the reason the
@@ -77,9 +84,9 @@ We are editing one book, so we take the simplest form of each thing:
 
 ## Sources
 
-- Reedsy, *Types of Editing: A Breakdown for Writers* —
+- Reedsy, *Types of Editing: A Breakdown for Writers*:
   https://reedsy.com/blog/guide/editing/
 - KN Editorial, *What is a style sheet? And why do copyeditors love them so
-  much?* — https://kneditorial.com/2024/09/27/what-is-a-style-sheet-and-why-do-copyeditors-love-them-so-much/
-- Carolina VonKampen, *Everything Authors Need to Know About a Style Sheet* —
+  much?*: https://kneditorial.com/2024/09/27/what-is-a-style-sheet-and-why-do-copyeditors-love-them-so-much/
+- Carolina VonKampen, *Everything Authors Need to Know About a Style Sheet*:
   https://carolinavonkampen.com/style-sheet/

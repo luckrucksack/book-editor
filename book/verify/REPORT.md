@@ -123,7 +123,7 @@ Every drawing object is a filled rectangle, which is code-block shading or a pag
 
 ## Prose
 
-3262 words of prose were scanned. The house rules are rate budgets, not bans, so what matters is the rate per thousand words.
+3262 words of prose were scanned. The shapes below come from lists of ours, and a line where one of them appears is a candidate for a reader rather than a finding about the book, so the counts are here to show scale: how often each shape turns up per thousand words. Every line that matched is listed underneath, with the words that tripped it.
 
 - elevated verb: 1 (0.31 per 1,000 words)
 - hedged aside: 1 (0.31 per 1,000 words)
@@ -131,9 +131,9 @@ Every drawing object is a filled rectangle, which is code-block shading or a pag
 
 Sentences: 201, mean 16.2 words, shortest 1, longest 76, standard deviation 13.1, 14.4% of them five words or fewer.
 
-### Matched lines
+### Candidate lines
 
-- p4 [elevated verb] experiment with, and perform original music. It is written for programmers who want to delve into music or
-- p14 [hedged aside] certainly have contiguous eighth or sixteenth notes. As with other low-register constraints, bass that plays
-- p23 [magic adverb] or A Minor) uses transposition logic or common-tone anchoring to seamlessly bridge key changes 29,
+- p4 [elevated verb] matched 'delve': experiment with, and perform original music. It is written for programmers who want to delve into music or
+- p14 [hedged aside] matched 'certainly': certainly have contiguous eighth or sixteenth notes. As with other low-register constraints, bass that plays
+- p23 [magic adverb] matched 'seamlessly': or A Minor) uses transposition logic or common-tone anchoring to seamlessly bridge key changes 29,
 

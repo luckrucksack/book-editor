@@ -63,27 +63,14 @@ KIND_WORDS = {
 }
 
 # The store files 23 records under one label, "style", and they are not one thing.
-# A reader deciding what to accept needs the split, so it is computed here and
-# printed on every note. The two sets are ids, not rules: each one was checked
-# against the book (see the record's own reason) rather than inferred from its
-# category.
+# A reader deciding what to accept needs the split, so the split is printed on
+# every note.
 #
-#   defect        markup that was not stripped, a comma splice, a definition that
-#                 defines nothing. Filed as style; they belong with the objective
-#                 set.
-#   grounded      the reason rests on the book's own usage elsewhere, the book's
-#                 own code, or a named authority (record c455514a7 quotes the
-#                 author's own perl.com article).
-#   our_standard  measured, but measured against a standard we brought. Nothing
-#                 here changes a fact.
-#
-# ceb89232c stays in our_standard on purpose: it claims the section uses "move"
-# rather than "transition", and the section says "creates a smooth, musical
-# transition" on page 18, so its stated ground does not hold up.
-DEFECT_IDS = frozenset({"cc05e44c6", "c4c2fd654", "cc53e4d6a", "c3e923bbc"})
-GROUNDED_IDS = frozenset({"ceb6bbfca", "c016c372b", "c455514a7", "c2a951b7e", "c1a9dd2b5"})
-OBJECTIVE_CATS = ("claim", "fact", "consistency", "layout")
-
+# The split lives on the records. Each one carries the class it was filed in, the
+# sentence arguing why it sits in that class, and whether it is being put to the
+# author or has been set aside. This file reads those fields and prints them. It
+# decides none of them: which of these is a defect and which is our own taste is
+# an editor's call about a sentence, and a rule about categories cannot make it.
 CLASSES = (
     ("objective", "objective", "claim, fact, consistency, layout"),
     ("defect", "defect, filed as style",
@@ -91,19 +78,36 @@ CLASSES = (
     ("grounded", "preference with reasons",
      "the book's own usage elsewhere, the book's own code, or the author's own published writing"),
     ("our_standard", "our preference",
-     "counted, but the standard is ours \u2014 throwing this set away changes no fact"),
+     "counted, but the standard is ours, so throwing this set away changes no fact"),
+    ("unclassified", "no class recorded",
+     "the store carries no class for this record, so the sheet says so rather than choosing one"),
 )
-CLASS_LABEL = {k: lab for k, lab, _ in CLASSES}
+CLASS_LABEL = {key: label for key, label, _ in CLASSES}
 
 
-def classify(record: dict) -> str:
-    if record.get("category") in OBJECTIVE_CATS:
-        return "objective"
-    if record.get("id") in DEFECT_IDS:
-        return "defect"
-    if record.get("id") in GROUNDED_IDS:
-        return "grounded"
-    return "our_standard"
+def review_of(record: dict) -> tuple[str, str, str | None, str | None]:
+    """What the record says about itself.
+
+    The class it was filed in, its standing, its one-line gist, and the sentence
+    arguing the class. A record with no `review` block comes back unclassified,
+    because an absent class is a fact about the store and a guessed one is not.
+    """
+    review = record.get("review")
+    if not isinstance(review, dict):
+        return "unclassified", "offered", None, None
+    cls = review.get("class")
+    if cls not in CLASS_LABEL:
+        return "unclassified", "offered", review.get("gist"), review.get("argument")
+    return (
+        cls,
+        review.get("standing") or "offered",
+        review.get("gist"),
+        review.get("argument"),
+    )
+
+
+def class_of(record: dict) -> str:
+    return review_of(record)[0]
 
 CSS = """
 :root { color-scheme: light dark; }
@@ -154,6 +158,11 @@ code, .word { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-
 .cls.defect { background: #fbe3dd; color: #7d2d18; }
 .cls.grounded { background: #ddf0dc; color: #1f5220; }
 .cls.our_standard { background: #e3e9f7; color: #2c3f74; }
+.cls.unclassified { background: #eceef1; color: #4b515c; }
+.note.aside { border-left-color: #b9b3a2; }
+.standing { font-size: .78rem; font-weight: 600; padding: .1rem .45rem; border-radius: 4px;
+  background: #ece7db; color: #6b5a2e; }
+.why { margin: .35rem 0 0; max-width: 52rem; color: #5b616e; }
 .classes { border: 1px solid #e2e5ea; border-radius: 10px; padding: 1.1rem 1.2rem; margin: 0 0 2.6rem; }
 .classes h2 { margin: 0 0 .7rem; }
 .classes ul { margin: 0; padding: 0; list-style: none; }
@@ -175,6 +184,9 @@ footer { max-width: 60rem; margin: 2.5rem auto 0; border-top: 1px solid #e2e5ea;
   .cls.defect { background: #3d2119; color: #f0b6a4; }
   .cls.grounded { background: #1c2f1d; color: #a9d6a8; }
   .cls.our_standard { background: #1d2333; color: #a9bce8; }
+  .cls.unclassified { background: #24272e; color: #b6bcc7; }
+  .note.aside { border-left-color: #4a4d43; }
+  .standing { background: #2f2a1c; color: #d8c48a; }
   .word { background: #23262d; }
   .id { color: #767d89; }
   a { color: #8ab4f8; }
@@ -194,7 +206,8 @@ def words(value: str) -> str:
 
 
 def render_note(record: dict) -> str:
-    cls = classify(record)
+    cls, standing, _gist, argument = review_of(record)
+    aside = standing == "set_aside"
     kind = record.get("kind", "")
     anchor = record.get("anchor") or {}
     page_level = bool(anchor.get("page_level"))
@@ -219,19 +232,21 @@ def render_note(record: dict) -> str:
     ]
 
     part = [
-        f'<article class="note {note_class(kind)}">',
+        f'<article class="note {note_class(kind)}{" aside" if aside else ""}">',
         '<div class="note-head">',
         f'<span class="kind {note_class(kind)}">{KIND_WORDS.get(kind, kind)}</span>',
         f'<span class="cls {cls}">{html.escape(CLASS_LABEL[cls])}</span>',
         f'<span class="cat">{html.escape(record.get("category", ""))}</span>',
         f'<span class="id">{html.escape(record.get("id", ""))}</span>',
         f'<span class="status">page {record.get("page")} · {html.escape(record.get("status", ""))}</span>',
+        '<span class="standing">set aside</span>' if aside else "",
         "</div>",
         "<dl>" + "".join(rows) + "</dl>",
         f'<p class="reason">{html.escape(record.get("reason", ""))}</p>',
+        f'<p class="why">Why here: {html.escape(argument)}</p>' if argument else "",
         "</article>",
     ]
-    return "\n".join(part)
+    return "\n".join(p for p in part if p)
 
 
 def render(store: dict, links: dict) -> str:
@@ -246,50 +261,65 @@ def render(store: dict, links: dict) -> str:
 
     files = "\n".join(
         f'<li><a href="{html.escape(f["url"], quote=True)}">{html.escape(f["name"])}</a> '
-        f'<span class="what">— {html.escape(f["what"])}</span></li>'
+        f'<span class="what">· {html.escape(f["what"])}</span></li>'
         for f in links["files"]
     )
 
-    tally = Counter(classify(r) for r in records)
+    tally = Counter(class_of(r) for r in records)
+    aside_n = sum(1 for r in records if review_of(r)[1] == "set_aside")
     legend = "\n".join(
         f'<li><span class="n">{tally.get(key, 0)}</span>'
         f'<span class="cls {key}">{html.escape(label)}</span>'
         f'<span class="what">{html.escape(what)}</span></li>'
         for key, label, what in CLASSES
+        if tally.get(key)
     )
 
     sections = []
     for page in pages:
         notes = by_page[page]
-        tally = "1 note" if len(notes) == 1 else f"{len(notes)} notes"
+        count_label = "1 note" if len(notes) == 1 else f"{len(notes)} notes"
         body = "\n".join(render_note(r) for r in notes)
         sections.append(
             f'<section class="page">\n<header><h2>Page {page}</h2>'
-            f'<span class="count">{tally}</span></header>\n{body}\n</section>'
+            f'<span class="count">{count_label}</span></header>\n{body}\n</section>'
+        )
+
+    n_style = sum(tally.get(k, 0) for k in ("defect", "grounded", "our_standard", "unclassified"))
+    divide = (
+        f"Every note carries the class it was filed in. {tally.get('objective', 0)} are "
+        f"objective, where the book's own code, table or usage settles it. {n_style} are "
+        f"style, and they are not one thing: {tally.get('defect', 0)} of them are defects "
+        f"rather than preferences, {tally.get('grounded', 0)} rest on something outside our "
+        f"taste, and {tally.get('our_standard', 0)} rest on our standard alone. Each note "
+        f"below says which kind it is."
+    )
+    if aside_n:
+        divide += (
+            f" {aside_n} of the notes are set aside: they stay in the record, with the "
+            f"reason each was set down, and they are not being put to you."
         )
 
     return f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Review sheet — {html.escape(TITLE)}</title>
+<title>Review sheet · {html.escape(TITLE)}</title>
 <style>{CSS}</style>
 <header>
-<h1>Review sheet — {html.escape(TITLE)}</h1>
+<h1>Review sheet · {html.escape(TITLE)}</h1>
 <p class="byline">{html.escape(AUTHOR)}, {book.get("pages", "?")} pages. Every note recorded against the book, in page order.</p>
 <ul class="tally">
 <li><b>{len(records)}</b> notes</li>
 <li><b>{counts.get("correction", 0)}</b> corrections</li>
 <li><b>{counts.get("question", 0)}</b> questions</li>
 <li><b>{len(pages)}</b> pages touched</li>
+{f'<li><b>{aside_n}</b> set aside</li>' if aside_n else ''}
 </ul>
 <section class="classes">
 <h2>How the notes divide</h2>
 <ul>{legend}</ul>
-<p class="what">Style notes all carry the same label, but they are three different
-kinds. Four of the twenty-three are defects rather than preferences, five rest on
-something outside our taste, and fourteen rest on our standard alone. Each note
-below says which kind it is.</p>
+<p class="what">{divide}</p>
 </section>
 <section class="files">
 <h2>The book, with the notes drawn on it</h2>

@@ -37,6 +37,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "defect",
+        "standing": "offered",
+        "gist": "Markdown bold markers left in the table of contents",
+        "argument": "The asterisks are the source's own markup printing as characters, so this is a defect in production rather than a preference."
       }
     },
     {
@@ -64,6 +70,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": true
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "page 3 is blank: front matter, or a missing page?",
+        "argument": "The page count cannot settle whether a blank page is deliberate, so this is a question about the page rather than a matter of taste."
       }
     },
     {
@@ -98,6 +110,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "the comment says midi; the book writes MIDI 112 times and midi 4",
+        "argument": "The book's own usage settles which form is right, so this is not a matter of taste."
       }
     },
     {
@@ -107,7 +125,7 @@
       "category": "fact",
       "original": "machines 2, 159.",
       "replacement": "",
-      "reason": "Stray numerals sit in the running text of this chapter — 'to and from machines 2, 159.', 'categories 159:', 'chunk blocks 159:', 'delta times 159.' They read as reference markers left behind by the drafting tool rather than as part of the sentence. Confirm they should be removed, and whether other chapters carry the same",
+      "reason": "Stray numerals sit in the running text of this chapter: 'to and from machines 2, 159.', 'categories 159:', 'chunk blocks 159:', 'delta times 159.' They read as reference markers left behind by the drafting tool rather than as part of the sentence. Confirm they should be removed, and whether other chapters carry the same",
       "status": "proposed",
       "created": "2026-12-16T02:32:21+00:00",
       "resolved": null,
@@ -144,6 +162,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "stray numerals in the running text: “machines 2, 159.”",
+        "argument": "The numerals sit outside the sentence's grammar and no reading accounts for them, so this is a question of fact for you rather than a preference of ours."
       }
     },
     {
@@ -190,6 +214,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "defect",
+        "standing": "offered",
+        "gist": "doubled spaces left where the bold markup was stripped",
+        "argument": "The gap is left over from stripped markup and prints as a hole, so this is production rather than a preference."
       }
     },
     {
@@ -242,6 +272,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "two print statements stranded at the top of an otherwise empty page",
+        "argument": "Where the code block should end is a decision about the page, so this is filed with the objective notes rather than with the prose."
       }
     },
     {
@@ -408,6 +444,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "set_aside",
+        "gist": "the opening sentence says “books exist on” twice",
+        "argument": "The doubled frame is deliberate parallelism in the book's opening sentence and the sentence reads, so the change is a shape we would have chosen and it is set aside."
       }
     },
     {
@@ -592,6 +634,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "32 words ending on three matching abstract words",
+        "argument": "The count is measured and the cadence is one the book is pulling away from, but nothing in the book or your writing sets the rule, so it is offered as our preference."
       }
     },
     {
@@ -722,6 +770,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "three adjectives before “logic”, two doing the same job",
+        "argument": "Two adjectives doing one job is a count rather than a fault, so this is offered as our preference."
       }
     },
     {
@@ -864,6 +918,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "grounded",
+        "standing": "offered",
+        "gist": "“creative variation” repeats “complex variation” two sentences earlier",
+        "argument": "The repetition and the hedge are both visible in the book's own words, so the ground sits outside our taste."
       }
     },
     {
@@ -1006,6 +1066,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "grounded",
+        "standing": "offered",
+        "gist": "the sentence's own second half says “jump into”",
+        "argument": "The plain verb is already in the sentence's own second half, so the argument comes from the sentence rather than from us."
       }
     },
     {
@@ -1250,6 +1316,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "“either” held open across 25 words",
+        "argument": "The reading cost is real and the repair is ours, so this is offered as a preference rather than filed as a fault."
       }
     },
     {
@@ -1494,6 +1566,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "two ideas and two interruptions in 33 words",
+        "argument": "The sentence reads, if slowly, so this is offered as our preference rather than filed as a defect."
       }
     },
     {
@@ -1732,6 +1810,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "a four-item list in brackets, ending on “etc.”",
+        "argument": "The bracket and the “etc.” are ours to object to and yours to keep, so this is offered as a preference."
       }
     },
     {
@@ -1970,6 +2054,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "33 words doing three jobs, then a fourth hung off the end",
+        "argument": "The fourth idea is a reading cost rather than an error, so this is offered as our preference."
       }
     },
     {
@@ -2172,6 +2262,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "grounded",
+        "standing": "offered",
+        "gist": "the author's own perl.com article says it in one line",
+        "argument": "The ground is your own published sentence, so this stands on your writing rather than on our preference."
       }
     },
     {
@@ -2356,6 +2452,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "two sentences saying one thing",
+        "argument": "The abstraction is the book's own habit rather than a fault, so this is offered as our preference."
       }
     },
     {
@@ -2624,6 +2726,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "41 words, the longest sentence of prose in the book",
+        "argument": "The 41 words are measured and the sentence does read, so this is offered as our preference: the book sets no limit on sentence length and no editor of yours did either."
       }
     },
     {
@@ -2856,6 +2964,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "set_aside",
+        "gist": "opens on “Also,” and says its own point twice",
+        "argument": "The opener is a small thing and the repeated joke is a choice of voice, so this is the lightest of the length changes and it is set aside."
       }
     },
     {
@@ -3112,6 +3226,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "defect",
+        "standing": "offered",
+        "gist": "two complete statements joined by only a comma",
+        "argument": "Two complete statements joined by a comma is a fault in the sentence, so it is filed as a defect rather than as style."
       }
     },
     {
@@ -3326,6 +3446,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "grounded",
+        "standing": "offered",
+        "gist": "quarter, eighth and sixteenth notes arrive on page 7",
+        "argument": "The note values were introduced eight pages earlier in the book's own text, so the ground is the book rather than our taste."
       }
     },
     {
@@ -3570,6 +3696,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "two modules in one 40-word sentence joined by “while”",
+        "argument": "The sentence is correct and long, so this is offered as our preference rather than filed as a defect."
       }
     },
     {
@@ -3784,6 +3916,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "two purposes in one sentence, with a bracket inside",
+        "argument": "Two purposes in one sentence is a shape we would change and you may keep, so this is offered as our preference."
       }
     },
     {
@@ -3896,6 +4034,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "defect",
+        "standing": "offered",
+        "gist": "building progressions “requires generating progressions”",
+        "argument": "A sentence that says the same thing twice and names nobody is a fault rather than a preference, so it belongs with the defects."
       }
     },
     {
@@ -4092,6 +4236,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "offered",
+        "gist": "a 28-word definition with a second idea inside it",
+        "argument": "The definition is sound and the second idea inside it is a reading cost, so this is offered as our preference."
       }
     },
     {
@@ -4336,6 +4486,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "our_standard",
+        "standing": "set_aside",
+        "gist": "a definition and an aim inside the same sentence",
+        "argument": "The change rests on “transition” being the wrong verb and the page reads “creates a smooth, musical transition”, so the ground we claimed does not hold and it is set aside."
       }
     },
     {
@@ -4532,6 +4688,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "grounded",
+        "standing": "offered",
+        "gist": "the code on the next line already uses sin() to do this",
+        "argument": "The code below already does what the parenthesis explains, so the ground is the page itself."
       }
     },
     {
@@ -4541,7 +4703,7 @@
       "category": "claim",
       "original": "# 2 1 2 2 1 2 2",
       "replacement": "",
-      "reason": "The code prints the step intervals its comment shows — the book says ['2 1 2 2 1 2 2'], the code prints '2 1 2 2 1 2'. The comment's seven numbers are the natural minor pattern, and they are right as a statement about the scale. The print has six of them because get_scale_MIDI returned seven pitches, so the step from the seventh back up to the octave is never computed. The six printed are the first six steps of the pattern the comment names. Which side to change is the same octave question the comment above raises, so this is a query rather than a replacement.",
+      "reason": "The code prints the step intervals its comment shows: the book says ['2 1 2 2 1 2 2'], the code prints '2 1 2 2 1 2'. The comment's seven numbers are the natural minor pattern, and they are right as a statement about the scale. The print has six of them because get_scale_MIDI returned seven pitches, so the step from the seventh back up to the octave is never computed. The six printed are the first six steps of the pattern the comment names. Which side to change is the same octave question the comment above raises, so this is a query rather than a replacement.",
       "status": "proposed",
       "created": "2026-12-16T04:44:53+00:00",
       "resolved": null,
@@ -4608,6 +4770,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "the step-interval comment shows seven numbers, the code prints six",
+        "argument": "The arithmetic fixes the count and cannot choose which side should move, so this is a question rather than a correction."
       }
     },
     {
@@ -4617,7 +4785,7 @@
       "category": "claim",
       "original": "# 57, 59, 60, 62, 64, 65, 67, 69",
       "replacement": "",
-      "reason": "get_scale_MIDI('A', 4, 'minor') returns 57, 59, 60, 62, 64, 65, 67, 69 — the book says ['57 59 60 62 64 65 67 69'], the code prints '69 71 72 74 76 77 79'. I ran the code twice, in two separate setups, and it printed 69 71 72 74 76 77 79 both times. The comment's eight values are the octave-3 scale, 57 59 60 62 64 65 67, with the octave-4 tonic 69 appended, which the library never returns as one scale. The comment on that line and the call on that line cannot both be right as written: either the comments belong to an octave-3 call, or the call asks for the wrong octave. Which of the two to change is the author's to settle, so this is a query rather than a replacement.",
+      "reason": "get_scale_MIDI('A', 4, 'minor') returns 57, 59, 60, 62, 64, 65, 67, 69: the book says ['57 59 60 62 64 65 67 69'], the code prints '69 71 72 74 76 77 79'. I ran the code twice, in two separate setups, and it printed 69 71 72 74 76 77 79 both times. The comment's eight values are the octave-3 scale, 57 59 60 62 64 65 67, with the octave-4 tonic 69 appended, which the library never returns as one scale. The comment on that line and the call on that line cannot both be right as written: either the comments belong to an octave-3 call, or the call asks for the wrong octave. Which of the two to change is the author's to settle, so this is a query rather than a replacement.",
       "status": "proposed",
       "created": "2026-12-16T04:44:53+00:00",
       "resolved": null,
@@ -4690,6 +4858,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "the comment gives the octave-3 scale; the call returns 69 71 72 74 76 77 79",
+        "argument": "Both readings of the call are defensible, so this is a question for you rather than a change we can measure."
       }
     },
     {
@@ -4699,7 +4873,7 @@
       "category": "claim",
       "original": "my %lengths = midi_dump('length');",
       "replacement": "",
-      "reason": "The code that builds the duration table prints the table page 7 states — the book says ['384,192,96,48,24'], the code prints ',,,,'. The code prints a table of zeros where the page-7 table it exists to build says a whole note is 4 quarter notes and 384 ticks. Two faults, and correcting either one alone is not enough. midi_dump('length') returns a hash reference, so assigning it to a hash builds a one-key hash and every lookup comes back undef. And the key is the wrong one: MIDI::Util keeps 'length' and 'ticks' side by side, 'length' counting quarter notes and 'ticks' holding the same values already multiplied by 96, which is the column this table is headed with. The line directly above the call asks for the second of those in as many words, so the page disagrees with itself here. Reading the reference and asking for ticks together, with my $lengths = midi_dump('ticks'); and my $ticks_96 = $lengths->{$symbol};, reproduces the page-7 table row for row: wn 4 384 96, hn 2 192 48, qn 1 96 24, en 0.5 48 12, sn 0.25 24 6.",
+      "reason": "The code that builds the duration table prints the table page 7 states: the book says ['384,192,96,48,24'], the code prints ',,,,'. The code prints a table of zeros where the page-7 table it exists to build says a whole note is 4 quarter notes and 384 ticks. Two faults, and correcting either one alone is not enough. midi_dump('length') returns a hash reference, so assigning it to a hash builds a one-key hash and every lookup comes back undef. And the key is the wrong one: MIDI::Util keeps 'length' and 'ticks' side by side, 'length' counting quarter notes and 'ticks' holding the same values already multiplied by 96, which is the column this table is headed with. The line directly above the call asks for the second of those in as many words, so the page disagrees with itself here. Reading the reference and asking for ticks together, with my $lengths = midi_dump('ticks'); and my $ticks_96 = $lengths->{$symbol};, reproduces the page-7 table row for row: wn 4 384 96, hn 2 192 48, qn 1 96 24, en 0.5 48 12, sn 0.25 24 6.",
       "status": "proposed",
       "created": "2026-12-16T04:44:53+00:00",
       "resolved": null,
@@ -4742,6 +4916,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "the duration table prints “,,,,” where page 7 says 384,192,96,48,24",
+        "argument": "The line cannot produce the table the page prints, which is a contradiction the page's own material settles rather than a matter of taste."
       }
     },
     {
@@ -4751,7 +4931,7 @@
       "category": "claim",
       "original": "$score->n('wn', 'C4', 100); # duration whole-note, pitch c4, velocity 100",
       "replacement": "$score->n('wn', 'C4', 'V100'); # duration whole-note, pitch c4, velocity 100",
-      "reason": "The example writes one whole note at C4 with velocity 100, as its comment says — the book says [[48, 100]], the file holds [[48, 120], [100, 120]]. MIDI::Simple reads each argument to n() by its form: a bare integer is a note number, and volume has to be written with a leading V. So the 100 in the book's line is played as a second note and the C4 sounds at the setup_score default velocity of 120, where the comment says velocity 100. Adding the V is the whole of the fix. The pitch is left as the author wrote it: MIDI::Simple's note names sit an octave below the scientific convention the book uses in its prose, so 'C4' here is MIDI 48 while the book's tables call C4 60. Both are correct inside their own convention, and which one the code should follow is a separate question from this one.",
+      "reason": "The example writes one whole note at C4 with velocity 100, as its comment says, and the book says [[48, 100]], the file holds [[48, 120], [100, 120]]. MIDI::Simple reads each argument to n() by its form: a bare integer is a note number, and volume has to be written with a leading V. So the 100 in the book's line is played as a second note and the C4 sounds at the setup_score default velocity of 120, where the comment says velocity 100. Adding the V is the whole of the fix. The pitch is left as the author wrote it: MIDI::Simple's note names sit an octave below the scientific convention the book uses in its prose, so 'C4' here is MIDI 48 while the book's tables call C4 60. Both are correct inside their own convention, and which one the code should follow is a separate question from this one.",
       "status": "proposed",
       "created": "2026-12-16T04:44:53+00:00",
       "resolved": null,
@@ -4830,6 +5010,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "velocity 100 is played as a second note; the line needs V100",
+        "argument": "The comment and the line disagree about what the line does, so this is filed as a claim with the run behind it."
       }
     },
     {
@@ -4839,7 +5025,7 @@
       "category": "claim",
       "original": "spanning MIDI pitches 60 to 84).",
       "replacement": "",
-      "reason": "Octaves 4 and 5 span MIDI pitches 60 to 84 — the book says [60, 84], computed [60, 83]. 84 is C6, the first note of the octave above, so the range as written reaches one note past the two octaves it names; those two octaves alone end at 83, which is B5. The phrase can also be read as running to the boundary note that opens the next octave, which is where 84 comes from. Whether the range is meant to stop at B5 or to include the C above it is the author's to settle, and it is a question about the prose rather than about the code.",
+      "reason": "Octaves 4 and 5 span MIDI pitches 60 to 84: the book says [60, 84], computed [60, 83]. 84 is C6, the first note of the octave above, so the range as written reaches one note past the two octaves it names; those two octaves alone end at 83, which is B5. The phrase can also be read as running to the boundary note that opens the next octave, which is where 84 comes from. Whether the range is meant to stop at B5 or to include the C above it is the author's to settle, and it is a question about the prose rather than about the code.",
       "status": "proposed",
       "created": "2026-12-16T04:44:53+00:00",
       "resolved": null,
@@ -4894,6 +5080,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "the two octaves are said to reach 84; they end at 83",
+        "argument": "The arithmetic shows the range is one note wider than the words, and whether you meant the boundary note is yours to say, so this is a question."
       }
     },
     {
@@ -4903,7 +5095,7 @@
       "category": "claim",
       "original": "$score->n('d' . $base_ticks - $swing_amount, 42);",
       "replacement": "$score->n('d' . ($base_ticks - $swing_amount), 42);",
-      "reason": "The swing example runs and writes a swung hi-hat part — the example exited 255 on every perl this machine has (5.34.1, 5.44.0) with Unknown note/rest option: \"-12\". In Perl the concatenation operator sits at the same precedence as + and -, and they associate left, so 'd' . $base_ticks - $swing_amount is ('d48') - 12. A string that begins with a letter has no numeric part, so 'd48' counts as 0 and the expression is -12, and n() refuses it for that reason. The downbeat line above it is the same expression with +, and 0 + 12 is 12, so it does not crash: it quietly plays a 12-tick note where the 60 ticks the comment describes belong. Parenthesising the arithmetic fixes both lines, and both perls this machine has refuse the same one at the same place.",
+      "reason": "The swing example runs and writes a swung hi-hat part, and the example exited 255 on every perl this machine has (5.34.1, 5.44.0) with Unknown note/rest option: \"-12\". In Perl the concatenation operator sits at the same precedence as + and -, and they associate left, so 'd' . $base_ticks - $swing_amount is ('d48') - 12. A string that begins with a letter has no numeric part, so 'd48' counts as 0 and the expression is -12, and n() refuses it for that reason. The downbeat line above it is the same expression with +, and 0 + 12 is 12, so it does not crash: it quietly plays a 12-tick note where the 60 ticks the comment describes belong. Parenthesising the arithmetic fixes both lines, and both perls this machine has refuse the same one at the same place.",
       "status": "proposed",
       "created": "2026-12-16T04:44:53+00:00",
       "resolved": null,
@@ -4958,6 +5150,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "the swing line exits 255 on every perl on this machine",
+        "argument": "The line exits 255 on both perls on this machine, so this is a defect the interpreter proves rather than a reading of ours."
       }
     },
     {
@@ -4967,7 +5165,7 @@
       "category": "claim",
       "original": "# 15 semitones",
       "replacement": "",
-      "reason": "The distance from C major to F major in root position is 15 semitones — the book says ['15'], the code prints '21'. The chords the code defines are 7 semitones apart in all three voices, so the total is 21. Fifteen is the distance to F major voiced an octave higher, at 65, 69 and 72, so the comment was written against a voicing the code does not use. Changing the comment to 21 and changing the chord to that higher voicing both make the page agree with itself, and the arithmetic does not choose between them. No replacement is proposed.",
+      "reason": "The distance from C major to F major in root position is 15 semitones: the book says ['15'], the code prints '21'. The chords the code defines are 7 semitones apart in all three voices, so the total is 21. Fifteen is the distance to F major voiced an octave higher, at 65, 69 and 72, so the comment was written against a voicing the code does not use. Changing the comment to 21 and changing the chord to that higher voicing both make the page agree with itself, and the arithmetic does not choose between them. No replacement is proposed.",
       "status": "proposed",
       "created": "2026-12-16T04:44:53+00:00",
       "resolved": null,
@@ -5004,6 +5202,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "the comment says 15 semitones, the code prints 21",
+        "argument": "The arithmetic shows the disagreement and does not choose between the two repairs, so this is a question rather than a correction."
       }
     },
     {
@@ -5013,7 +5217,7 @@
       "category": "claim",
       "original": "$score->n('en', $pitch, $velocity);",
       "replacement": "$score->n('en', $pitch, 'V' . $velocity);",
-      "reason": "Each note carries the velocity the code computed, and every pitch is in C minor — the example writes 16 notes where the page's file holds 8, and the notes the page means sound at velocity 120, outside the 80 to 119 the code computed. The same argument-form problem as the simple MIDI example. A bare integer in n() is a note number, so every computed velocity between 80 and 119 is played as an extra note and the real notes all sound at setup_score's default 120. The page's own text settles which side to change: it says velocity controls note volume and timbre, and the point of the example is varying velocities over time, so the computed number is meant as the volume and has to be written as such for n() to read it that way.",
+      "reason": "Each note carries the velocity the code computed, and every pitch is in C minor, and the example writes 16 notes where the page's file holds 8, and the notes the page means sound at velocity 120, outside the 80 to 119 the code computed. The same argument-form problem as the simple MIDI example. A bare integer in n() is a note number, so every computed velocity between 80 and 119 is played as an extra note and the real notes all sound at setup_score's default 120. The page's own text settles which side to change: it says velocity controls note volume and timbre, and the point of the example is varying velocities over time, so the computed number is meant as the volume and has to be written as such for n() to read it that way.",
       "status": "proposed",
       "created": "2026-12-16T04:44:53+00:00",
       "resolved": null,
@@ -5050,6 +5254,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "computed velocities play as extra notes: 16 notes where the page says 8",
+        "argument": "The page's own text about velocity settles that the number is meant as volume, so this is filed as a claim rather than as a style note."
       }
     },
     {
@@ -5126,6 +5336,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "CC numbers fixed by the MIDI 1.0 specification, which this package does not carry",
+        "argument": "The values come from a specification this repo does not carry, so this is a question with its authority named rather than a check that was performed."
       }
     },
     {
@@ -5178,6 +5394,12 @@
         "occurrence": 1,
         "side": null,
         "page_level": false
+      },
+      "review": {
+        "class": "objective",
+        "standing": "offered",
+        "gist": "the glossary counts the percussion channel from one, the code comments from zero",
+        "argument": "The book states both forms and is not wrong, so this is a question about the reader rather than a fault in the book."
       }
     }
   ]
